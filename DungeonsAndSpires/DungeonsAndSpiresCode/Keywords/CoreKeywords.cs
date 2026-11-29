@@ -11,10 +11,25 @@ public static class CoreKeywords
     [KeywordProperties(AutoKeywordPosition.Before)]
     public static CardKeyword Potent;
     
-    //Heightened cards have their potency level met by 1. cards with potency 1 gain 3 potency 
-    [CustomEnum("Heightened")] 
+    [CustomEnum("Heightened1")] 
     [KeywordProperties(AutoKeywordPosition.Before)]
-    public static CardKeyword Heightened;
+    public static CardKeyword Heightened1;
+
+    [CustomEnum("Heightened2")] 
+    [KeywordProperties(AutoKeywordPosition.Before)]
+    public static CardKeyword Heightened2;
+
+    [CustomEnum("Heightened3")] 
+    [KeywordProperties(AutoKeywordPosition.Before)]
+    public static CardKeyword Heightened3;
+
+    [CustomEnum("Heightened4")] 
+    [KeywordProperties(AutoKeywordPosition.Before)]
+    public static CardKeyword Heightened4;
+
+    [CustomEnum("Heightened5")] 
+    [KeywordProperties(AutoKeywordPosition.Before)]
+    public static CardKeyword Heightened5;
     
     // Quickened cards also deal their effects to a random enemy (or ally).
     [CustomEnum("Quickened")] 

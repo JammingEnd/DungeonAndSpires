@@ -93,11 +93,7 @@ public abstract class SpellCard(int Level, int cost, CardType type, CardRarity r
         int slotLevel = WarlockSlotLevel;
         _warlockAboveSlot = !hasSlot || Level > slotLevel;
         int heightened = _warlockAboveSlot ? 0 : (slotLevel - Level) / 2;
-        HeightenedField.Level[this] = heightened;
-        if (heightened > 0 && !Keywords.Contains(CoreKeywords.Heightened))
-        {
-            this.AddKeyword(CoreKeywords.Heightened);
-        }
+        this.SetHeightened(heightened);
     }
 
     // Consume the spellslot when a leveled spell is cast.
@@ -117,11 +113,10 @@ public abstract class SpellCard(int Level, int cost, CardType type, CardRarity r
             }
         }
 
-        if (cardPlay.Card == this && Keywords.Contains(CoreKeywords.Heightened))
+        if (cardPlay.Card == this && this.IsHeightened())
         {
-            this.RemoveKeyword(CoreKeywords.Heightened);
+            this.ClearHeightened();
         }
-        HeightenedField.Level[this] = 0;
         _warlockAboveSlot = false;
         // Quickened cards also deal their effects to a random enemy (or ally).
         if (cardPlay.Card == this && Keywords.Contains(CoreKeywords.Quickened))
@@ -171,15 +166,14 @@ public abstract class SpellCard(int Level, int cost, CardType type, CardRarity r
         if (side != CombatSide.Player)
             return;
         
-        if (Keywords.Contains(CoreKeywords.Heightened))
+        if (this.IsHeightened())
         {
-            this.RemoveKeyword(CoreKeywords.Heightened);
+            this.ClearHeightened();
         }
         if (Keywords.Contains(CoreKeywords.Quickened))
         {
             this.RemoveKeyword(CoreKeywords.Quickened);
         }
-        HeightenedField.Level[this] = 0;
         _warlockAboveSlot = false;
     }
 

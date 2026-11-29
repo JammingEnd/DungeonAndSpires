@@ -39,7 +39,6 @@ public class ArmorOfAgathys() : SpellCard(1, 2, CardType.Skill, CardRarity.Basic
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         HoverTipFactory.FromKeyword(CoreKeywords.Potent),
-        HoverTipFactory.FromPower<ArmorOfAgathysPower>()
     ];
 
     protected override void OnUpgrade()

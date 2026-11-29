@@ -60,8 +60,7 @@ public abstract class CoreCard(int cost, CardType type, CardRarity rarity, Targe
         return [];
     }
     
-    //does the card contains a valid Imbued element. logic is used for Chromatic orb and future weapon attacks that allows 
-    // dipping weapon in poison or fire or somethingg
+    //does the card contains a valid Imbued element. logic is used for Chromatic orb and future weapon attacks that allows dipping weapon in poison or fire or somethingg
     public CardKeyword? ImbuedElement => ElementOptions.FirstOrDefault(Keywords.Contains);
     
     public void Imbue(CardKeyword keyword)
@@ -97,11 +96,11 @@ public abstract class CoreCard(int cost, CardType type, CardRarity rarity, Targe
 
     /// <summary>
     /// The extra potency level granted to a <c>step</c> var by "heightening", matching
-    /// the bonus applied in <see cref="BuildCanonicalVars"/>. Now a graded amount stored on the
-    /// card via <see cref="HeightenedField.Level"/> (HeightenedSpell = 1, Warlock upcast = N).
+    /// the bonus applied in <see cref="BuildCanonicalVars"/>. A graded amount encoded as the
+    /// card's Heightened1..Heightened5 keywords (HeightenedSpell = 1, Warlock upcast = N).
     /// </summary>
     protected int HeightenedLevelBonus(int step) =>
-        HeightenedField.Level[this];
+        this.GetHeightenedLevel();
 
     /// <summary>
     /// The card's base (unscaled) vars. Potency scaling is applied automatically to any var whose
@@ -128,7 +127,7 @@ public abstract class CoreCard(int cost, CardType type, CardRarity rarity, Targe
                 {
                     decimal playerPotency = model.Owner.PlayerCombatState?.GetPotency() ?? 0;
                     decimal level = Math.Floor(playerPotency / potency.step);
-                    level += HeightenedField.Level[model];
+                    level += model.GetHeightenedLevel();
                     return level;
                 };
                 

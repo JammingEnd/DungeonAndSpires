@@ -18,7 +18,7 @@ public class MoonlightCrystalRelic : DungeonsAndSpiresRelic
     {
         if (card.Owner != Owner)
             return cardLocation;
-        if (cardLocation.pileType == PileType.Exhaust && (card.Keywords.Contains(CoreKeywords.Heightened) || card.Keywords.Contains(CoreKeywords.Quickened)))
+        if (cardLocation.pileType == PileType.Exhaust && (card.IsHeightened() || card.Keywords.Contains(CoreKeywords.Quickened)))
         {
             var cardLoc = cardLocation;
             cardLoc.pileType = PileType.Discard;

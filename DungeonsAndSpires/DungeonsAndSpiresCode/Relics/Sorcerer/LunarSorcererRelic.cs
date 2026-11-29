@@ -86,8 +86,8 @@ public class LunarSorcererRelic: SubclassRelic, IOnMetamagicChanged
         // for act3 draw
         if (UnlockedDraw && cardPlay.Card is SpellCard spell)
         {
-            if (spell.Keywords.Any(x =>
-                    x == CoreKeywords.Quickened || x == CoreKeywords.Scrolled || x == CoreKeywords.Heightened))
+            if (spell.IsHeightened() || spell.Keywords.Any(x =>
+                    x == CoreKeywords.Quickened || x == CoreKeywords.Scrolled))
             {
                 await CardPileCmd.Draw(choiceContext, 1, Owner);
             }

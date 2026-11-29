@@ -80,14 +80,13 @@ public class HeightenedSpell : MetamagicCards
         var target = selected.FirstOrDefault();
         if (target != null)
         {
-            target.AddKeyword(CoreKeywords.Heightened);
-            HeightenedField.Level[target] += 1;
+            target.SetHeightened(target.GetHeightenedLevel() + 1);
         }
     }
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromKeyword(CoreKeywords.Heightened)
+        HoverTipFactory.FromKeyword(CoreKeywords.Heightened1)
     ];
 
     public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)

@@ -52,6 +52,6 @@ public class Blight() : SpellCard(4, 1, CardType.Attack, CardRarity.Uncommon, Ta
 
     protected override void OnUpgrade()
     {
-        DynamicVars.CalculationBase.UpgradeValueBy(3m);
+        DynamicVars.CalculationBase.UpgradeValueBy(5m);
     }
 }
