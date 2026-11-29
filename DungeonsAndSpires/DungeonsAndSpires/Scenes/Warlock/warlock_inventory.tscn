@@ -1,0 +1,76 @@
+[gd_scene load_steps=3 format=3 uid="uid://dcbiy3jlpc5jt"]
+
+[ext_resource type="Texture2D" uid="uid://dsbcjb53e47dt" path="res://DungeonsAndSpires/images/inventory/warlock/background.png" id="1_umt23"]
+[ext_resource type="Texture2D" uid="uid://3whrt0euxq0q" path="res://DungeonsAndSpires/images/inventory/warlock/slot_image.png" id="2_osoca"]
+
+[node name="WarlockInventory" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 219.99998
+offset_top = 119.0
+offset_right = 219.99998
+offset_bottom = 119.0
+scale = Vector2(0.585, 0.585)
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 2560.0
+offset_bottom = 1300.0
+texture = ExtResource("1_umt23")
+
+[node name="inventory_container" type="GridContainer" parent="."]
+layout_mode = 0
+offset_left = 1825.0
+offset_top = 10.0
+offset_right = 2549.0
+offset_bottom = 1289.0
+
+[node name="slot_container" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="slot1" type="TextureRect" parent="slot_container"]
+layout_mode = 0
+offset_left = 373.494
+offset_top = 762.6506
+offset_right = 629.494
+offset_bottom = 1018.6506
+scale = Vector2(0.885, 0.885)
+texture = ExtResource("2_osoca")
+
+[node name="slot2" type="TextureRect" parent="slot_container"]
+layout_mode = 0
+offset_left = 1212.0482
+offset_top = 763.85547
+offset_right = 1468.0482
+offset_bottom = 1019.8555
+scale = Vector2(0.885, 0.885)
+texture = ExtResource("2_osoca")
+
+[node name="slot3" type="TextureRect" parent="slot_container"]
+layout_mode = 0
+offset_left = 786.74695
+offset_top = 873.494
+offset_right = 1042.747
+offset_bottom = 1129.4941
+scale = Vector2(0.885, 0.885)
+texture = ExtResource("2_osoca")
+
+[node name="slot4" type="TextureRect" parent="slot_container"]
+layout_mode = 0
+offset_left = 79.51807
+offset_top = 574.69885
+offset_right = 335.51807
+offset_bottom = 830.69885
+scale = Vector2(0.885, 0.885)
+texture = ExtResource("2_osoca")
+
+[node name="slot5" type="TextureRect" parent="slot_container"]
+layout_mode = 0
+offset_left = 1539.759
+offset_top = 561.4458
+offset_right = 1795.759
+offset_bottom = 817.4458
+scale = Vector2(0.885, 0.885)
+texture = ExtResource("2_osoca")

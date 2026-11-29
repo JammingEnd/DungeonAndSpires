@@ -1,7 +1,9 @@
 using System.Reflection;
 using Godot;
 using HarmonyLib;
+using InventoryLib.InventoryLibCode.Components;
 using MegaCrit.Sts2.Core.Modding;
+using MegaCrit.Sts2.Core.Models;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode;
 
@@ -22,5 +24,6 @@ public partial class MainFile : Node
         Harmony harmony = new(ModId);
 
         harmony.PatchAll();
+        
     }
 }

@@ -69,7 +69,6 @@
     <ItemGroup>
         <Folder Include="DungeonsAndSpiresCode\Cards\ExtraSimpleWeapons\" />
         <Folder Include="DungeonsAndSpiresCode\Character\Fighter\" />
-        <Folder Include="DungeonsAndSpiresCode\Character\Warlock\Mechanics\OtherworldyPatron\" />
         <Folder Include="DungeonsAndSpiresCode\DynamicVars\" />
         <Folder Include="DungeonsAndSpiresCode\Hooks\" />
         <Folder Include="DungeonsAndSpires\images\card_portraits\big\"/>
@@ -81,6 +80,12 @@
     <ItemGroup>
       <Content Include="Notes.txt" />
       <Content Include="Technical_details.txt" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Reference Include="InventoryLib">
+        <HintPath>..\..\..\.local\share\Steam\steamapps\common\Slay the Spire 2\mods\InventoryLib\InventoryLib.dll</HintPath>
+      </Reference>
     </ItemGroup>
 
     <Target Name="CheckDependencyPaths">

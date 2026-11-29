@@ -8,6 +8,7 @@ using DungeonsAndSpires.DungeonsAndSpiresCode.Extensions;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Relics.Sorcerer;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Relics.Warlock;
 using Godot;
+using InventoryLib.InventoryLibCode.Components;
 using MegaCrit.Sts2.Core.Entities.Characters;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
@@ -15,7 +16,7 @@ using MegaCrit.Sts2.Core.Models.Relics;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Character;
 
-public class WarlockCharacter : PlaceholderCharacterModel
+public class WarlockCharacter : PlaceholderCharacterModel, IHasInventory
 {
     public const string CharacterId = "WarlockCharacter";
 
@@ -68,4 +69,7 @@ public class WarlockCharacter : PlaceholderCharacterModel
     public override string CustomVisualPath => "res://DungeonsAndSpires/Scenes/Warlock/warlock_visuals.tscn";
     public override string? CustomRestSiteAnimPath => "res://DungeonsAndSpires/Scenes/Warlock/warlock_rest_site.tscn";
     public override string CustomMerchantAnimPath => "res://DungeonsAndSpires/Scenes/Warlock/warlock_merchant.tscn";
+    public string ScenePath => "res://DungeonsAndSpires/Scenes/Warlock/warlock_inventory.tscn";
+    public string ButtonIconPath => "res://DungeonsAndSpires/images/inventory/warlock/button.png";
+    public int NoItemRewardChance => 0;
 }

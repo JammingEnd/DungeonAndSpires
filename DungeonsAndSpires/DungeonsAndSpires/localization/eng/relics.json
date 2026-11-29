@@ -80,5 +80,12 @@
 
   "DUNGEONSANDSPIRES-GREAT_ONE_RELIC.description": "ACT1: Whenever you spend energy playing a [gold]Cantrip[/gold], draw 1 card.\nACT2: Gain 2 extra [gold]Otherworldy Patron Slots[/gold].\nACT3: After playing 3 cantrips, gain a missing [gold]Spellslot[/gold].",
   "DUNGEONSANDSPIRES-GREAT_ONE_RELIC.flavor": "I'm serving the greatest one with my upmost loyalty.",
-  "DUNGEONSANDSPIRES-GREAT_ONE_RELIC.title": "Great Old One"
+  "DUNGEONSANDSPIRES-GREAT_ONE_RELIC.title": "Great Old One",
+
+
+
+
+  "DUNGEONSANDSPIRES-AGONIZING_BLAST_RELIC.description": "Eldritch Blast gains damage equal to twice your potency",
+  "DUNGEONSANDSPIRES-AGONIZING_BLAST_RELIC.flavor": "",
+  "DUNGEONSANDSPIRES-AGONIZING_BLAST_RELIC.title": "Agonizing Blast"
 }
