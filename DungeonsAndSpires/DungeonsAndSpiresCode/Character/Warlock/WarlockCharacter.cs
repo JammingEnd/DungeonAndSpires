@@ -72,4 +72,5 @@ public class WarlockCharacter : PlaceholderCharacterModel, IHasInventory
     public string ScenePath => "res://DungeonsAndSpires/Scenes/Warlock/warlock_inventory.tscn";
     public string ButtonIconPath => "res://DungeonsAndSpires/images/inventory/warlock/button.png";
     public int NoItemRewardChance => 0;
+    public int HiddenSlots => 2;
 }

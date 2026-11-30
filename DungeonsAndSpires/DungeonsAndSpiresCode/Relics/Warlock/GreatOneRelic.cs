@@ -1,6 +1,8 @@
 using DungeonsAndSpires.DungeonsAndSpiresCode.Powers;
 using DungeonsAndSpires.DungeonsAndSpiresCode.SpellSlots;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Tags;
+using InventoryLib.InventoryLibCode.Components;
+using InventoryLib.InventoryLibCode.Patches;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
@@ -14,9 +16,10 @@ public class GreatOneRelic : SubclassRelic
     public override RelicRarity Rarity { get; }
     public override async Task InitialBonus() { }
 
+    // gain extra Slots
     public override async Task Act2Bonus()
     {
-        //TODO: otherworldy patron slots
+        InventoryManagerHandler.Instance.GetManager(Owner).DecreaseHiddenSlots(2);
     }
 
     public override async Task Act3Bonus()
