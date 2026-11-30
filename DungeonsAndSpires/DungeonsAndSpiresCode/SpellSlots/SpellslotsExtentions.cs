@@ -1,3 +1,5 @@
+using DungeonsAndSpires.DungeonsAndSpiresCode.Powers;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.SpellSlots;
@@ -20,4 +22,6 @@ public static class SpellslotsExtentions
         var slot = state.GetSpellslotForLevel(level);
         return slot != null && slot.GetCurrent() > 0;
     }
+    
+    public static int GetWarlockSlotLevel(this Player player) => player.Creature.GetPower<EmpowerPatronPower>()?.Amount ?? 1;
 }

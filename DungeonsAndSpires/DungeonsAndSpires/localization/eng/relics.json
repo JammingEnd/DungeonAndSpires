@@ -87,5 +87,11 @@
 
   "DUNGEONSANDSPIRES-AGONIZING_BLAST_RELIC.description": "Eldritch Blast gains damage equal to twice your potency",
   "DUNGEONSANDSPIRES-AGONIZING_BLAST_RELIC.flavor": "",
-  "DUNGEONSANDSPIRES-AGONIZING_BLAST_RELIC.title": "Agonizing Blast"
+  "DUNGEONSANDSPIRES-AGONIZING_BLAST_RELIC.title": "Agonizing Blast",
+  "DUNGEONSANDSPIRES-ARMOR_OF_SHADOWS_RELIC.description": "The first time you cast a Spell that does not generate an [gold]Arcane Exhaustion[/gold], gain plating equal to it's level.",
+  "DUNGEONSANDSPIRES-ARMOR_OF_SHADOWS_RELIC.flavor": "",
+  "DUNGEONSANDSPIRES-ARMOR_OF_SHADOWS_RELIC.title": "Armor Of Shadows",
+  "DUNGEONSANDSPIRES-RAYS_OF_EVIL_RELIC.description": "Gain 2 [gold]Eldritch Blasts[/gold].",
+  "DUNGEONSANDSPIRES-RAYS_OF_EVIL_RELIC.flavor": "",
+  "DUNGEONSANDSPIRES-RAYS_OF_EVIL_RELIC.title": "Rays Of Evil"
 }

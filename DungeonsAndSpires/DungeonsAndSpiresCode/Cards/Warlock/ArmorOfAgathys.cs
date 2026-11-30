@@ -13,7 +13,6 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Warlock;
 
-// Gain Block, then gain Thorns that deal Cold damage to enemies that hit you while you have Block.
 [Pool(typeof(WarlockCardPool))]
 public class ArmorOfAgathys() : SpellCard(1, 2, CardType.Skill, CardRarity.Basic, TargetType.Self)
 {
@@ -27,7 +26,7 @@ public class ArmorOfAgathys() : SpellCard(1, 2, CardType.Skill, CardRarity.Basic
     protected override IEnumerable<DynamicVar> CardVars =>
     [
         new BlockVar(8, ValueProp.Move),
-        new IntVar("Thorns", 4)
+        new IntVar("Thorns", 3)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
