@@ -14,7 +14,7 @@
   "DUNGEONSANDSPIRES-QUICKENED.title": "Quickened",
   "DUNGEONSANDSPIRES-QUICKENED.description": "Quickened cards also deal their effects to a random enemy (or ally when self).",
   "DUNGEONSANDSPIRES-RITUAL.title": "Ritual",
-  "DUNGEONSANDSPIRES-RITUAL.description": "Ritual spells do not consume a Spellslot when your energy is above 50%.",
+  "DUNGEONSANDSPIRES-RITUAL.description": "Ritual spells do not consume a [gold]Spellslot[/gold] when your energy is above 50%.",
   "DUNGEONSANDSPIRES-SCROLLED.title": "Scrolled",
   "DUNGEONSANDSPIRES-SCROLLED.description": "Scrolled spells are free but exhaust on play.",
   "DUNGEONSANDSPIRES-FINESSE.title": "Finesse",

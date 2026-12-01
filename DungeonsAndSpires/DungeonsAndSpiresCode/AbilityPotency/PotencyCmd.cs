@@ -8,7 +8,7 @@ public static class PotencyCmd
 {
     public static event Action<Player>? OnChanged;
 
-    public static async Task Add(PlayerChoiceContext context, Player player, int amount)
+    public static async Task Add(PlayerChoiceContext context, Player player, int amount, bool triggerGained = true)
     {
         var state = player.PlayerCombatState?.GetPotencyState();
         if (state == null || amount <= 0)
@@ -28,7 +28,8 @@ public static class PotencyCmd
         var combatState = player.Creature.CombatState;
         if (combatState != null)
         {
-            await PotencyHook.OnGained(combatState, context, player, amount);
+            if(triggerGained)
+                await PotencyHook.OnGained(combatState, context, player, amount);
             await PotencyHook.OnChanged(combatState, context, player, before, after);
         }
     }

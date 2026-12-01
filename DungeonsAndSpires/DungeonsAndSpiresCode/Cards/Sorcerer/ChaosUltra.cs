@@ -1,4 +1,6 @@
+using BaseLib.Utils;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Core;
+using DungeonsAndSpires.DungeonsAndSpiresCode.Character;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Keywords;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
@@ -11,6 +13,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Sorcerer;
 
+[Pool(typeof(SorcererCardPool))]
 public class ChaosUltra() : SpellCard(2, 2, CardType.Attack, CardRarity.Ancient, TargetType.AllEnemies)
 {
     public override IEnumerable<CardKeyword> ElementOptions =>

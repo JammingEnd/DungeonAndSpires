@@ -19,7 +19,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Relics.Fighter;
 [Pool(typeof(FighterRelicPool))]
 public class BattleMasterRelic : SubclassRelic
 {
-    public override RelicRarity Rarity => RelicRarity.None;
+    public override RelicRarity Rarity => RelicRarity.Starter;
     public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<MastersManualRelic>();
 
     //at the start of combat, select a Maneuver.

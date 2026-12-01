@@ -1,5 +1,6 @@
 using DungeonsAndSpires.DungeonsAndSpiresCode.Character;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Powers;
+using DungeonsAndSpires.DungeonsAndSpiresCode.Relics.Warlock;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -27,8 +28,6 @@ public abstract class SubclassRelic : DungeonsAndSpiresRelic
         }
     }
     
-    // The subclass relic can be swapped in asynchronously after the act-1 AfterActEntered already
-    // fired, which would leave CurrentLevel at 0. Guarantee act 1 is counted by the first combat.
     public override Task BeforeCombatStart()
     {
         if (CurrentLevel < 1)

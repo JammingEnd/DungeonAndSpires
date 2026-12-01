@@ -14,7 +14,7 @@ internal class SubclassRelicChoicePatch
     [HarmonyPostfix]
     private static void Postfix(Player __instance)
     {
-        if (__instance.Character is not (SorcererCharacter or FighterCharacter or RogueCharacter or BarbarianCharacter))
+        if (__instance.Character is not (SorcererCharacter or FighterCharacter or RogueCharacter or BarbarianCharacter or WarlockCharacter))
         {
             return;
         }

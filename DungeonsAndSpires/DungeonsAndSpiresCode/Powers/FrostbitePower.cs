@@ -1,4 +1,6 @@
+using BaseLib.Extensions;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Keywords;
+using DungeonsAndSpires.DungeonsAndSpiresCode.Relics.Warlock;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -46,13 +48,20 @@ public class FrostbitePower : DungeonsAndSpiresPower
         {
             return;
         }
-        if (cardSource.Keywords.Contains(CoreKeywords.Fire))
-        {
-            await Decrement(choiceContext);
-        }
         if (cardSource.Keywords.Contains(CoreKeywords.Cold))
         {
             await CreatureCmd.GainBlock(cardSource.Owner.Creature, Amount, ValueProp.Unpowered, null);
+        }
+        if (cardSource.Keywords.Contains(CoreKeywords.Fire))
+        {
+            if (dealer.IsPlayer)
+            {
+                if (dealer.Player.TryGetRelic(out FiendRelic fiendRelic) && fiendRelic.CurrentLevel >= 2)
+                {
+                    return;
+                }
+            }
+            await Decrement(choiceContext);
         }
     }
 
@@ -62,7 +71,6 @@ public class FrostbitePower : DungeonsAndSpiresPower
         {
             return;
         }
-
         await PowerCmd.Decrement(this);
     }
 }

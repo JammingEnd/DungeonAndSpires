@@ -10,5 +10,7 @@
   "DUNGEONSANDSPIRES-OFFCHARACTER_WEAPON.title": "Weapon Cards",
   "DUNGEONSANDSPIRES-OFFCHARACTER_WEAPON.description": "Every non-Dungeons and Spires card is also considered a [gold]Weapon[/gold] card.",
   "DUNGEONSANDSPIRES-RAGE_ABILITY.title": "Rage",
-  "DUNGEONSANDSPIRES-RAGE_ABILITY.description": "[gold]Rage[/gold] lowers damage taken and [gold]Block[/gold] gained, increase your damage every turn you're in [gold]Rage[/gold]. Lower rage by 1 when playing a Power or lose all when you have not played an Attack card on your turn."
+  "DUNGEONSANDSPIRES-RAGE_ABILITY.description": "[gold]Rage[/gold] lowers damage taken and [gold]Block[/gold] gained, increase your damage every turn you're in [gold]Rage[/gold]. Lower rage by 1 when playing a Power or lose all when you have not played an Attack card on your turn.",
+  "DUNGEONSANDSPIRES-WEAPON_TYPES.title": "Weapon types",
+  "DUNGEONSANDSPIRES-WEAPON_TYPES.description": "Simple eapons contain: Club, Dagger, Quarterstaff, Shortbow and Shortsword.\nMartial weapons contain: Crossbow, Greatsword, Halberd, Longsword, Maul, Scimitar and Spear.\nAdditional Simple weapons are: Blowpipe, Mace and Slingshot"
 }

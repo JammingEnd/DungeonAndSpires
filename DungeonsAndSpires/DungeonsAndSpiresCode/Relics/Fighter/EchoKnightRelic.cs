@@ -17,7 +17,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Relics.Fighter;
 [Pool(typeof(FighterRelicPool))]
 public class EchoKnightRelic : SubclassRelic
 {
-    public override RelicRarity Rarity => RelicRarity.None;
+    public override RelicRarity Rarity => RelicRarity.Event;
     public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<PulsatingHandguardRelic>();
     public override async Task InitialBonus() { }
     public override async Task Act2Bonus() { }

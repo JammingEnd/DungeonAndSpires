@@ -5,10 +5,10 @@
   "DUNGEONSANDSPIRES-DIVINE_SCALES_RELIC.description": "Whenever you apply an [gold]Elemental[/gold] debuff, apply 1 more of it.",
   "DUNGEONSANDSPIRES-DIVINE_SCALES_RELIC.flavor": "The dragon within you... set it free..",
   "DUNGEONSANDSPIRES-DIVINE_SCALES_RELIC.title": "Divine Scales",
-  "DUNGEONSANDSPIRES-WILD_MAGIC_RELIC.description": "ACT1: When a [gold]Spellslot[/gold] reaches 0, add a random spell \nfrom your draw pile into your hand.\nACT2: Gain [gold]Potency[/gold] based on the amount of Status cards in your deck.\nACT3: Generating a Status grants 1 {energyPrefix:energyIcons(1)}.",
+  "DUNGEONSANDSPIRES-WILD_MAGIC_RELIC.description": "ACT1: When a [gold]Spellslot[/gold] reaches 0, add a random spell \nfrom your draw pile into your hand.\nACT2: Gain [color=#42edce]Potency[/color] based on the amount of Status cards in your deck.\nACT3: Generating a Status grants 1 {energyPrefix:energyIcons(1)}.",
   "DUNGEONSANDSPIRES-WILD_MAGIC_RELIC.flavor": "The power of the weave cannot be mastered, it is unpredictable",
   "DUNGEONSANDSPIRES-WILD_MAGIC_RELIC.title": "Wild Magic",
-  "DUNGEONSANDSPIRES-FIRE_OF_CREATION_RELIC.description": "Exhausting a status gives you 1 [gold]Potency[/gold]",
+  "DUNGEONSANDSPIRES-FIRE_OF_CREATION_RELIC.description": "Exhausting a status gives you 1 [color=#42edce]Potency[/color]",
   "DUNGEONSANDSPIRES-FIRE_OF_CREATION_RELIC.flavor": "That what burns turns into a new story.",
   "DUNGEONSANDSPIRES-FIRE_OF_CREATION_RELIC.title": "Fire Of Creation",
   "DUNGEONSANDSPIRES-LUNAR_SORCERER_RELIC.description": "ACT1: Once per combat, when [gold]Metamagic[/gold] reaches 0, gain 2 {energyPrefix:energyIcons(1)}.\nACT2: Heal 5hp when the last kill in an encounter is from Spell attack damage.\nACT3: Playing a [gold]Scrolled[/gold] spell or a spell affected by your [gold]Metamagic[/gold] you draw 1 card. ",
@@ -81,10 +81,14 @@
   "DUNGEONSANDSPIRES-GREAT_ONE_RELIC.description": "ACT1: Whenever you spend energy playing a [gold]Cantrip[/gold], draw 1 card.\nACT2: Gain 2 extra [gold]Otherworldy Patron Slots[/gold].\nACT3: After playing 3 cantrips, gain a missing [gold]Spellslot[/gold].",
   "DUNGEONSANDSPIRES-GREAT_ONE_RELIC.flavor": "I'm serving the greatest one with my upmost loyalty.",
   "DUNGEONSANDSPIRES-GREAT_ONE_RELIC.title": "Great Old One",
+  "DUNGEONSANDSPIRES-FIEND_RELIC.description": "ACT1: Start each combat with an extra [gold]Empower Patron[/gold].\nACT2: Deal 25% extra [gold]Fire[/gold] damage, [gold]Frostbite[/gold] is not decreased by your [gold]Fire[/gold] damage.\nACT3: [gold]Exhausting[/gold] a card restores a [gold]Spellslot[/gold].",
+  "DUNGEONSANDSPIRES-FIEND_RELIC.flavor": "From Hell i'm empowered, eternal fires I serve.",
+  "DUNGEONSANDSPIRES-FIEND_RELIC.title": "The Fiend",
+  "DUNGEONSANDSPIRES-HEXBLADE_RELIC.description": "ACT1: On turn start, transform a random Simple Weapon from your hand into a random Martial Weapon of equal cost and type.\nACT2: Weapon damage scales with [color=#42edce]Potency[/color].\nACT3: At combat start, apply [gold]Hex Mark[/gold] on a random enemy. It increases the effect of [color=#42edce]Potency[/color] on your weapon damage.",
+  "DUNGEONSANDSPIRES-HEXBLADE_RELIC.flavor": "My Patron is my blade, whatever form... it seeks blood.",
+  "DUNGEONSANDSPIRES-HEXBLADE_RELIC.title": "Hexblade",
 
-
-
-
+  
   "DUNGEONSANDSPIRES-AGONIZING_BLAST_RELIC.description": "Eldritch Blast gains damage equal to twice your potency",
   "DUNGEONSANDSPIRES-AGONIZING_BLAST_RELIC.flavor": "",
   "DUNGEONSANDSPIRES-AGONIZING_BLAST_RELIC.title": "Agonizing Blast",

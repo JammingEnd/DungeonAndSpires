@@ -1,3 +1,4 @@
+using BaseLib.Abstracts;
 using BaseLib.Utils;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Core;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Character;
@@ -9,18 +10,19 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Warlock;
 
 [Pool(typeof(WarlockCardPool))]
-public class ArmorOfAgathys() : SpellCard(1, 2, CardType.Skill, CardRarity.Basic, TargetType.Self)
+public class ArmorOfAgathys() : SpellCard(1, 2, CardType.Skill, CardRarity.Basic, TargetType.Self), ITranscendenceCard
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Cold];
 
     public override Dictionary<string, (int step, int mult)> PotencyVars => new()
     {
-        { "Thorns", (1, 2) }
+        { "Thorns", (2, 1) }
     };
 
     protected override IEnumerable<DynamicVar> CardVars =>
@@ -46,4 +48,6 @@ public class ArmorOfAgathys() : SpellCard(1, 2, CardType.Skill, CardRarity.Basic
         DynamicVars["ThornsBase"].UpgradeValueBy(2m);
         DynamicVars["ThornsExtra"].UpgradeValueBy(1m);
     }
+
+    public CardModel GetTranscendenceTransformedCard() => ModelDb.Get<ShieldOfVoices>();
 }

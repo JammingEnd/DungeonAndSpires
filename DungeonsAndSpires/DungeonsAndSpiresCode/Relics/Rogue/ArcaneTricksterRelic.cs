@@ -28,7 +28,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Relics.Rogue;
 [Pool(typeof(RogueRelicPool))]
 public class ArcaneTricksterRelic : SubclassRelic, IOnAncientDialogueDone, IOnRestSiteSpellOption
 {
-    public override RelicRarity Rarity => RelicRarity.None;
+    public override RelicRarity Rarity => RelicRarity.Event;
 
 
     public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<GhostGlovesRelic>();

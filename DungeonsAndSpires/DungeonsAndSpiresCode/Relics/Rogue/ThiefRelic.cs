@@ -18,7 +18,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Relics.Rogue;
 [Pool(typeof(RogueRelicPool))]
 public class ThiefRelic : SubclassRelic
 {
-    public override RelicRarity Rarity => RelicRarity.None;
+    public override RelicRarity Rarity => RelicRarity.Event;
     public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<GoldenKeyRelic>();
     public override async Task InitialBonus() { }
     public override async Task Act2Bonus() { }

@@ -24,7 +24,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Relics.Fighter;
 [Pool(typeof(FighterRelicPool))]
 public class EldritchKnightRelic : SubclassRelic, IOnAncientDialogueDone, IOnRestSiteSpellOption
 {
-    public override RelicRarity Rarity => RelicRarity.None;
+    public override RelicRarity Rarity => RelicRarity.Event;
     public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<ClearmetalBladeRelic>();
     
     public override async Task InitialBonus() { }

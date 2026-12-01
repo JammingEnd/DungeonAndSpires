@@ -18,7 +18,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Relics.Rogue;
 [Pool(typeof(RogueRelicPool))]
 public class AssassinRelic : SubclassRelic
 {
-    public override RelicRarity Rarity => RelicRarity.None;
+    public override RelicRarity Rarity => RelicRarity.Starter;
     
     public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<LeechingKnifeRelic>();
     

@@ -1,3 +1,5 @@
+using BaseLib.Utils;
+using DungeonsAndSpires.DungeonsAndSpiresCode.Character;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Powers;
 using DungeonsAndSpires.DungeonsAndSpiresCode.SpellSlots;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Tags;
@@ -11,6 +13,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Relics.Warlock;
 
+[Pool(typeof(WarlockRelicPool))]
 public class GreatOneRelic : SubclassRelic
 {
     public override RelicRarity Rarity { get; }
