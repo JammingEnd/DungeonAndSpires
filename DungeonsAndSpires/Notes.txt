@@ -121,6 +121,23 @@ Characters:
             ? Spending energy on Cantrips draws 1 card
             ? Gain 2 extra Otherworldy patreon slots
             ? playing 3 cantrips in a turn gives a missing spellslot
+            
+        items  (EB = eldritch Blast)
+            - EB damage with potency x
+            - Gain 2 EB, all EB are upgraded x
+            - First spell cast gives plating equal to level x
+            - ALL EB gain SOW enchant (on combat start)
+            - start combat with 2 Potency
+            - ALL EB gain apply reverb
+            - gain 2 max spellslot
+            - ALL EB gain cold damage type
+            - ALL EB deal -5 damage but gain replay1
+            - Arcane exhaustions give energy next turn equal to half their level
+            - on combat start, select 2 spell, they gain Ritual
+            - Start the first 3 turns with 1 extra Empower Patron
+            - Gain 1 Energy on turn start, first spell cast each turn is exhausted
+            - first time you gain Potency each turn, draw 2 cards 
+            
     
     Druis:
         -Full Spellcaster + simple weapons
