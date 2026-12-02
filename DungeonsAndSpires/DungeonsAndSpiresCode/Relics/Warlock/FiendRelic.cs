@@ -19,7 +19,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Relics.Warlock;
 public class FiendRelic : SubclassRelic
 {
     public override RelicRarity Rarity => RelicRarity.Event;
-    
+    public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<DemonWingsRelic>();
     // start each combat with 1 extra Empower Patron
     public override async Task InitialBonus() { }
     // increased fire damage + cold not removed when dealing fire damage

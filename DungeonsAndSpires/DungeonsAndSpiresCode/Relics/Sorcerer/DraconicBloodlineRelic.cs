@@ -23,7 +23,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Relics.Sorcerer;
 [Pool(typeof(SorcererRelicPool))]
 public class DraconicBloodlineRelic : SubclassRelic
 {
-    public override RelicRarity Rarity => RelicRarity.None;
+    public override RelicRarity Rarity => RelicRarity.Starter;
     public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<DivineScalesRelic>();
     //max hp
     public override async Task InitialBonus()

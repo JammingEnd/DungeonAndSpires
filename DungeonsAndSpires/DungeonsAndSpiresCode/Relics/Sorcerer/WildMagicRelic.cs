@@ -20,7 +20,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Relics.Sorcerer;
 [Pool(typeof(SorcererRelicPool))]
 public class WildMagicRelic : SubclassRelic, IOnSpellSlotAmountChanged
 {
-    public override RelicRarity Rarity => RelicRarity.None;
+    public override RelicRarity Rarity => RelicRarity.Event;
     public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<FireOfCreationRelic>();
     public override async Task InitialBonus()
     {

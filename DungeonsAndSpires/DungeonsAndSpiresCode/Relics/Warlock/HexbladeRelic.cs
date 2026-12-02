@@ -22,7 +22,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Relics.Warlock;
 public class HexbladeRelic : SubclassRelic
 {
     public override RelicRarity Rarity => RelicRarity.Event;
-    
+    public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<PatronBladeRelic>();
     // on turn start, a random simpleWeapon card turns into a Martial weapon card of the same cost and type
     public override async Task InitialBonus() { }
     // Weapon damage scales with Potency

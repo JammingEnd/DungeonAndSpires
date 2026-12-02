@@ -10,13 +10,15 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Models;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Relics.Warlock;
 
 [Pool(typeof(WarlockRelicPool))]
 public class GreatOneRelic : SubclassRelic
 {
-    public override RelicRarity Rarity { get; }
+    public override RelicRarity Rarity => RelicRarity.Starter;
+    public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<HisThirdEyeRelic>();
     public override async Task InitialBonus() { }
 
     // gain extra Slots
