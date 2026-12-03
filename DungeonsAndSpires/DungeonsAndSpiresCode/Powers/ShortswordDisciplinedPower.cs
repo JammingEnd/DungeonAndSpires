@@ -16,6 +16,8 @@ public class ShortswordDisciplinedPower : DungeonsAndSpiresPower
     
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        if(cardPlay.Player != Owner.Player)
+            return;
         var card = cardPlay.Card;
         if (card.EnergyCost.GetResolved() >= 2 && card.Type == CardType.Attack)
         {

@@ -31,6 +31,7 @@ public class EldritchKnightRelic : SubclassRelic, IOnAncientDialogueDone, IOnRes
     public override async Task Act2Bonus() { }
     public override async Task Act3Bonus() { }
     
+    
     [SavedProperty]
     public List<SerializableCard> PickedSpells { get; set; } = new();
     
@@ -40,7 +41,6 @@ public class EldritchKnightRelic : SubclassRelic, IOnAncientDialogueDone, IOnRes
         {
             return;
         }
-
         await OptionSelection();
     }
     public override bool TryModifyRestSiteOptions(Player player, ICollection<RestSiteOption> options)

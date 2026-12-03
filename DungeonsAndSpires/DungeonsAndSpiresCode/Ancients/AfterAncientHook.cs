@@ -17,9 +17,7 @@ public class AfterAncientHook : CustomSingletonModel
         {
             return;
         }
-
-        // IMPORTANT: GetById/GetByIdOrNull<AncientEventModel> throw InvalidCastException for
-        // non-ancient ids (they do a raw (T)value cast). Resolve as the base type, then type-check.
+        
         if (ModelDb.GetByIdOrNull<AbstractModel>(id) is not AncientEventModel ancient)
         {
             return;

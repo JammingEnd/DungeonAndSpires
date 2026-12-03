@@ -84,7 +84,7 @@
   "DUNGEONSANDSPIRES-MODIFY_MEMORY.title": "Modify Memory",
   "DUNGEONSANDSPIRES-IMMOLATION.description": "Target takes 50% more [gold]Fire[/gold] damage this turn.",
   "DUNGEONSANDSPIRES-IMMOLATION.title": "Immolation",
-  "DUNGEONSANDSPIRES-INSECT_PLAGUE.description": "{HasPotencyStep:cond:[color=#42edce]Potent{IfPotentUpgrade:cond:+|}[/color] {PotencyStep:diff()}.\n|}For every power on the enemy, apply [color=#42edce]{Poison:diff()}[/color] [gold]Poison[/gold].",
+  "DUNGEONSANDSPIRES-INSECT_PLAGUE.description": "{HasPotencyStep:cond:[color=#42edce]Potent{IfPotentUpgrade:cond:+|}[/color] {PotencyStep:diff()}.\n|}For every effect on the enemy, apply [color=#42edce]{Poison:diff()}[/color] [gold]Poison[/gold].",
   "DUNGEONSANDSPIRES-INSECT_PLAGUE.title": "Insect Plague",
   "DUNGEONSANDSPIRES-MAELSTROM.description": "Deal {Damage:diff()} damage 2 times.\nIf this kills the enemy, attack a random enemy again.\nScales with [gold]Strength[/gold]",
   "DUNGEONSANDSPIRES-MAELSTROM.title": "Maelstrom",
@@ -537,7 +537,7 @@
   "DUNGEONSANDSPIRES-WINTER_HOWL.title": "Winter Howl",
   "DUNGEONSANDSPIRES-WINTER_HOWL.description": "Deal {Damage:diff()} damage.\nApply {Frostbite:diff()} [gold]Frostbite[/gold].\nWhenever [gold]Frostbite[/gold] reaches 10, set it to 1 and give ALL players 15 [gold]Block[/gold].",
 
-  "DUNGEONSANDSPIRES-SHIELD_OF_VOICES.description": "{HasPotencyStep:cond:[color=#42edce]Potent{IfPotentUpgrade:cond:+|}[/color] {PotencyStep:diff()}.\n|}Gain {Block:diff()} [gold]Block[/gold].\nThis turn, while you have block, reflect [color=#42edce]{Thorns:diff()}[/color] Damage to the enemy as [gold]Cold[/gold] damage.\nWhen your [gold]Block[/gold] is not broken or an enemy dies, regain {Slots:diff()} [gold]Spellslots[/gold].",
+  "DUNGEONSANDSPIRES-SHIELD_OF_VOICES.description": "{HasPotencyStep:cond:[color=#42edce]Potent{IfPotentUpgrade:cond:+|}[/color] {PotencyStep:diff()}.\n|}Gain {Block:diff()} [gold]Block[/gold].\nThis turn, while you have block, reflect [color=#42edce]{Thorns:diff()}[/color] Damage to the enemy as [gold]Cold[/gold] damage.\nregain {Slots:diff()} [gold]Spellslots[/gold] next turn.",
   "DUNGEONSANDSPIRES-SHIELD_OF_VOICES.title": "Shield Of Voices",
   "DUNGEONSANDSPIRES-BASTION_OF_PATRON.description": "Whenever you gain [color=#42edce]Potency[/color], gain 1 extra.",
   "DUNGEONSANDSPIRES-BASTION_OF_PATRON.title": "Bastion Of The Patron"

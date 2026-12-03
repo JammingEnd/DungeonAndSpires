@@ -44,6 +44,8 @@ public class HexbladeRelic : SubclassRelic
         if(player != Owner)
             return;
         var hand = PileType.Hand.GetPile(Owner).Cards.Where(c => c is SimpleWeaponCard);
+        if (hand.Count() <= 0)
+            return;
         var card = Owner.RunState.Rng.CombatCardSelection.NextItem(hand);
 
         var newCard = ModelDb.CardPool<DASMartialWeaponCardPool>().AllCards.Where(c =>

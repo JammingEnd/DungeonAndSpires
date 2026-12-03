@@ -5,6 +5,7 @@ using DungeonsAndSpires.DungeonsAndSpiresCode.Relics;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Relics;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
@@ -26,4 +27,8 @@ public class AgonizingBlastRelic : DungeonsAndSpiresRelic
         return Owner.PlayerCombatState.GetPotency();
 
     }
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromCard<EldritchBlast>()
+    ];
 }

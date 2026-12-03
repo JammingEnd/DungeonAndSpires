@@ -57,11 +57,7 @@ public class ShieldOfVoicesPower : DungeonsAndSpiresPower
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        if (Owner.Block > 0 || _enemyDied)
-        {
-            await SpellslotsCmd.RestoreHighestMissingSlots(choiceContext, player, Amount);
-        }
-        
+        await SpellslotsCmd.RestoreHighestMissingSlots(choiceContext, player, Amount);
         await PowerCmd.Remove(this);
     }
 }

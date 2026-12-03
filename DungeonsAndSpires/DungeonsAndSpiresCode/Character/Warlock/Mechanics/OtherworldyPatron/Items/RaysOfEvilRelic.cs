@@ -4,6 +4,7 @@ using DungeonsAndSpires.DungeonsAndSpiresCode.Relics;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Character.Mechanics.OtherworldyPatron.Items;
@@ -34,4 +35,8 @@ public class RaysOfEvilRelic : DungeonsAndSpiresRelic
             await CardPileCmd.RemoveFromDeck(card);
         }
     }
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromCard<EldritchBlast>()
+    ];
 }
