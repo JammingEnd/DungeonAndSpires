@@ -41,14 +41,16 @@ public class ArcaneTricksterRelic : SubclassRelic, IOnAncientDialogueDone, IOnRe
     private bool _potencyGranted;
     [SavedProperty]
     public List<SerializableCard> PickedSpells { get; set; } = new();
+
+    private bool _hasSelected;
     // act1: choose spells
     public async Task OnAncientDialogueDone(AncientEventModel ancient)
     {
-        if (CurrentLevel < 1)
+        if (CurrentLevel < 1 || _hasSelected)
         {
             return;
         }
-
+        _hasSelected = true;
         await OptionSelection();
     }
     public override bool TryModifyRestSiteOptions(Player player, ICollection<RestSiteOption> options)
@@ -60,6 +62,12 @@ public class ArcaneTricksterRelic : SubclassRelic, IOnAncientDialogueDone, IOnRe
 
         options.Add(new SpellSelectionRestSiteOption(player));
         return true;
+    }
+
+    public override Task BeforeCombatStart()
+    {
+        _hasSelected = false;
+        return base.BeforeCombatStart();
     }
     private async Task OptionSelection()
     {

@@ -46,9 +46,13 @@ internal static class AncientDialogueDonePatch
     {
         foreach (var model in runState.IterateHookListeners(null).OfType<IOnAncientDialogueDone>())
         {
-            var abstractModel = (AbstractModel)(object)model;
+            if (model is not RelicModel relic || relic.Owner != ancient.Owner)
+            {
+                continue;
+            }
+
             await model.OnAncientDialogueDone(ancient);
-            abstractModel.InvokeExecutionFinished();
+            relic.InvokeExecutionFinished();
         }
         RunManager.Instance.Proceed();
     }

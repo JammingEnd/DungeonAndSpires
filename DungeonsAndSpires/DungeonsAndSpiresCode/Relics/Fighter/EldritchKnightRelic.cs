@@ -34,13 +34,16 @@ public class EldritchKnightRelic : SubclassRelic, IOnAncientDialogueDone, IOnRes
     
     [SavedProperty]
     public List<SerializableCard> PickedSpells { get; set; } = new();
-    
+
+    private bool _hasSelected;
+
     public async Task OnAncientDialogueDone(AncientEventModel ancient)
     {
-        if (CurrentLevel < 1)
+        if (CurrentLevel < 1 || _hasSelected)
         {
             return;
         }
+        _hasSelected = true;
         await OptionSelection();
     }
     public override bool TryModifyRestSiteOptions(Player player, ICollection<RestSiteOption> options)
@@ -52,6 +55,12 @@ public class EldritchKnightRelic : SubclassRelic, IOnAncientDialogueDone, IOnRes
 
         options.Add(new SpellSelectionRestSiteOption(player));
         return true;
+    }
+
+    public override Task BeforeCombatStart()
+    {
+        _hasSelected = false;
+        return base.BeforeCombatStart();
     }
     private async Task OptionSelection()
     {
