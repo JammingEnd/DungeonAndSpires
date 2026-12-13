@@ -20,7 +20,7 @@
   "DUNGEONSANDSPIRES-FINESSE.title": "Finesse",
   "DUNGEONSANDSPIRES-FINESSE.description": "Finesse weapons can use Dexterity to add to their damage, whichever is highest.",
   "DUNGEONSANDSPIRES-TWOHANDED.title": "Two-Handed",
-  "DUNGEONSANDSPIRES-TWOHANDED.description": "Two-handed weapons deal 20% more damage on subsequent attacks with the same weapon.",
+  "DUNGEONSANDSPIRES-TWOHANDED.description": "Two-handed weapons gain a combo, increasing their damage bonus for each consecutive two-handed attack. [gold]Switch[/gold] carries the combo between weapons.",
   "DUNGEONSANDSPIRES-FIRE.title": "Fire",
   "DUNGEONSANDSPIRES-FIRE.description": "Fire damage type.",
   "DUNGEONSANDSPIRES-COLD.title": "Cold",

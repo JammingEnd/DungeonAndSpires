@@ -1,9 +1,11 @@
 using BaseLib.Utils;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Core;
+using DungeonsAndSpires.DungeonsAndSpiresCode.Character;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Keywords;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.CardPools;
@@ -44,17 +46,18 @@ public class ShortswordCursed() : SimpleWeaponCard(1, CardType.Attack, CardRarit
 
         var status = statuses[Owner.RunState.Rng.CombatCardSelection.NextInt(statuses.Count)];
 
-        var colorless = ModelDb.CardPool<ColorlessCardPool>().AllCards.ToList();
-        if (colorless.Count == 0)
+        var spells = ModelDb.CardPool<DASSpellCardPool>().AllCards.ToList();
+        if (spells.Count == 0)
         {
             return;
         }
-        var newCard = colorless[Owner.RunState.Rng.CombatCardSelection.NextInt(colorless.Count)];
+        var newCard = spells[Owner.RunState.Rng.CombatCardSelection.NextInt(spells.Count)];
         var card = CombatState.CreateCard(newCard, Owner);
         if (IsUpgraded)
         {
             CardCmd.Upgrade(card);
         }
+        card.AddKeyword(CoreKeywords.Scrolled);
         await CardCmd.Transform(status, card);
     }
 
@@ -62,4 +65,9 @@ public class ShortswordCursed() : SimpleWeaponCard(1, CardType.Attack, CardRarit
     {
         DynamicVars.Damage.UpgradeValueBy(3m);
     }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromKeyword(CoreKeywords.Scrolled)
+    ];
 }

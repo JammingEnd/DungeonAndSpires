@@ -4,6 +4,7 @@ using DungeonsAndSpires.DungeonsAndSpiresCode.Character;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Keywords;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Powers;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Tags;
+using DungeonsAndSpires.DungeonsAndSpiresCode.Combo;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -21,7 +22,7 @@ public abstract class MartialWeaponCard(int cost, CardType type, CardRarity rari
     public virtual TwoHandedPower? TwoHandedPower => null;
 
     // Damage multiplier while this weapon's two-handed stance is up.
-    public virtual decimal TwoHandedDamageMultiplier => 1.2m;
+    public virtual decimal TwoHandedDamageMultiplier => 1.1m;
 
     // handles the 'next weapon attack does potent damage'.
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)

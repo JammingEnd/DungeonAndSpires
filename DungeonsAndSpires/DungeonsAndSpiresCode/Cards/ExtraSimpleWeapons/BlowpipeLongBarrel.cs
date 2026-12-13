@@ -49,4 +49,8 @@ public class BlowpipeLongBarrel() : ExtraSimpleWeaponCard(3, CardType.Attack, Ca
     {
         EnergyCost.UpgradeBy(-1);
     }
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromCard(ModelDb.Card<Dart>()),
+    ];
 }

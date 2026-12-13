@@ -69,6 +69,7 @@
     <ItemGroup>
         <Folder Include="DungeonsAndSpiresCode\Cards\ExtraSimpleWeapons\" />
         <Folder Include="DungeonsAndSpiresCode\Character\Fighter\" />
+        <Folder Include="DungeonsAndSpiresCode\Combo\" />
         <Folder Include="DungeonsAndSpiresCode\DynamicVars\" />
         <Folder Include="DungeonsAndSpiresCode\Hooks\" />
         <Folder Include="DungeonsAndSpires\images\card_portraits\big\"/>
@@ -85,6 +86,7 @@
     <ItemGroup>
       <Reference Include="InventoryLib">
         <HintPath>..\..\..\.local\share\Steam\steamapps\common\Slay the Spire 2\mods\InventoryLib\InventoryLib.dll</HintPath>
+        <Private>false</Private>
       </Reference>
     </ItemGroup>
 
@@ -117,5 +119,24 @@
         <Exec Command="&quot;$(GodotPath)&quot; --headless --export-pack &quot;BasicExport&quot; &quot;$(ModsPath)$(MSBuildProjectName)/$(MSBuildProjectName).pck&quot;"
               EnvironmentVariables="IsInnerGodotExport=true;MSBUILDDISABLENODEREUSE=1"
               ContinueOnError="WarnAndContinue"/>
+    </Target>
+
+    <!--
+      Godot's export (dotnet/embed_build_outputs=false) dumps the full .NET publish output
+      (.deps.json, GodotSharp.dll, GodotSharpEditor.dll, referenced mod DLLs) into the mods
+      folder next to the .pck. The game already provides GodotSharp and loads InventoryLib as
+      its own mod, so strip those stray files. Runs only on the outer publish, after the
+      Godot export completes (skipped during Godot's inner publish via IsInnerGodotExport).
+    -->
+    <Target Name="CleanupModsFolder" AfterTargets="GodotPublish" Condition="'$(IsInnerGodotExport)' != 'true'">
+        <Message Text="Removing non-mod files from mods folder." Importance="high"/>
+        <ItemGroup>
+            <_ModTrash Include="$(ModsPath)$(MSBuildProjectName)/$(MSBuildProjectName).deps.json" />
+            <_ModTrash Include="$(ModsPath)$(MSBuildProjectName)/GodotSharp.dll" />
+            <_ModTrash Include="$(ModsPath)$(MSBuildProjectName)/GodotSharpEditor.dll" />
+            <_ModTrash Include="$(ModsPath)$(MSBuildProjectName)/InventoryLib.dll" />
+            <_ModTrash Include="$(ModsPath)$(MSBuildProjectName)/InventoryLib.pdb" />
+        </ItemGroup>
+        <Delete Files="@(_ModTrash)" />
     </Target>
 </Project>

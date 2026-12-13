@@ -2,6 +2,7 @@ using BaseLib.Abstracts;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Core;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Tags;
 using DungeonsAndSpires.DungeonsAndSpiresCode.WeaponPlays;
+using DungeonsAndSpires.DungeonsAndSpiresCode.Combo;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;

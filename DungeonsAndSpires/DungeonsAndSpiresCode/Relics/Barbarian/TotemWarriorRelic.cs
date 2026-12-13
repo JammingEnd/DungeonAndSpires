@@ -61,7 +61,7 @@ public class TotemWarriorRelic : SubclassRelic
     }
 
     // act2: taking damage outside of combat starts the next 2 combats with 2 extra energy
-    public override decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
     {
         if (CurrentLevel >= 2 && target == Owner.Creature && !CombatManager.Instance.IsInProgress)
         {

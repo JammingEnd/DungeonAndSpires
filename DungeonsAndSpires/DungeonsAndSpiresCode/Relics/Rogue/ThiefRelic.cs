@@ -35,7 +35,7 @@ public class ThiefRelic : SubclassRelic
     }
 
     // act1: damage taken outside of combat is halved
-    public override decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
     {
         if (CurrentLevel < 1 || target != Owner.Creature || CombatManager.Instance.IsInProgress)
         {
