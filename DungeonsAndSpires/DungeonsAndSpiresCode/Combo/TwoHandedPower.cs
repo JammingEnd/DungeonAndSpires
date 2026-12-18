@@ -9,8 +9,11 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Combo;
 
-public abstract class TwoHandedPower : DungeonsAndSpiresPower
+public class TwoHandedPower : DungeonsAndSpiresPower
 {
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer,
         CardModel? cardSource, CardPlay? cardPlay)
     {
@@ -22,12 +25,7 @@ public abstract class TwoHandedPower : DungeonsAndSpiresPower
         {
             return 1m;
         }
-        if (card.TwoHandedPower?.Id == Id)
-        {
-            return GetComboMultiplier(card.TwoHandedDamageMultiplier);
-        }
-        // if the card has switch, apply its multiplier too
-        return Owner.GetPower<SwitchPower>() != null ? GetComboMultiplier(card.TwoHandedDamageMultiplier) : 1m;
+        return GetComboMultiplier(card.TwoHandedDamageMultiplier);
     }
 
     // Amount is the combo counter. Each combo level scales the weapon's damage bonus.
@@ -45,25 +43,4 @@ public abstract class TwoHandedPower : DungeonsAndSpiresPower
             await maverick.OnTwoHandedLost();
         }
     }
-}
-
-public class HalberdTwoHandedPower : TwoHandedPower
-{
-    public override PowerType Type => PowerType.Buff;
-    public override PowerStackType StackType => PowerStackType.Counter;
-}
-public class MaulTwoHandedPower : TwoHandedPower
-{
-    public override PowerType Type => PowerType.Buff;
-    public override PowerStackType StackType => PowerStackType.Counter;
-}
-public class SpearTwoHandedPower : TwoHandedPower
-{
-    public override PowerType Type => PowerType.Buff;
-    public override PowerStackType StackType => PowerStackType.Counter;
-}
-public class GreatswordTwoHandedPower : TwoHandedPower
-{
-    public override PowerType Type => PowerType.Buff;
-    public override PowerStackType StackType => PowerStackType.Counter;
 }

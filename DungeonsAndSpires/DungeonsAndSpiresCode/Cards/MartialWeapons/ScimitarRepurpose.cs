@@ -12,7 +12,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.MartialWeapons;
 
 public class ScimitarRepurpose() : MartialWeaponCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Slashing, CoreKeywords.Finesse, CardKeyword.Exhaust];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Finesse, CardKeyword.Exhaust];
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [

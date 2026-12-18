@@ -5,7 +5,6 @@ using DungeonsAndSpires.DungeonsAndSpiresCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.HoverTips;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Barbarian;
 
@@ -21,9 +20,4 @@ public class BeautyInAnger() : MartialWeaponCard(2, CardType.Power, CardRarity.A
     {
         AddKeyword(CardKeyword.Innate);
     }
-    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-    [
-        HoverTipFactory.FromCard<Reckless>(),
-        HoverTipFactory.FromCard<AfterPunch>(),
-    ];
 }

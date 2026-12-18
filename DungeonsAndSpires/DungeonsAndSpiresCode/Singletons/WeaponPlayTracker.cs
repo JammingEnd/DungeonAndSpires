@@ -34,7 +34,7 @@ public class WeaponPlayTracker() : CustomSingletonModel(HookType.Combat)
         }
 
         bool twoHandedAttack = card.Type == CardType.Attack
-            && card is MartialWeaponCard martial && martial.TwoHandedPower != null;
+            && card is MartialWeaponCard martial && martial.IsTwoHanded;
         state.LastWasTwoHandedAttack = twoHandedAttack;
 
         if (!card.Tags.Contains(DASCoreCardtags.Weapon))

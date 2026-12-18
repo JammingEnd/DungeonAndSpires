@@ -18,7 +18,6 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.MartialWeapons;
 public class MpSpearCoatWave() : MartialWeaponCard(2, CardType.Skill, CardRarity.Rare, TargetType.AllAllies)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded];
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Get<SpearTwoHandedPower>();
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [

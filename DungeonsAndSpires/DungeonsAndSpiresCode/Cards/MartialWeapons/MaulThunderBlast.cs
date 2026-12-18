@@ -17,7 +17,6 @@ public class MaulThunderBlast() : MartialWeaponCard(2, CardType.Skill, CardRarit
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded, CardKeyword.Exhaust];
 
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Power<MaulTwoHandedPower>();
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [

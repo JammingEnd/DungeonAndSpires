@@ -13,7 +13,6 @@ public class GreatswordOppressive() : MartialWeaponCard(2, CardType.Power, CardR
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded];
 
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Power<GreatswordTwoHandedPower>();
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

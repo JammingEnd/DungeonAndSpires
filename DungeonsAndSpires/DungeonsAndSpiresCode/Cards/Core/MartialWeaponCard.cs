@@ -17,9 +17,9 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Core;
 public abstract class MartialWeaponCard(int cost, CardType type, CardRarity rarity, TargetType target) : CoreCard(cost, type, rarity, target)
 {
     protected override HashSet<CardTag> CanonicalTags => [DASCoreCardtags.Weapon];
-    
-    // Defines what Twohanded power belongs to this card.
-    public virtual TwoHandedPower? TwoHandedPower => null;
+
+    // Whether this weapon is two-handed (drives the shared TwoHandedPower combo).
+    public bool IsTwoHanded => Keywords.Contains(CoreKeywords.TwoHanded);
 
     // Damage multiplier while this weapon's two-handed stance is up.
     public virtual decimal TwoHandedDamageMultiplier => 1.1m;

@@ -13,7 +13,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.MartialWeapons;
 
 public class ScimitarQuickSlash() : MartialWeaponCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Slashing, CoreKeywords.Finesse];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Finesse];
     
     public bool DipUsedThisTurn { get; set; }
 

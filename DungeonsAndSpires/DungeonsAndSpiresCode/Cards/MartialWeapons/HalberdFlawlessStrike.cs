@@ -17,9 +17,8 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.MartialWeapons;
 
 public class HalberdFlawlessStrike() : MartialWeaponCard(3, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Slashing, CoreKeywords.TwoHanded];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded];
 
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Power<HalberdTwoHandedPower>();
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [

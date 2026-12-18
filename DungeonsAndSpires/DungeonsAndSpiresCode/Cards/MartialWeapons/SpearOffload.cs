@@ -12,7 +12,6 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.MartialWeapons;
 
 public class SpearOffload() : MartialWeaponCard(3, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Power<SpearTwoHandedPower>();
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

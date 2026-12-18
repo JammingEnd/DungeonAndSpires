@@ -13,7 +13,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.MartialWeapons;
 
 public class ScimitarLightspeed() : MartialWeaponCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Slashing, CoreKeywords.Finesse];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Finesse];
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [

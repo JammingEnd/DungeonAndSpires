@@ -20,7 +20,7 @@ public class WinterHowl() : SimpleWeaponCard(0, CardType.Attack, CardRarity.Anci
         new PowerVar<FrostbitePower>("Frostbite", 3)
     ];
 
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Cold, CoreKeywords.Bludgeoning];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Cold];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

@@ -13,7 +13,6 @@ public class HalberdHolyGuard() : MartialWeaponCard(2, CardType.Power, CardRarit
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded];
 
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Power<HalberdTwoHandedPower>();
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

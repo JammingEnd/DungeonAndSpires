@@ -12,7 +12,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.MartialWeapons;
 
 public class LongswordConduit() : MartialWeaponCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Slashing];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [];
 
     // Dips are twice as effective on this weapon.
     public override int DipStrengthMultiplier => 2;

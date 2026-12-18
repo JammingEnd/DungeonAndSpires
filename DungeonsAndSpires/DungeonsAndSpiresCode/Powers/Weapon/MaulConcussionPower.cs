@@ -1,4 +1,3 @@
-using DungeonsAndSpires.DungeonsAndSpiresCode.Keywords;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -19,7 +18,8 @@ public class MaulConcussionPower : DungeonsAndSpiresPower
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         var card = cardPlay.Card;
-        if (cardPlay.Player != Owner.Player || card.Type != CardType.Attack || !card.Keywords.Contains(CoreKeywords.Bludgeoning))
+        // TODO: rework — previously only Bludgeoning attacks applied Weak/Vulnerable.
+        if (cardPlay.Player != Owner.Player || card.Type != CardType.Attack)
         {
             return;
         }

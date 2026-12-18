@@ -16,7 +16,6 @@ public class HalberdStance() : MartialWeaponCard(1, CardType.Skill, CardRarity.U
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
 
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Power<HalberdTwoHandedPower>();
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [

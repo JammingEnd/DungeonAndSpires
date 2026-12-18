@@ -67,7 +67,6 @@ public class QuarterstaffPoleStorage() : SimpleWeaponCard(0, CardType.Skill, Car
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromKeyword(CoreKeywords.Bludgeoning),
         DipTips.Dip
     ];
 

@@ -14,46 +14,38 @@ public class TwoHandedHandler() : CustomSingletonModel(HookType.Combat)
 {
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var wanted = (cardPlay.Card as MartialWeaponCard)?.TwoHandedPower;
+        var card = cardPlay.Card;
         var creature = cardPlay.Player.Creature;
+        bool isTwoHanded = card is MartialWeaponCard martial && martial.IsTwoHanded;
         var current = creature.Powers.OfType<TwoHandedPower>().FirstOrDefault();
         var switchPower = creature.GetPower<SwitchPower>();
 
-        // Same types increases combo
-        if (current != null && wanted != null && current.Id == wanted.Id)
+        // Consecutive two-handed card → combo +1.
+        if (isTwoHanded && current != null)
         {
             int combo = await PowerCmd.ModifyAmount(choiceContext, current, 1, creature, cardPlay.Card);
             await FireCombo(choiceContext, creature, combo);
             return;
         }
 
-        // Different type, with switch present, increased combo, -1 switch
-        if (current != null && wanted != null && switchPower != null)
+        // First two-handed card → start a new combo.
+        if (isTwoHanded && current == null)
         {
-            int carried = current.Amount + 1;
-            await PowerCmd.ModifyAmount(choiceContext, switchPower, -1, null, null);
-            await PowerCmd.Remove(current);
-            await PowerCmd.Apply(choiceContext, (PowerModel)wanted.ToMutable(), creature, carried, creature, cardPlay.Card);
-            await FireCombo(choiceContext, creature, carried);
+            await PowerCmd.Apply<TwoHandedPower>(choiceContext, creature, 1, creature, cardPlay.Card);
             return;
         }
 
-        // no-twohanded with switch, just reduces switch but keeps combo
-        if (current != null && wanted == null && switchPower != null)
-        {
-            await PowerCmd.ModifyAmount(choiceContext, switchPower, -1, null, null);
-            return;
-        }
-
-        // other instances lose the combo
+        // Non-two-handed card: Switch keeps the combo; otherwise lose it.
         if (current != null)
         {
-            await PowerCmd.Remove(current);
-        }
-        // Apply the initial stack
-        if (wanted != null)
-        {
-            await PowerCmd.Apply(choiceContext, (PowerModel)wanted.ToMutable(), creature, 1, creature, cardPlay.Card);
+            if (switchPower != null)
+            {
+                await PowerCmd.ModifyAmount(choiceContext, switchPower, -1, null, null);
+            }
+            else
+            {
+                await PowerCmd.Remove(current);
+            }
         }
     }
 

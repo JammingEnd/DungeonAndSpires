@@ -18,7 +18,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.MartialWeapons;
 
 public class LongswordAlchemy() : MartialWeaponCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Slashing];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [];
 
     // The dip types the player can choose from.
     public override IEnumerable<CardKeyword> ElementOptions =>

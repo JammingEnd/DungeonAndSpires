@@ -11,6 +11,11 @@ public static class CoreKeywords
     [KeywordProperties(AutoKeywordPosition.Before)]
     public static CardKeyword Potent;
     
+    // spells who have concentration apply an effect as an orb, removing the card from your hand until concentration breaks
+    [CustomEnum("Concentration")] 
+    [KeywordProperties(AutoKeywordPosition.After)]
+    public static CardKeyword Concentration;
+    
     [CustomEnum("Heightened1")] 
     [KeywordProperties(AutoKeywordPosition.Before)]
     public static CardKeyword Heightened1;
@@ -73,18 +78,6 @@ public static class CoreKeywords
     [KeywordProperties(AutoKeywordPosition.After)]
     public static CardKeyword Lightning;
     
-    [CustomEnum("Piercing")] 
-    [KeywordProperties(AutoKeywordPosition.After)]
-    public static CardKeyword Piering;
-    
-    [CustomEnum("Slashing")] 
-    [KeywordProperties(AutoKeywordPosition.After)]
-    public static CardKeyword Slashing;
-    
-    [CustomEnum("Bludgeoning")] 
-    [KeywordProperties(AutoKeywordPosition.After)]
-    public static CardKeyword Bludgeoning;
-    
     [CustomEnum("Acid")] 
     [KeywordProperties(AutoKeywordPosition.After)]
     public static CardKeyword Acid;
@@ -92,4 +85,5 @@ public static class CoreKeywords
     [CustomEnum("Poison")] 
     [KeywordProperties(AutoKeywordPosition.After)]
     public static CardKeyword Poison;
+    
 }

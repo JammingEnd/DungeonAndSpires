@@ -19,9 +19,8 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.MartialWeapons;
 
 public class MaulBackbreaker() : MartialWeaponCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Bludgeoning, CoreKeywords.TwoHanded];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded];
 
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Power<MaulTwoHandedPower>();
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [

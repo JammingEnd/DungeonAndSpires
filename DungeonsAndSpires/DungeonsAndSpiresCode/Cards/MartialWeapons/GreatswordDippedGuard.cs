@@ -17,7 +17,6 @@ public class GreatswordDippedGuard() : MartialWeaponCard(1, CardType.Power, Card
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded];
 
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Power<GreatswordTwoHandedPower>();
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [

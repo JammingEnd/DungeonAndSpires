@@ -21,9 +21,7 @@ public class ShortbowBarbedPoint() : SimpleWeaponCard(1, CardType.Attack, CardRa
     ];
 
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
-    [
-        CoreKeywords.Piering
-    ];
+    [];
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [

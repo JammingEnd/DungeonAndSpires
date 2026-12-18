@@ -1,4 +1,3 @@
-using DungeonsAndSpires.DungeonsAndSpiresCode.Keywords;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Tags;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -27,8 +26,9 @@ public class CrossbowWeaponStashPower : DungeonsAndSpiresPower
             return;
         }
 
+        // TODO: rework — previously only Piercing weapon attacks were drawn.
         var candidates = drawPile
-            .Where(c => c.Tags.Contains(DASCoreCardtags.Weapon) && c.Type == CardType.Attack && c.Keywords.Contains(CoreKeywords.Piering))
+            .Where(c => c.Tags.Contains(DASCoreCardtags.Weapon) && c.Type == CardType.Attack)
             .ToList();
         if (candidates.Count == 0)
         {

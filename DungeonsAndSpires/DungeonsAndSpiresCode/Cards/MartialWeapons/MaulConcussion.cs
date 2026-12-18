@@ -17,7 +17,6 @@ public class MaulConcussion() : MartialWeaponCard(1, CardType.Skill, CardRarity.
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded, CardKeyword.Exhaust];
 
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Power<MaulTwoHandedPower>();
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [

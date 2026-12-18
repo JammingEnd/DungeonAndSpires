@@ -16,7 +16,6 @@ public class DaggerCriticalStrike() : SimpleWeaponCard(2, CardType.Attack, CardR
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
     [
-        CoreKeywords.Piering,
         CoreKeywords.Finesse
     ];
 

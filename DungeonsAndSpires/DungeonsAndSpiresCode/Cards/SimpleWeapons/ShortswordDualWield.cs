@@ -16,7 +16,6 @@ public class ShortswordDualWield() : SimpleWeaponCard(1, CardType.Attack, CardRa
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
     [
-        CoreKeywords.Piering,
         CoreKeywords.Finesse
     ];
 

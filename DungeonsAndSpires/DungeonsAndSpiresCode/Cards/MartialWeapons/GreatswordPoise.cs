@@ -16,7 +16,6 @@ public class GreatswordPoise() : MartialWeaponCard(2, CardType.Skill, CardRarity
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded, CardKeyword.Exhaust];
 
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Power<GreatswordTwoHandedPower>();
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [

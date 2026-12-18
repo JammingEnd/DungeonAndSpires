@@ -15,7 +15,6 @@ public class MaulEarthshaker() : MartialWeaponCard(2, CardType.Power, CardRarity
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded];
 
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Power<MaulTwoHandedPower>();
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [

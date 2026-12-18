@@ -79,6 +79,8 @@
     </ItemGroup>
 
     <ItemGroup>
+      <Content Include="design.md" />
+      <Content Include="Feedback_digest.md" />
       <Content Include="Notes.txt" />
       <Content Include="Technical_details.txt" />
     </ItemGroup>

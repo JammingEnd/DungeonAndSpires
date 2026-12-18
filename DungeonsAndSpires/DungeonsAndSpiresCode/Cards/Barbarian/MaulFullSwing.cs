@@ -17,9 +17,8 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Barbarian;
 [Pool(typeof(BarbarianCardPool))]
 public class MaulFullSwing() : MartialWeaponCard(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Bludgeoning, CoreKeywords.TwoHanded];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded];
 
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Power<MaulTwoHandedPower>();
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [

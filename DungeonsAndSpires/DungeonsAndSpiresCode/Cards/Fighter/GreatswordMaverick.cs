@@ -16,8 +16,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Fighter;
 [Pool(typeof(FighterCardPool))]
 public class GreatswordMaverick() : MartialWeaponCard(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded, CoreKeywords.Slashing];
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Power<GreatswordTwoHandedPower>();
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded];
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [

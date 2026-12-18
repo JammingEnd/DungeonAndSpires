@@ -12,18 +12,18 @@ using MegaCrit.Sts2.Core.Models.Powers;
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 
 
-public class SappingSting() : SpellCard(0, 1, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
+public class SappingSting() : SpellCard(0, 1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     public override Dictionary<string, (int step, int mult)> PotencyVars => new()
     {
-        { "Poison", (4, 3) },
-        { "Weak", (4, 1) }
+        { "Poison", (3, 2) },
+        { "Weak", (3, 1) }
     };
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new PowerVar<PoisonPower>("Poison", 3),
-        new PowerVar<WeakPower>("Weak", 1)
+        new PowerVar<PoisonPower>("Poison", 6),
+        new PowerVar<WeakPower>("Weak", 2)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

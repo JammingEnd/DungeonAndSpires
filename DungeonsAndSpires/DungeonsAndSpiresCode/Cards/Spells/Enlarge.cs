@@ -1,5 +1,6 @@
 using DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Core;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Character;
+using DungeonsAndSpires.DungeonsAndSpiresCode.Concentration.Orbs;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -8,11 +9,12 @@ using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
 
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Models;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 
 
-public class Enlarge() : SpellCard(2, 2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public class Enlarge() : SpellCard(2, 2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CardVars =>
     [
@@ -22,8 +24,11 @@ public class Enlarge() : SpellCard(2, 2, CardType.Power, CardRarity.Uncommon, Ta
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<StrengthPower>(choiceContext, Owner.Creature, DynamicVars["Strength"].IntValue, Owner.Creature, this);
-        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars["Block"].IntValue, ValueProp.Unpowered, cardPlay);
+        var orb = (EnlargeOrb)ModelDb.Orb<EnlargeOrb>().ToMutable();
+        await orb.SetValue(this, DynamicVars["Strength"].IntValue, 0, false);
+        await OrbCmd.Channel(choiceContext, orb, Owner);
+        
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block.IntValue, ValueProp.Unpowered, cardPlay);
     }
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>

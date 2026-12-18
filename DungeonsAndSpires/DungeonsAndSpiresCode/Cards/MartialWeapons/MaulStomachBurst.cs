@@ -18,7 +18,6 @@ public class MaulStomachBurst() : MartialWeaponCard(1, CardType.Skill, CardRarit
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded];
 
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Power<MaulTwoHandedPower>();
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [

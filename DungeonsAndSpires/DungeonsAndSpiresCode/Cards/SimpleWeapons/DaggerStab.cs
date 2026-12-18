@@ -13,7 +13,6 @@ public class DaggerStab() : SimpleWeaponCard(0, CardType.Attack, CardRarity.Comm
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
     [
-        CoreKeywords.Piering,
         CoreKeywords.Finesse
     ];
 

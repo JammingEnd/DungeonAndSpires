@@ -1,4 +1,3 @@
-using DungeonsAndSpires.DungeonsAndSpiresCode.Keywords;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -19,7 +18,8 @@ public class DaggerCriticalStrikePower : DungeonsAndSpiresPower
 
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
-        if (dealer != Owner || cardSource == null || !cardSource.Keywords.Contains(CoreKeywords.Piering))
+        // TODO: rework — previously only Piercing attacks scaled this.
+        if (dealer != Owner || cardSource == null)
         {
             return 0;
         }
@@ -28,7 +28,8 @@ public class DaggerCriticalStrikePower : DungeonsAndSpiresPower
 
     public override async Task AfterDamageGiven(PlayerChoiceContext choiceContext, Creature? dealer, DamageResult result, ValueProp props, Creature target, CardModel? cardSource)
     {
-        if (dealer != Owner || cardSource == null || !cardSource.Keywords.Contains(CoreKeywords.Piering))
+        // TODO: rework — previously only Piercing attacks scaled this.
+        if (dealer != Owner || cardSource == null)
         {
             return;
         }

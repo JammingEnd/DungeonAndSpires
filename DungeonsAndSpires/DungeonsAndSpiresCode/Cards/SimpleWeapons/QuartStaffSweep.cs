@@ -12,9 +12,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.SimpleWeapons;
 public class QuartStaffSweep() : SimpleWeaponCard(1, CardType.Attack, CardRarity.Common, TargetType.AllEnemies)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
-    [
-        CoreKeywords.Bludgeoning
-    ];
+    [];
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [

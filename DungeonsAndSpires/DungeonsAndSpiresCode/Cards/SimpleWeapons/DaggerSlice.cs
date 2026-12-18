@@ -15,7 +15,6 @@ public class DaggerSlice() : SimpleWeaponCard(1, CardType.Attack, CardRarity.Rar
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
     [
-        CoreKeywords.Slashing,
         CoreKeywords.Finesse
     ];
 
@@ -32,7 +31,6 @@ public class DaggerSlice() : SimpleWeaponCard(1, CardType.Attack, CardRarity.Rar
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromKeyword(CoreKeywords.Slashing),
         HoverTipFactory.FromKeyword(CoreKeywords.Finesse)
     ];
 

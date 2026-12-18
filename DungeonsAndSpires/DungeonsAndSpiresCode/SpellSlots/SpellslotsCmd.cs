@@ -100,6 +100,35 @@ public static class SpellslotsCmd
         OnChanged?.Invoke(player);
     }
     
+    public static async Task RestoreLowestMissingSlots(PlayerChoiceContext context, Player player, int amount)
+    {
+        var state = player.PlayerCombatState?.GetSpellslotsState();
+        if (state == null || amount <= 0)
+            return;
+
+        if (CombatManager.Instance.IsOverOrEnding)
+            return;
+
+        var combatState = player.Creature.CombatState;
+        foreach (var (level, slot) in state.Spellslots.OrderBy(slot => slot.Key))
+        {
+            if (amount <= 0)
+                break;
+
+            int missing = slot.GetMax() - slot.GetCurrent();
+            int restore = Math.Min(amount, missing);
+            if (restore > 0)
+            {
+                slot.Add(restore);
+                amount -= restore;
+                if (combatState != null)
+                    await SpellslotsHook.OnGained(combatState, context, player, level, restore);
+            }
+        }
+
+        OnChanged?.Invoke(player);
+    }
+    
     /// <summary>
     /// Change the max spellslots someone has, also refills said spellslots, so use it only at the start of combat
     /// </summary>

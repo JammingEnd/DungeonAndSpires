@@ -17,11 +17,11 @@ public class FrostbitePower : DungeonsAndSpiresPower
     public override PowerType Type => PowerType.Debuff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
+    // TODO: rework — Bludgeoning was removed from the damage-type weakness.
     private static readonly CardKeyword[] VulnerableTypes =
     [
         CoreKeywords.Thunder,
-        CoreKeywords.Lightning,
-        CoreKeywords.Bludgeoning
+        CoreKeywords.Lightning
     ];
 
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)

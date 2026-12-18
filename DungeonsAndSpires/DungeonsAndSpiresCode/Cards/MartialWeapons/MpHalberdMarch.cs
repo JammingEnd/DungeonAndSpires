@@ -13,7 +13,6 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.MartialWeapons;
 public class MpHalberdMarch() : MartialWeaponCard(0, CardType.Skill, CardRarity.Rare, TargetType.AnyAlly)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded, CardKeyword.Retain, CardKeyword.Exhaust];
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Get<HalberdTwoHandedPower>();
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

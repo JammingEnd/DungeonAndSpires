@@ -25,7 +25,7 @@ public class GreatswordOppressivePower : DungeonsAndSpiresPower
         }
 
         bool twoHandedAttack = cardPlay.Card.Type == CardType.Attack
-            && cardPlay.Card is MartialWeaponCard martial && martial.TwoHandedPower != null;
+            && cardPlay.Card is MartialWeaponCard martial && martial.IsTwoHanded;
 
         if (!twoHandedAttack)
         {

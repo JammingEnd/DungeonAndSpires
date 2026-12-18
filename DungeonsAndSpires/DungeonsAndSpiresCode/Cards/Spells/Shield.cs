@@ -11,13 +11,13 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 
 
-public class Shield() : SpellCard(1, 1, CardType.Power, CardRarity.Common, TargetType.Self)
+public class Shield() : SpellCard(1, 1, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     public override bool UsesSpellSlot => false;
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new BlockVar(6, ValueProp.Unpowered)
+        new BlockVar(3, ValueProp.Unpowered)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -27,6 +27,6 @@ public class Shield() : SpellCard(1, 1, CardType.Power, CardRarity.Common, Targe
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Block.UpgradeValueBy(3m);
+        DynamicVars.Block.UpgradeValueBy(1m);
     }
 }

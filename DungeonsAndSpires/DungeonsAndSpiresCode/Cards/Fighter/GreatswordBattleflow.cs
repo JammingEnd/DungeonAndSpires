@@ -20,7 +20,6 @@ public class GreatswordBattleflow() : MartialWeaponCard(1, CardType.Skill, CardR
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded];
 
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Power<GreatswordTwoHandedPower>();
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [

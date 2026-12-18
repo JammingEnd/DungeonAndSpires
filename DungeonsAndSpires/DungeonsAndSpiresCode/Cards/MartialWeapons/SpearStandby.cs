@@ -17,7 +17,6 @@ public class SpearStandby() : MartialWeaponCard(1, CardType.Skill, CardRarity.Co
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded];
 
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Power<SpearTwoHandedPower>();
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [

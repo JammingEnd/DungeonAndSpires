@@ -60,6 +60,8 @@ public class SorcererCharacter : PlaceholderCharacterModel
         }
     }
 
+    public override int BaseOrbSlotCount => 2;
+
     public override string CustomIconTexturePath => "Sorcerer/character_icon_sorcerer.png".CharacterUiPath();
     public override string CustomCharacterSelectIconPath => "Sorcerer/char_select_sorcerer.png".CharacterUiPath();
     public override string CustomCharacterSelectLockedIconPath => "Sorcerer/char_select_sorcerer_locked.png".CharacterUiPath();

@@ -59,7 +59,8 @@ public class WarlockCharacter : PlaceholderCharacterModel, IHasInventory
             return icon;
         }
     }
-
+    
+    public override int BaseOrbSlotCount => 2;
     public override string CustomIconTexturePath => "Warlock/character_icon_warlock.png".CharacterUiPath();
     public override string CustomCharacterSelectIconPath => "Warlock/char_select_warlock.png".CharacterUiPath();
     public override string CustomCharacterSelectLockedIconPath => "Warlock/char_select_warlock_locked.png".CharacterUiPath();

@@ -17,7 +17,7 @@ public class BlowpipeLongBarrel() : ExtraSimpleWeaponCard(3, CardType.Attack, Ca
     private const int BaseDamage = 5;
     private const int DamagePerDart = 5;
 
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Piering];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [];
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [

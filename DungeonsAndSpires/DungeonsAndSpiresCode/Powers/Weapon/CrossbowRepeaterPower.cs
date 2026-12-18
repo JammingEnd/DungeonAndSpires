@@ -1,4 +1,3 @@
-using DungeonsAndSpires.DungeonsAndSpiresCode.Keywords;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Tags;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
@@ -19,8 +18,8 @@ public class CrossbowRepeaterPower : DungeonsAndSpiresPower
     {
         modifiedCost = originalCost;
 
-        bool affected = card.Keywords.Contains(CoreKeywords.Piering)
-            || (card.Type == CardType.Attack && (card.Tags.Contains(DASCoreCardtags.Bow) || card.Tags.Contains(DASCoreCardtags.Cantrip)));
+        // TODO: rework — previously Piercing cards also cost 1 less.
+        bool affected = card.Type == CardType.Attack && (card.Tags.Contains(DASCoreCardtags.Bow) || card.Tags.Contains(DASCoreCardtags.Cantrip));
         if (!affected)
         {
             return false;

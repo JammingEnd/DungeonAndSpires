@@ -17,7 +17,6 @@ public class HalberdHoldBack() : MartialWeaponCard(1, CardType.Skill, CardRarity
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded];
 
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Power<HalberdTwoHandedPower>();
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [

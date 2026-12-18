@@ -18,7 +18,6 @@ public class DaggerSmoothMoves() : SimpleWeaponCard(2, CardType.Attack, CardRari
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
     [
-        CoreKeywords.Piering,
         CoreKeywords.Finesse,
         CardKeyword.Exhaust
     ];
@@ -35,11 +34,6 @@ public class DaggerSmoothMoves() : SimpleWeaponCard(2, CardType.Attack, CardRari
         int hits = (int)DynamicVars["Hits"].GetCalculatedValue(cardPlay.Target);
         await CommonActions.CardAttack(this, cardPlay, hits).Execute(choiceContext);
     }
-
-    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-    [
-        HoverTipFactory.FromKeyword(CoreKeywords.Piering)
-    ];
 
     protected override void OnUpgrade()
     {

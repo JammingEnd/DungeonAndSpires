@@ -18,7 +18,6 @@ public class ShortswordCursed() : SimpleWeaponCard(1, CardType.Attack, CardRarit
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
     [
-        CoreKeywords.Piering,
         CoreKeywords.Finesse
     ];
 

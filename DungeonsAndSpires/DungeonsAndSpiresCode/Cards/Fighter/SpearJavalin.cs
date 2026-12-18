@@ -15,9 +15,8 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Fighter;
 [Pool(typeof(FighterCardPool))]
 public class SpearJavalin() : MartialWeaponCard(0, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Piering, CoreKeywords.TwoHanded];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded];
 
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Power<SpearTwoHandedPower>();
     public override decimal TwoHandedDamageMultiplier => 1.5m;
 
     protected override IEnumerable<DynamicVar> CardVars =>

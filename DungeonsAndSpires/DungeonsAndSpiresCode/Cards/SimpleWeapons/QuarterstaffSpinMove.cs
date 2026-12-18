@@ -15,9 +15,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.SimpleWeapons;
 public class QuarterstaffSpinMove() : SimpleWeaponCard(0, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
-    [
-        CoreKeywords.Bludgeoning
-    ];
+    [];
 
     protected override bool HasEnergyCostX => true;
 

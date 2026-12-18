@@ -14,7 +14,6 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Powers;
 public class MpGreatswordStar() : MartialWeaponCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded, CardKeyword.Retain, CardKeyword.Exhaust];
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Get<GreatswordTwoHandedPower>();
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<VigorPower>("vigor", 2)];
 

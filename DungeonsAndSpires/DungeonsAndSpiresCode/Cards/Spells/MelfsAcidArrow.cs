@@ -2,6 +2,8 @@ using DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Core;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Character;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Extensions;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Keywords;
+using DungeonsAndSpires.DungeonsAndSpiresCode.Powers.TransformationPowers;
+using DungeonsAndSpires.DungeonsAndSpiresCode.Transform;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -20,35 +22,33 @@ public class MelfsAcidArrow() : SpellCard(2, 1, CardType.Attack, CardRarity.Comm
         CoreKeywords.Acid
     ];
 
+    // each 1 potency, 2 more Marooned is transformed 
     public override Dictionary<string, (int step, int mult)> PotencyVars => new()
     {
-        { "Damage", (3, 2) },
-        { "Vulnerable", (3, 1) }
+        { "Transform", (1, 2)}
     };
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(5, ValueProp.Unpowered),
         new PowerVar<VulnerablePower>("Vulnerable", 2)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await DamageCmd.Attack(DynamicVars["Damage"].GetCalculatedValue()).FromCard(this, cardPlay).Targeting(cardPlay.Target).Execute(choiceContext);
-        await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target, DynamicVars["Vulnerable"].GetCalculatedValue(), Owner.Creature, this);
+        await PowerCmd.Apply<VulnerablePower>(choiceContext, cardPlay.Target, DynamicVars["Vulnerable"].IntValue, Owner.Creature, this);
+        await cardPlay.Target.TransformTo<MaroonedPower>(choiceContext, Owner.Creature, this, (int)DynamicVars["Transform"].GetCalculatedValue(), 1);
     }
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
         HoverTipFactory.FromKeyword(CoreKeywords.Potent),
-        HoverTipFactory.FromPower<PoisonPower>(),
-        HoverTipFactory.FromPower<VulnerablePower>()
+        HoverTipFactory.FromPower<VulnerablePower>(),
+        HoverTipFactory.FromPower<MaroonedPower>()
     ];
 
     protected override void OnUpgrade()
     {
-        DynamicVars["DamageBase"].UpgradeValueBy(3m);
-        DynamicVars["DamageExtra"].UpgradeValueBy(2m);
-        DynamicVars["VulnerableBase"].UpgradeValueBy(1m);
+        DynamicVars["Vulnerable"].UpgradeValueBy(1m);
+        DynamicVars["VulnerableExtra"].UpgradeValueBy(1m);
     }
 }

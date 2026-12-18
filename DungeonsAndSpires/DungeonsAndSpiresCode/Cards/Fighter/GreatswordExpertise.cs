@@ -20,7 +20,6 @@ public class GreatswordExpertise() : MartialWeaponCard(1, CardType.Skill, CardRa
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.TwoHanded];
 
-    public override TwoHandedPower? TwoHandedPower => ModelDb.Power<GreatswordTwoHandedPower>();
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [

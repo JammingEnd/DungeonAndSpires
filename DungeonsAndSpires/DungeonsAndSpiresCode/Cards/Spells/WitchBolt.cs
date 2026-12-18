@@ -1,6 +1,7 @@
 using BaseLib.Utils;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Core;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Character;
+using DungeonsAndSpires.DungeonsAndSpiresCode.Concentration.Orbs;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Extensions;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Keywords;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Powers;
@@ -15,7 +16,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 
-[Pool(typeof(EventCardPool))]
+[Pool(typeof(DASSpellCardPool))]
 public class WitchBolt() : SpellCard(1, 1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
@@ -26,32 +27,34 @@ public class WitchBolt() : SpellCard(1, 1, CardType.Attack, CardRarity.Common, T
     public override Dictionary<string, (int step, int mult)> PotencyVars => new()
     {
         { "Damage", (3, 4) },
-        { "AfterDamage", (3, 2) }
     };
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
         new DamageVar(9, ValueProp.Unpowered),
-        new DamageVar("AfterDamage", 4, ValueProp.Unpowered)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         decimal damage = DynamicVars["Damage"].GetCalculatedValue();
         await DamageCmd.Attack(damage).FromCard(this, cardPlay).Targeting(cardPlay.Target).Execute(choiceContext);
-        await PowerCmd.Apply<WitchBoltPower>(choiceContext, cardPlay.Target, DynamicVars["AfterDamage"].IntValue, Owner.Creature, this);
+
+        var orb = (WitchBoltOrb)ModelDb.Orb<WitchBoltOrb>().ToMutable();
+        orb.SetValue(this, DynamicVars["DamageBase"].IntValue, 0);
+        orb.SetTarget(cardPlay.Target);
+        await OrbCmd.Channel(choiceContext, orb, Owner);
     }
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromKeyword(CoreKeywords.Potent)
+        HoverTipFactory.FromKeyword(CoreKeywords.Potent),
+        HoverTipFactory.FromKeyword(CoreKeywords.Concentration),
+        HoverTipFactory.FromOrb<WitchBoltOrb>(),
     ];
 
     protected override void OnUpgrade()
     {
         DynamicVars["DamageBase"].UpgradeValueBy(3m);
         DynamicVars["DamageExtra"].UpgradeValueBy(2m);
-        DynamicVars["AfterDamageBase"].UpgradeValueBy(2m);
-        DynamicVars["AfterDamageExtra"].UpgradeValueBy(1m);
     }
 }

@@ -15,7 +15,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.MartialWeapons;
 
 public class ScimitarVitalInfection() : MartialWeaponCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Slashing, CoreKeywords.Finesse];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Finesse];
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
