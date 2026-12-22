@@ -20,8 +20,8 @@ public class ShieldPower : DungeonsAndSpiresPower
             return;
         }
 
-        var orbQueue = Owner.Player?.PlayerCombatState?.OrbQueue;
-        int orbCount = orbQueue?.Orbs.OfType<SpellOrbModel>().Count() ?? 0;
+
+        int orbCount = Owner.Player.GetTotalSpellOrbs();
         if (orbCount <= 0)
         {
             return;

@@ -25,7 +25,8 @@ public class SpiritOfDeath() : SpellCard(4, 2, CardType.Attack, CardRarity.Uncom
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(15, ValueProp.Unpowered)
+        new DamageVar(15, ValueProp.Unpowered),
+        new IntVar("orbTurns", 3)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -34,7 +35,7 @@ public class SpiritOfDeath() : SpellCard(4, 2, CardType.Attack, CardRarity.Uncom
 
         int orbAmount = DynamicVars["TransformBase"].IntValue;
         var orb = (SpiritOfDeathOrb)ModelDb.Orb<SpiritOfDeathOrb>().ToMutable();
-        await orb.SetValue(this, orbAmount, orbAmount);
+        await orb.SetValue(this,DynamicVars["orbTurns"].IntValue, orbAmount, orbAmount);
         await OrbCmd.Channel(choiceContext, orb, Owner);
     }
 

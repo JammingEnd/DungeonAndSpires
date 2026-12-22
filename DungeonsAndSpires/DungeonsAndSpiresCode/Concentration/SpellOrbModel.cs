@@ -8,10 +8,13 @@ using MegaCrit.Sts2.Core.Bindings.MegaSpine;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Nodes.Cards;
+using MegaCrit.Sts2.addons.mega_text;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Concentration;
 
@@ -25,6 +28,8 @@ public abstract class SpellOrbModel : CustomOrbModel
     public override string? CustomPassiveSfx => "event:/sfx/characters/defect/defect_dark_passive";
     public override string? CustomEvokeSfx => "event:/sfx/characters/defect/defect_dark_evoke";
     public override string? CustomChannelSfx => "event:/sfx/characters/defect/defect_dark_channel";
+
+    public virtual Color _orbColor => new Color(0.5f, 0f, 0.65f);
     
     public override Node2D? CreateCustomSprite()
     {
@@ -35,7 +40,7 @@ public abstract class SpellOrbModel : CustomOrbModel
             .Instantiate<Node2D>(PackedScene.GenEditState.Disabled);
         new MegaSprite(dark.GetNode("SpineSkeleton"))
             .GetAnimationState().SetAnimation("idle_loop");
-        dark.Modulate = new Color(0.5f, 0f, 0.7f, 1.0f);
+        dark.Modulate = _orbColor;
         dark.Scale = new Vector2(1.1f, 1.1f);
         container.AddChild(dark);
         // front layer: glass orb (bright green core)
@@ -44,8 +49,30 @@ public abstract class SpellOrbModel : CustomOrbModel
             .Instantiate<Node2D>(PackedScene.GenEditState.Disabled);
         new MegaSprite(glass.GetNode("SpineSkeleton"))
             .GetAnimationState().SetAnimation("idle_loop");
-        glass.Modulate = new Color(0.5f, 0f, 0.7f, 0.5f);
+        glass.Modulate = new Color(_orbColor.R, _orbColor.G, _orbColor.B, 0.5f);
         container.AddChild(glass);
+
+        // Duplicate the passive-value label to show the concentration duration.
+        // Runs once the sprite is in the tree (parent = VisualContainer, grandparent = Orb root).
+        container.TreeEntered += () =>
+        {
+            var orb = container.GetParent()?.GetParent();
+            var passive = orb?.GetNode<MegaLabel>("LabelContainer/PassiveAmount");
+            if (orb == null || passive == null)
+            {
+                return;
+            }
+            var label = passive.Duplicate() as MegaLabel;
+            if (label == null)
+            {
+                return;
+            }
+            orb.AddChild(label);
+            label.GlobalPosition = passive.GlobalPosition + new Vector2(-38, 24);
+            _durationLabel = label;
+            _durationLabel.Text = $"{_duration}";
+        };
+
         return container;
     }
     
@@ -54,12 +81,26 @@ public abstract class SpellOrbModel : CustomOrbModel
     protected int PassiveValue { get; private set; }
     protected int EvokeValue { get; private set; }
 
+    private int _duration;
+    public int Duration
+    {
+        get => _duration;
+    }
+    public void ModifyDuration(int newDuration) =>  _duration += newDuration;
+    public void SetDuration(int  newDuration) =>  _duration = newDuration;
+
     private bool _usesPotency;
-    public async Task SetValue(SpellCard card, decimal passive, int evoke, bool usesPotency = true)
+
+    private MegaLabel? _durationLabel;
+
+    public async Task SetValue(SpellCard card, int duration, decimal passive, int evoke, bool usesPotency = true)
     {
         _assignedCard = card;
+        var nCard = NCard.FindOnTable(card);
         await CardPileCmd.RemoveFromCombat(card, true);
-        
+        nCard?.QueueFreeSafely();
+
+        _duration = duration;
         PassiveValue = (int)passive;
         EvokeValue = evoke;
         _usesPotency = usesPotency;
@@ -79,7 +120,7 @@ public abstract class SpellOrbModel : CustomOrbModel
     {
         var enemies = CombatState.GetOpponentsOf(Owner.Creature);
         _assignedCard.HasBeenRemovedFromState = false;
-        await CardPileCmd.Add(_assignedCard, PileType.Draw);
+        await CardPileCmd.Add(_assignedCard, PileType.Discard);
         CardCmd.Preview(_assignedCard, 0.3f);
         return enemies;
     }
@@ -88,4 +129,18 @@ public abstract class SpellOrbModel : CustomOrbModel
     [
         HoverTipFactory.FromCard(_assignedCard)
     ];
+
+    public override async Task AfterPlayerTurnStartEarly(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (Owner == player)
+        {
+            this._duration--;
+            if(_durationLabel != null)
+                _durationLabel.Text = $"{_duration}";
+            if (Duration <= 0)
+            {
+                await OrbCmd.Evoke(choiceContext, player, this);
+            }
+        }
+    }
 }

@@ -25,13 +25,14 @@ public class CharmMonster() : SpellCard(1, 2, CardType.Skill, CardRarity.Uncommo
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new PowerVar<StrengthPower>("Strength", 2)
+        new PowerVar<StrengthPower>("Strength", 2),
+        new IntVar("orbTurns", 2)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         var orb = (CharmOrb)ModelDb.Orb<CharmOrb>().ToMutable();
-        await orb.SetValue(this, DynamicVars["Dexterity"].IntValue, 0);
+        await orb.SetValue(this, DynamicVars["orbTurns"].IntValue, DynamicVars["Dexterity"].IntValue, 0);
         await OrbCmd.Channel(choiceContext, orb, Owner);
     }
 

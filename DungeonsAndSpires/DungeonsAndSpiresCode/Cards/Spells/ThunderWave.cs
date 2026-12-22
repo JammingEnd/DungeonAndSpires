@@ -24,7 +24,7 @@ public class ThunderWave() : SpellCard(1, 1, CardType.Attack, CardRarity.Common,
 
     public override Dictionary<string, (int step, int mult)> PotencyVars => new()
     {
-        { "Damage", (4, 7) },
+        { "Damage", (4, 4) },
         { "Frail", (4, 1) }
     };
 

@@ -22,15 +22,9 @@ spells need a big overhaul. currently, your just slinging random spells with no 
 
 Archetypes:
 1. Concentration\
-    Conentration are like orbs. cards generate concentration effects which act just like orbs, they however do not evoke, at least not on their own. 
-2. Power transformation\
-    Stepping away from traditional DND, i want to implement an archetype that is centered around effects and upgrading/transforming them.\
-    this meaning, spells can apply weak and allat, and some card can transform 2 weak into Crumble or something
-    - Transformated powers should scale with Potency or by applies additionally by potency (!!! make potency more scarce)
-    - Weak -> Crumble (-35% less damage)
-    - Poison -> Hellfire (damage equal to stacks, increases by dealing fire damage as a type) OR (also requires 1 shocked) Emaciate (Triggers and decreases when attacked by Applier (Power is instanced by applier))
-    - Vulnerable -> Marooned (5% increased damage taken per stack, does not decrease) 
-    - Frail -> Enfeebled (next debuff gained (by applier) is applied twice) 
-    - Enfeebled -> Exposed (this turn, debuffs are applied twice on this enemy)
+    Conentration are like orbs. cards generate concentration effects which act just like orbs, they however do not evoke, at least not on their own. they have 
+2. Elemental\
+   Using the Shocked, Frostbite, Reverb. do stuff
+3. Spellslots
 
 

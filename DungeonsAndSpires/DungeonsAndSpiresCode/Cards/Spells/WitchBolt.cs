@@ -32,6 +32,7 @@ public class WitchBolt() : SpellCard(1, 1, CardType.Attack, CardRarity.Common, T
     protected override IEnumerable<DynamicVar> CardVars =>
     [
         new DamageVar(9, ValueProp.Unpowered),
+        new IntVar("orbTurns", 2)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -40,7 +41,7 @@ public class WitchBolt() : SpellCard(1, 1, CardType.Attack, CardRarity.Common, T
         await DamageCmd.Attack(damage).FromCard(this, cardPlay).Targeting(cardPlay.Target).Execute(choiceContext);
 
         var orb = (WitchBoltOrb)ModelDb.Orb<WitchBoltOrb>().ToMutable();
-        orb.SetValue(this, DynamicVars["DamageBase"].IntValue, 0);
+        orb.SetValue(this, DynamicVars["orbTurns"].IntValue, DynamicVars["DamageBase"].IntValue, 0);
         orb.SetTarget(cardPlay.Target);
         await OrbCmd.Channel(choiceContext, orb, Owner);
     }

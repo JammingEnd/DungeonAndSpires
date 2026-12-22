@@ -44,5 +44,13 @@ public class ShockedPower : DungeonsAndSpiresPower
 
         await PowerCmd.ModifyAmount(choiceContext, this, -Amount, null, null);
     }
-    
+
+    public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props,
+        Creature? dealer, CardModel? cardSource)
+    {
+        if (target == Owner && cardSource != null)
+        {
+            await PowerCmd.Decrement(this);
+        }   
+    }
 }

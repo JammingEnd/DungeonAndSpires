@@ -16,13 +16,14 @@ public class Haste() : SpellCard(3, 3, CardType.Skill, CardRarity.Uncommon, Targ
 {
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new PowerVar<DexterityPower>("Dexterity", 2)
+        new PowerVar<DexterityPower>("Dexterity", 2),
+        new IntVar("orbTurns", 3)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         var orb = (HasteOrb)ModelDb.Orb<HasteOrb>().ToMutable();
-        await orb.SetValue(this, DynamicVars["Dexterity"].IntValue, 0, false);
+        await orb.SetValue(this, DynamicVars["orbTurns"].IntValue, DynamicVars["Dexterity"].IntValue, 0, false);
         await OrbCmd.Channel(choiceContext, orb, Owner);
     }
 

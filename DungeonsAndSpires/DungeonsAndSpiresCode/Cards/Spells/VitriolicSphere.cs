@@ -29,7 +29,8 @@ public class VitriolicSphere() : SpellCard(6, 2, CardType.Skill, CardRarity.Rare
     [
         new PowerVar<VulnerablePower>("Vulnerable", 3),
         new IntVar("Damage", 10),
-        new IntVar("Transform", 5)
+        new IntVar("Transform", 5),
+        new IntVar("orbTurns", 2)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -40,7 +41,7 @@ public class VitriolicSphere() : SpellCard(6, 2, CardType.Skill, CardRarity.Rare
         
         int orbAmount = DynamicVars["TransformBase"].IntValue;
         var orb = (VitriolicOrb)ModelDb.Orb<VitriolicOrb>().ToMutable();
-        await orb.SetValue(this, orbAmount, orbAmount);
+        await orb.SetValue(this,DynamicVars["orbTurns"].IntValue, orbAmount, orbAmount);
         await OrbCmd.Channel(choiceContext, orb, Owner);
     }
 

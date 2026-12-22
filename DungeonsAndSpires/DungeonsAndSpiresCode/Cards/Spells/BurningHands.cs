@@ -28,12 +28,12 @@ public class BurningHands() : SpellCard(1, 2, CardType.Attack, CardRarity.Common
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(14, ValueProp.Unpowered)
+        new DamageVar(6, ValueProp.Unpowered)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await DamageCmd.Attack(DynamicVars["Damage"].GetCalculatedValue()).FromCard(this, cardPlay).Targeting(cardPlay.Target).Execute(choiceContext);
+        await DamageCmd.Attack(DynamicVars["Damage"].GetCalculatedValue()).WithHitCount(2).FromCard(this, cardPlay).Targeting(cardPlay.Target).Execute(choiceContext);
     }
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
@@ -43,6 +43,6 @@ public class BurningHands() : SpellCard(1, 2, CardType.Attack, CardRarity.Common
 
     protected override void OnUpgrade()
     {
-        DynamicVars["DamageBase"].UpgradeValueBy(4m);
+        DynamicVars["DamageBase"].UpgradeValueBy(2m);
     }
 }

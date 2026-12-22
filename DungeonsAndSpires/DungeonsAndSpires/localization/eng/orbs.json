@@ -6,8 +6,8 @@
   "DUNGEONSANDSPIRES-SANCTUARY_ORB.description": "[gold]Concentration[/gold]: Gain [gold]Block[/gold] on turn end and first enemy hit loses [gold]Strength[/gold].",
   "DUNGEONSANDSPIRES-SANCTUARY_ORB.smartDescription": "At the end of your turn, gain 10 [gold]Block[/gold].\nThe first enemy that hits you each turn loses 5 [gold]Strength[/gold].",
   "DUNGEONSANDSPIRES-VITRIOLIC_ORB.title": "Vitriolic Sphere (concentration).",
-  "DUNGEONSANDSPIRES-VITRIOLIC_ORB.description": "[gold]Concentration[/gold]: On turn start, [gold]Transform[/gold] [gold]Vulnerable[/gold] into equal [gold]Emaciate[/gold] and [gold]Weak[/gold].",
-  "DUNGEONSANDSPIRES-VITRIOLIC_ORB.smartDescription": "On turn start, [gold]Transform[/gold] up to {Passive} [gold]Vulnerable[/gold] into equal [gold]Emaciate[/gold] and [gold]Weak[/gold].",
+  "DUNGEONSANDSPIRES-VITRIOLIC_ORB.description": "[gold]Concentration[/gold]: On turn start, [gold]Transform[/gold] [gold]Vulnerable[/gold] into 5x [gold]Marooned[/gold] and equal [gold]Weak[/gold].",
+  "DUNGEONSANDSPIRES-VITRIOLIC_ORB.smartDescription": "On turn start, [gold]Transform[/gold] up to {Passive} [gold]Vulnerable[/gold] into equal [gold]Marooned[/gold] and [gold]Weak[/gold].",
   "DUNGEONSANDSPIRES-SPIRIT_OF_DEATH_ORB.title": "Spirit Of Death (concentration).",
   "DUNGEONSANDSPIRES-SPIRIT_OF_DEATH_ORB.description": "[gold]Concentration[/gold]: On turn start, [gold]Transform Poison[/gold] and [gold]Shocked[/gold] into [gold]Emaciate[/gold].\n[gold]Evoke[/gold]: Apply [gold]Poison[/gold] and [gold]Shocked[/gold] on All enemies.",
   "DUNGEONSANDSPIRES-SPIRIT_OF_DEATH_ORB.smartDescription": "On turn start, [gold]Transform[/gold] up to {Passive} [gold]Poison[/gold] and [gold]Shocked[/gold] into equal [gold]Emaciate[/gold].\n[gold]Evoke[/gold]: Apply 3 [gold]Poison[/gold] and [gold]Shocked[/gold] on All enemies."

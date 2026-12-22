@@ -2,6 +2,7 @@ using BaseLib.Utils;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Core;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Character;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Keywords;
+using DungeonsAndSpires.DungeonsAndSpiresCode.Powers;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Tags;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -25,22 +26,22 @@ public class RayOfFrost() : SpellCard(0, 1, CardType.Attack, CardRarity.Common, 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
         new DamageVar(6, ValueProp.Unpowered),
-        new PowerVar<WeakPower>("WeakPower", 1)
+        new PowerVar<FrostbitePower>("FrostbitePower", 2)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        await PowerCmd.Apply<FrostbitePower>(choiceContext, cardPlay.Target, DynamicVars["FrostbitePower"].IntValue, Owner.Creature, this);
         await DamageCmd.Attack(DynamicVars.Damage.IntValue).FromCard(this, cardPlay).Targeting(cardPlay.Target).Execute(choiceContext);
-        await PowerCmd.Apply<WeakPower>(choiceContext, cardPlay.Target, DynamicVars["WeakPower"].IntValue, Owner.Creature, this);
     }
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromPower<WeakPower>()
+        HoverTipFactory.FromPower<FrostbitePower>()
     ];
 
     protected override void OnUpgrade()
     {
         DynamicVars.Damage.UpgradeValueBy(1m);
-        DynamicVars["WeakPower"].UpgradeValueBy(1m);
+        DynamicVars["FrostbitePower"].UpgradeValueBy(1m);
     }
 }
