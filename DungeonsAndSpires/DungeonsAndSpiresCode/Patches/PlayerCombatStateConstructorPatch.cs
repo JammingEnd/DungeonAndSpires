@@ -19,7 +19,7 @@ internal class PlayerCombatStateConstructorPatch
     private static void Postfix(Player player, PlayerCombatState __instance)
     {
         DipField.State[__instance] = new DipState();
-        PotencyField.State[__instance] = new PotencyState();
+        PotencyField.State[__instance] = new PotencyState(player);
         WeaponPlayField.State[__instance] = new WeaponPlayState();
 
         AssignForSorcerer(player, __instance);

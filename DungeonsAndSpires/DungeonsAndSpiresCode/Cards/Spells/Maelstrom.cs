@@ -1,4 +1,5 @@
 using BaseLib.Utils;
+using DungeonsAndSpires.DungeonsAndSpiresCode.AbilityPotency;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Core;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Character;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Powers;
@@ -17,6 +18,7 @@ public class Maelstrom() : SpellCard(5, 2, CardType.Power, CardRarity.Uncommon, 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await PowerCmd.Apply<MaelstromPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
+        PotencyCmd.NotifyChanged(Owner);
     }
 
     protected override void OnUpgrade()

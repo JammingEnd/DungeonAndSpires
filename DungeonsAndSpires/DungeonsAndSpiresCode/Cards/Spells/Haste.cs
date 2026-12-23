@@ -12,7 +12,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 
-public class Haste() : SpellCard(3, 3, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public class Haste() : SpellCard(3, 2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CardVars =>
     [
@@ -31,6 +31,7 @@ public class Haste() : SpellCard(3, 3, CardType.Skill, CardRarity.Uncommon, Targ
     [
         HoverTipFactory.FromKeyword(CoreKeywords.Concentration),
         HoverTipFactory.FromOrb<HasteOrb>(),
+        HoverTipFactory.FromPower<DexterityPower>(),
     ];
 
     protected override void OnUpgrade()

@@ -22,7 +22,7 @@ public class WallOfForce() : SpellCard(5, 3, CardType.Power, CardRarity.Uncommon
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<WallOfForcePower>(choiceContext, Owner.Creature, 3, Owner.Creature, this);
+        await PowerCmd.Apply<WallOfForcePower>(choiceContext, Owner.Creature, DynamicVars.Block.IntValue, Owner.Creature, this);
     }
     
     protected override void OnUpgrade()

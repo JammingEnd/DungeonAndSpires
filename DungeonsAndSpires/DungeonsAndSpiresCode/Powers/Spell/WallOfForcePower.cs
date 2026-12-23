@@ -33,7 +33,7 @@ public class WallOfForcePower : DungeonsAndSpiresPower
     {
         if(target != Owner) return;
         if(_triggered) return;
-        await DamageCmd.Attack(Owner.Block).Targeting(dealer).Execute(choiceContext);
+        await CreatureCmd.Damage(choiceContext, dealer, Owner.Block, ValueProp.Unpowered, null);
         _triggered = true;
     } 
 }

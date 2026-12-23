@@ -15,7 +15,7 @@ public class ModifyMemoryPower : DungeonsAndSpiresPower, IOnConcentrationBroken
     {
         if (model.Owner == Owner.Player)
         {
-            await PowerCmd.Apply<ModifyMemoryStrengthPower>(ctx, Owner.CombatState.Enemies, Amount, Owner, null);
+            await PowerCmd.Apply<ModifyMemoryStrengthPower>(ctx, Owner.CombatState.HittableEnemies, Amount, Owner, null);
         }
     }
 }

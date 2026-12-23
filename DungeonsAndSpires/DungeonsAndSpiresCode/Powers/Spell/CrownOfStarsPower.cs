@@ -1,4 +1,5 @@
 using DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
+using DungeonsAndSpires.DungeonsAndSpiresCode.Concentration;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -8,11 +9,10 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Powers;
 
-public class CrownOfStarsPower : DungeonsAndSpiresPower
+public class CrownOfStarsPower : DungeonsAndSpiresPower, IOnConcentrationBroken
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
-    public override PowerInstanceType InstanceType => PowerInstanceType.Instanced;
 
     private bool _giveUpgraded;
 
@@ -20,24 +20,17 @@ public class CrownOfStarsPower : DungeonsAndSpiresPower
     {
         _giveUpgraded = giveUpgraded;
     }
-
-    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    
+    public async Task OnConcentrationBroken(PlayerChoiceContext ctx, SpellOrbModel model)
     {
-        if (player != Owner.Player)
+        for (int i = 0; i < Amount; i++)
         {
-            return;
-        }
-
-        for (int i = 0; i < 2; i++)
-        {
-            var strike = CombatState.CreateCard(ModelDb.Card<StarStrike>(), player);
+            var strike = CombatState.CreateCard(ModelDb.Card<StarStrike>(), Owner.Player);
             if (_giveUpgraded)
             {
                 strike.UpgradeInternal();
             }
-            await CardPileCmd.AddGeneratedCardToCombat(strike, PileType.Hand, player);
+            await CardPileCmd.AddGeneratedCardToCombat(strike, PileType.Hand, Owner.Player);
         }
-
-        await PowerCmd.Decrement(this);
     }
 }

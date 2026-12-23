@@ -27,10 +27,9 @@ public class WallOfFirePower : DungeonsAndSpiresPower
         {
             return;
         }
-        
-        await DamageCmd.Attack(_damage).WithHitCount(Amount).TargetingAllOpponents(CombatState).Execute(choiceContext);
         for (int i = 0; i < Amount; i++)
         {
+            await CreatureCmd.Damage(choiceContext, CombatState.HittableEnemies, _damage, ValueProp.Unpowered, Owner);
             CombatManager.Instance.History.Record(CombatState, new FireDamageEntry(Owner, CombatState.RoundNumber, CombatState.CurrentSide, CombatManager.Instance.History, CombatState.Players));
         }
     }

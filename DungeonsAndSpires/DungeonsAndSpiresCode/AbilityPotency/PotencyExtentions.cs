@@ -12,6 +12,21 @@ public static class PotencyExtentions
     public static int GetPotency(this PlayerCombatState state)
     {
         var potency = state.GetPotencyState();
-        return potency?.Current ?? 0;
+        if (potency == null)
+        {
+            return 0;
+        }
+
+        int current = potency.Current;
+
+        // Passive potency modifiers (e.g. Maelstrom: +Amount per Concentration).
+        var owner = potency.Owner;
+        var combatState = owner?.Creature.CombatState;
+        if (owner != null && combatState != null)
+        {
+            current += (int)PotencyHook.ModifyPotencyGain(combatState, owner, current, null, out _);
+        }
+
+        return current;
     }
 }

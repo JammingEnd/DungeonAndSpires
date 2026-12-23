@@ -26,15 +26,17 @@ public class Enlarge() : SpellCard(2, 2, CardType.Skill, CardRarity.Uncommon, Ta
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block.IntValue, ValueProp.Unpowered, cardPlay);
+        
         var orb = (EnlargeOrb)ModelDb.Orb<EnlargeOrb>().ToMutable();
         await orb.SetValue(this,DynamicVars["orbTurns"].IntValue, DynamicVars["Strength"].IntValue, 1, false);
         await OrbCmd.Channel(choiceContext, orb, Owner);
         
-        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block.IntValue, ValueProp.Unpowered, cardPlay);
     }
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
+        HoverTipFactory.FromOrb<EnlargeOrb>(),
         HoverTipFactory.FromPower<StrengthPower>()
     ];
 

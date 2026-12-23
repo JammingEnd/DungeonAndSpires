@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Concentration.Orbs;
@@ -31,6 +32,12 @@ public class SkywriteOrb : SpellOrbModel
         var card = Owner.RunState.Rng.CombatCardSelection.NextItem(CardPile.Get(PileType.Draw, Owner).Cards.Where(c => !c.Keywords.Contains(CardKeyword.Ethereal)));
         card.AddKeyword(CardKeyword.Ethereal);
         CardCmd.Preview(card);
+        base.Evoke(playerChoiceContext);
         return enemies;
     }
+
+    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+    [
+        HoverTipFactory.FromKeyword(CoreKeywords.Scrolled)
+    ];
 }

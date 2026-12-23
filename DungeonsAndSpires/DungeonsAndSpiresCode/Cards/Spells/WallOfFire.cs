@@ -27,11 +27,6 @@ public class WallOfFire() : SpellCard(4, 2, CardType.Power, CardRarity.Uncommon,
         await PowerCmd.Apply<WallOfFirePower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
     }
 
-    protected override IEnumerable<IHoverTip> ExtraHoverTips =>
-    [
-        HoverTipFactory.FromKeyword(CoreKeywords.Fire)
-    ];
-
     protected override void OnUpgrade()
     {
         AddKeyword(CoreKeywords.Ritual);

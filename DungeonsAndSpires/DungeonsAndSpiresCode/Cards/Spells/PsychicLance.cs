@@ -1,8 +1,10 @@
 using DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Core;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Character;
+using DungeonsAndSpires.DungeonsAndSpiresCode.CombatHistoryEntries;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Extensions;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Keywords;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Powers;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -23,33 +25,23 @@ public class PsychicLance() : SpellCard(4, 2, CardType.Attack, CardRarity.Uncomm
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(5, ValueProp.Unpowered),
-        new IntVar("Hits", 3),
-        new IntVar("BonusHits", 1)
+        ..MakeCalculatedDamage(5, (model, creature) => CombatManager.Instance.History.Entries.OfType<ReverbTriggeredEntry>().Count(), 5, ValueProp.Unpowered)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        int hits = (int)DynamicVars["Hits"].GetCalculatedValue();
-        if (cardPlay.Target.GetPowerAmount<ShockedPower>() > 0)
-        {
-            hits += (int)DynamicVars["BonusHits"].GetCalculatedValue();
-        }
-
-        decimal damage = DynamicVars["Damage"].GetCalculatedValue();
-        await DamageCmd.Attack(damage).FromCard(this, cardPlay).Targeting(cardPlay.Target).WithHitCount(hits).Execute(choiceContext);
-
-        await PowerCmd.Remove<ShockedPower>(cardPlay.Target);
+        await DamageCmd.Attack(DynamicVars.Damage.GetCalculatedValue()).FromCard(this, cardPlay).Targeting(cardPlay.Target).Execute(choiceContext);
+        await PowerCmd.Apply<PsychicLancePower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
     }
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromKeyword(CoreKeywords.Thunder),
-        HoverTipFactory.FromPower<ShockedPower>()
+        HoverTipFactory.FromPower<Reverberation>()
     ];
 
     protected override void OnUpgrade()
     {
-        DynamicVars["BonusHits"].UpgradeValueBy(1);
+        DynamicVars["DamageBase"].UpgradeValueBy(2);
+        DynamicVars["DamageExtra"].UpgradeValueBy(2);
     }
 }

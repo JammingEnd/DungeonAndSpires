@@ -9,11 +9,11 @@ using MegaCrit.Sts2.Core.HoverTips;
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 
 
-public class CrownOfStars() : SpellCard(7, 2, CardType.Skill, CardRarity.Rare, TargetType.Self)
+public class CrownOfStars() : SpellCard(7, 4, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var power = await PowerCmd.Apply<CrownOfStarsPower>(choiceContext, Owner.Creature, 3, Owner.Creature, this);
+        var power = await PowerCmd.Apply<CrownOfStarsPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
         power?.IsUpgraded(IsUpgraded);
     }
 

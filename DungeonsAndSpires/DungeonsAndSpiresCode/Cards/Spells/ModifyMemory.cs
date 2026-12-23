@@ -14,32 +14,20 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 
 
-public class ModifyMemory() : SpellCard(5, 2, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
+public class ModifyMemory() : SpellCard(5, 2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
-    public override Dictionary<string, (int step, int mult)> PotencyVars => new()
-    {
-        { "Strength", (5, 4) }
-    };
-
-    protected override IEnumerable<DynamicVar> CardVars =>
-    [
-        new PowerVar<StrengthPower>("Strength", 8)
-    ];
-
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<ModifyMemoryStrengthPower>(choiceContext, cardPlay.Target, DynamicVars["Strength"].GetCalculatedValue(), Owner.Creature, this);
+        await PowerCmd.Apply<ModifyMemoryPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
     }
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromKeyword(CoreKeywords.Potent),
         HoverTipFactory.FromPower<StrengthPower>()
     ];
 
     protected override void OnUpgrade()
     {
-        DynamicVars["StrengthBase"].UpgradeValueBy(3m);
-        DynamicVars["StrengthExtra"].UpgradeValueBy(1m);
+        AddKeyword(CardKeyword.Innate);
     }
 }

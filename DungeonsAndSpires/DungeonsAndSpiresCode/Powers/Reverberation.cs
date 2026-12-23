@@ -1,4 +1,7 @@
+using DungeonsAndSpires.DungeonsAndSpiresCode.CombatHistoryEntries;
+using DungeonsAndSpires.DungeonsAndSpiresCode.Extensions;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Keywords;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
@@ -50,12 +53,39 @@ public class Reverberation : DungeonsAndSpiresPower
         if (Amount >= DynamicVars["hits"].IntValue)
         {
             await PowerCmd.Apply<WeakPower>(ctx, Owner, 2, Applier, null);
-            await PowerCmd.ModifyAmount(ctx, this, -Amount, null, null);
 
             var enemies = CombatState.HittableEnemies;
-            if(enemies.Count > 0)
-                await CreatureCmd.Damage(ctx, enemies, DynamicVars.Damage.IntValue, ValueProp.Unpowered, null);
+            if(enemies.Count > 0) await CreatureCmd.Damage(ctx, enemies, DynamicVars.Damage.IntValue, ValueProp.Unpowered, null);
+            
+            CombatManager.Instance.History.Record(Owner.CombatState,
+                new ReverbTriggeredEntry(Owner, Owner.CombatState.RoundNumber, Owner.CombatState.CurrentSide,
+                    CombatManager.Instance.History, Owner.CombatState.Players));
+
+
+            await ReverberationHook.OnReverberationTrigger(CombatState, ctx, Applier, Owner);
+            
+            await PowerCmd.ModifyAmount(ctx, this, -Amount, null, null);
         }
     }
-
 }
+
+public static class ReverberationHook
+{
+    public static async Task OnReverberationTrigger(ICombatState combatState, PlayerChoiceContext choiceContext, Creature owner, Creature target)
+    {
+        foreach (var model in combatState.IterateHookListeners().OfType<IOnReverberationTrigger>())
+        {
+            var abstractModel = (AbstractModel)(object)model;
+            choiceContext.PushModel(abstractModel);
+            await model.OnReverberationTriggered(choiceContext, owner, target);
+            abstractModel.InvokeExecutionFinished();
+            choiceContext.PopModel(abstractModel);
+        }
+    }
+}
+
+public interface IOnReverberationTrigger
+{
+    public Task OnReverberationTriggered(PlayerChoiceContext choiceContext, Creature owner, Creature target);
+}
+

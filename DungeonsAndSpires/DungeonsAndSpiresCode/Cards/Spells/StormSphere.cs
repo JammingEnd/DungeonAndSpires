@@ -34,8 +34,7 @@ public class StormSphere() : SpellCard(4, 3, CardType.Attack, CardRarity.Uncommo
 
         for (int i = 0; i < 4; i++)
         {
-            
-            var card = CombatState.CreateCard(ModelDb.Card<LightningStrike>().ToMutable(), Owner);
+            var card = CombatState.CreateCard(ModelDb.Card<LightningStrike>(), Owner);
             if (i % 2 == 0)
             {
                 await CardPileCmd.AddGeneratedCardToCombat(card, PileType.Draw, Owner, CardPilePosition.Top);

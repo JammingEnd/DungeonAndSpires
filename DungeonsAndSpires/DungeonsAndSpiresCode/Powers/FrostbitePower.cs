@@ -21,7 +21,8 @@ public class FrostbitePower : DungeonsAndSpiresPower
     private static readonly CardKeyword[] VulnerableTypes =
     [
         CoreKeywords.Thunder,
-        CoreKeywords.Lightning
+        CoreKeywords.Lightning,
+        CoreKeywords.Prismatic
     ];
 
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)

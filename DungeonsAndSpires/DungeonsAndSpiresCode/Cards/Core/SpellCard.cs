@@ -178,14 +178,14 @@ public abstract class SpellCard(int Level, int cost, CardType type, CardRarity r
     }
 
 
-    // Ritual spells dont consume a spellslot when your energy is above half its maximum. when 3 is max, you need more than 2
+    // Ritual spells dont consume a spellslot when your energy is above half its maximum.
     private bool ShouldConsumeSpellslot()
     {
         if (Keywords.Contains(CoreKeywords.Ritual))
         {
             int energy = Owner.PlayerCombatState?.Energy ?? 0;
             int maxEnergy = Owner.PlayerCombatState?.MaxEnergy ?? 0;
-            if (energy > Math.Ceiling(maxEnergy / 2m))
+            if (energy > Math.Floor(maxEnergy / 2m))
             {
                 return false;
             }

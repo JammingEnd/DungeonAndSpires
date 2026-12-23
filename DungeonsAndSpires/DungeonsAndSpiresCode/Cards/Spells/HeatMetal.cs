@@ -1,6 +1,7 @@
 using DungeonsAndSpires.DungeonsAndSpiresCode.AbilityPotency;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Core;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Extensions;
+using DungeonsAndSpires.DungeonsAndSpiresCode.Keywords;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -15,6 +16,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 // deal damage twice, remove all frostbite
 public class HeatMetal() : SpellCard(2, 2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Fire];
     public override Dictionary<string, (int step, int mult)> PotencyVars => new() { { "energy", (1, 1) } };
         
 
@@ -32,7 +34,7 @@ public class HeatMetal() : SpellCard(2, 2, CardType.Attack, CardRarity.Uncommon,
         int frostbite = cardPlay.Target.GetPowerAmount<FrostbitePower>();
         if (frostbite > 0)
         {
-            int max = (int)Math.Max(DynamicVars["energy"].GetCalculatedValue(), frostbite);
+            int max = (int)Math.Min(DynamicVars["energy"].GetCalculatedValue(), frostbite);
             await PlayerCmd.GainEnergy(max, Owner);
             await PowerCmd.Remove<FrostbitePower>(cardPlay.Target);
         }

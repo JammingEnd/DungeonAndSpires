@@ -8,24 +8,46 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Powers;
 
-public class MaelstromPower : DungeonsAndSpiresPower
+public class MaelstromPower : DungeonsAndSpiresPower, IModifyPotencyAdditive
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 
-    public override async Task AfterOrbChanneled(PlayerChoiceContext choiceContext, Player player, OrbModel orb)
+    public decimal ModifyPotencyAdditive(Player player, decimal amount, CardModel? cardSource)
     {
-        if (orb is SpellOrbModel && orb.Owner == Owner.Player)
+        if (player != Owner.Player)
         {
-            await PotencyCmd.Add(choiceContext, Owner.Player, Amount);
+            return 0m;
         }
+
+        int concentrations = player.PlayerCombatState?.OrbQueue.Orbs.OfType<SpellOrbModel>().Count() ?? 0;
+        return Amount * concentrations;
     }
 
-    public override async Task AfterOrbEvoked(PlayerChoiceContext choiceContext, OrbModel orb, IEnumerable<Creature> targets)
+    public override Task AfterOrbChanneled(PlayerChoiceContext choiceContext, Player player, OrbModel orb)
     {
         if (orb is SpellOrbModel && orb.Owner == Owner.Player)
         {
-            await PotencyCmd.Remove(choiceContext, Owner.Player, Amount);
+            PotencyCmd.NotifyChanged(Owner.Player);
         }
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterOrbEvoked(PlayerChoiceContext choiceContext, OrbModel orb, IEnumerable<Creature> targets)
+    {
+        if (orb is SpellOrbModel && orb.Owner == Owner.Player)
+        {
+            PotencyCmd.NotifyChanged(Owner.Player);
+        }
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterRemoved(Creature oldOwner)
+    {
+        if (oldOwner.Player != null)
+        {
+            PotencyCmd.NotifyChanged(oldOwner.Player);
+        }
+        return Task.CompletedTask;
     }
 }

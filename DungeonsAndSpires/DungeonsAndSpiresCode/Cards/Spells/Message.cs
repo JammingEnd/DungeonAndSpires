@@ -21,7 +21,7 @@ public class Message() : SpellCard(0, 1, CardType.Skill, CardRarity.Uncommon, Ta
     {
         var hand = Owner.PlayerCombatState.Hand.Cards;
         var prefs = new CardSelectorPrefs(new LocString("cards", "DUNGEONSANDSPIRES-MESSAGE.selectionPrompt"), 1);
-        var selected = await CardSelectCmd.FromHand(choiceContext, Owner, prefs, model => !model.Keywords.Contains(CoreKeywords.Ritual), this);
+        var selected = await CardSelectCmd.FromHand(choiceContext, Owner, prefs, model => !model.Keywords.Contains(CoreKeywords.Ritual) && model is SpellCard spell && spell.Level > 0, this);
         if (selected != null)
         {
             var card = selected.FirstOrDefault();

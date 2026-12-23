@@ -9,13 +9,22 @@
   "DUNGEONSANDSPIRES-VITRIOLIC_ORB.description": "[gold]Concentration[/gold]: On turn start, [gold]Transform[/gold] [gold]Vulnerable[/gold] into 5x [gold]Marooned[/gold] and equal [gold]Weak[/gold].",
   "DUNGEONSANDSPIRES-VITRIOLIC_ORB.smartDescription": "[gold]Passive[/gold]: On turn start, [gold]Transform[/gold] up to {Passive} [gold]Vulnerable[/gold] into equal [gold]Marooned[/gold] and [gold]Weak[/gold].",
   "DUNGEONSANDSPIRES-SPIRIT_OF_DEATH_ORB.title": "Spirit Of Death (concentration).",
-  "DUNGEONSANDSPIRES-SPIRIT_OF_DEATH_ORB.description": "[gold]Concentration[/gold]: On turn start, [gold]Transform Poison[/gold] and [gold]Shocked[/gold] into [gold]Emaciate[/gold].\n[gold]Evoke[/gold]: Apply [gold]Poison[/gold] and [gold]Shocked[/gold] on All enemies.",
-  "DUNGEONSANDSPIRES-SPIRIT_OF_DEATH_ORB.smartDescription": "[gold]Passive[/gold]: At the end of your turn, deal [color=#42edce]{Passive}[/color] damage for each card in your [gold]Exhaust Pile[/gold] to a random enemy.\n[gold]Evoke[/gold]: You may [gold]Exhaust[/gold] a card in your [gold]Draw Pile[/gold].",  
+  "DUNGEONSANDSPIRES-SPIRIT_OF_DEATH_ORB.description": "[gold]Concentration[/gold]: On turn end, deal damage based on cards in your exhaust pile.\n[gold]Break[/gold]: You may exhaust a card from your [gold]Draw Pile[/gold].",
+  "DUNGEONSANDSPIRES-SPIRIT_OF_DEATH_ORB.smartDescription": "[gold]Passive[/gold]: At the end of your turn, deal [color=#42edce]{Passive}[/color] damage for each card in your [gold]Exhaust Pile[/gold] to a random enemy.\n[gold]Break[/gold]: You may [gold]Exhaust[/gold] a card in your [gold]Draw Pile[/gold].",  
   "DUNGEONSANDSPIRES-ENLARGE_ORB.title": "Enlarge/Reduce (concentration).",
-  "DUNGEONSANDSPIRES-ENLARGE_ORB.description": "[gold]Concentration[/gold]: Gain 2 [gold]Strength[/gold].\n[gold]Evoke[/gold]: Apply [gold]Weak[/gold] to a random enemy.",
-  "DUNGEONSANDSPIRES-ENLARGE_ORB.smartDescription": "[gold]Passive[/gold]: Gain {Passive} [gold]Strength[/gold].\n[gold]Evoke[/gold]: Apply [gold]Weak[/gold] to a random enemy.",  
+  "DUNGEONSANDSPIRES-ENLARGE_ORB.description": "[gold]Concentration[/gold]: Gain 2 [gold]Strength[/gold].\n[gold]Break[/gold]: Apply [gold]Weak[/gold] to a random enemy.",
+  "DUNGEONSANDSPIRES-ENLARGE_ORB.smartDescription": "[gold]Passive[/gold]: Gain {Passive} [gold]Strength[/gold].\n[gold]Break[/gold]: Apply [gold]Weak[/gold] to a random enemy.",  
   "DUNGEONSANDSPIRES-CHARM_ORB.title": "Charm Monster (concentration).",
   "DUNGEONSANDSPIRES-CHARM_ORB.description": "[gold]Concentration[/gold]: All enemies lose [color=#42edce]2+ X[/color] [gold]Strength[/gold].",
-  "DUNGEONSANDSPIRES-CHARM_ORB.smartDescription": "[gold]Passive[/gold]: All enemies lose [color=#42edce]{Passive}[/color] [gold]Strength[/gold]."
+  "DUNGEONSANDSPIRES-CHARM_ORB.smartDescription": "[gold]Passive[/gold]: All enemies lose [color=#42edce]{Passive}[/color] [gold]Strength[/gold]." ,
+  "DUNGEONSANDSPIRES-HASTE_ORB.title": "Haste (concentration).",
+  "DUNGEONSANDSPIRES-HASTE_ORB.description": "[gold]Concentration[/gold]: Gain [gold]Energy[/gold] on turn start. Gain 2 [gold]Dexterity[/gold].",
+  "DUNGEONSANDSPIRES-HASTE_ORB.smartDescription": "[gold]Passive[/gold]: At the start of turn,\ngain {energyPrefix:energyIcons(1)}. Gain {Passive} [gold]Dexterity[/gold].",
+  "DUNGEONSANDSPIRES-SKYWRITE_ORB.title": "Skywrite (concentration).",
+  "DUNGEONSANDSPIRES-SKYWRITE_ORB.description": "[gold]Concentration[/gold]: On turn start. add a random Spell into your hand. It is [gold]Scrolled[/gold].\n[gold]Break[/gold]: add [gold]Ethereal[/gold] to a random card in your [gold]Draw Pile[/gold].",
+  "DUNGEONSANDSPIRES-SKYWRITE_ORB.smartDescription": "[gold]Passive[/gold]: On turn start. add a random Spell into your hand. It is [gold]Scrolled[/gold].\n[gold]Break[/gold]: add [gold]Ethereal[/gold] to a random card in your [gold]Draw Pile[/gold].",
+  "DUNGEONSANDSPIRES-FLAME_BLADE_ORB.title": "Flame Blade (concentration).",
+  "DUNGEONSANDSPIRES-FLAME_BLADE_ORB.description": "[gold]Concentration[/gold]: Increase the Hit count of this card by 1.\nAll Weapon attacks deal [gold]Fire[/gold] damage.\n[gold]Break[/gold]: Transform 1 [gold]Frostbite[/gold] into 1 [gold]Reberb[/gold] on All enemies.",
+  "DUNGEONSANDSPIRES-FLAME_BLADE_ORB.smartDescription": "[gold]Passive[/gold]: Increase the Hit count of this card by 1.\nAll Weapon attacks deal [gold]Fire[/gold] damage.\n[gold]Break[/gold]: Transform 1 [gold]Frostbite[/gold] into 1 [gold]Reberb[/gold] on All enemies."
   
-}
+} 

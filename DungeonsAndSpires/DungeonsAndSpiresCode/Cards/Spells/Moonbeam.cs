@@ -15,31 +15,24 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 
 public class Moonbeam() : SpellCard(2, 2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
-    public override Dictionary<string, (int step, int mult)> PotencyVars => new()
-    {
-        { "Damage", (2, 1) }
-    };
-
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(4, ValueProp.Unpowered)
+        new IntVar("frostbite", 2)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        var power = await PowerCmd.Apply<MoonbeamPower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
-        power?.SetAmounts(
-            DynamicVars["DamageBase"].BaseValue, DynamicVars["DamageExtra"].BaseValue,
-            HeightenedLevelBonus(PotencyVars["Damage"].step));
+        await PowerCmd.Apply<MoonbeamPower>(choiceContext, Owner.Creature, DynamicVars["frostbite"].IntValue, Owner.Creature, this);
     }
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromKeyword(CoreKeywords.Potent)
+        HoverTipFactory.FromPower<FrostbitePower>(),
+        HoverTipFactory.FromPower<Reverberation>(),
     ];
 
     protected override void OnUpgrade()
     {
-        DynamicVars["DamageBase"].UpgradeValueBy(3m);
+        DynamicVars["frostbite"].UpgradeValueBy(1m);
     }
 }

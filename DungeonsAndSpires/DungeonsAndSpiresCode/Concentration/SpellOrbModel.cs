@@ -135,6 +135,7 @@ public abstract class SpellOrbModel : CustomOrbModel
         _assignedCard.HasBeenRemovedFromState = false;
         await CardPileCmd.Add(_assignedCard, PileType.Discard);
         CardCmd.Preview(_assignedCard, 0.3f);
+        await SpellOrbHooks.OnChanged(CombatState, playerChoiceContext, this);
         return enemies;
     }
 

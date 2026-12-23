@@ -8,6 +8,15 @@ public static class PotencyCmd
 {
     public static event Action<Player>? OnChanged;
 
+    /// <summary>
+    /// Fire the OnChanged event without actually changing Current. Used when a passive
+    /// potency modifier (IModifyPotencyAdditive) changes, e.g. a Concentration is channeled.
+    /// </summary>
+    public static void NotifyChanged(Player player)
+    {
+        OnChanged?.Invoke(player);
+    }
+
     public static async Task Add(PlayerChoiceContext context, Player player, int amount, bool triggerGained = true)
     {
         var state = player.PlayerCombatState?.GetPotencyState();

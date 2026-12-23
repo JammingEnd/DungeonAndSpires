@@ -22,10 +22,6 @@ public class ShockedPower : DungeonsAndSpiresPower
         {
             return 0;
         }
-        if (!cardSource.Tags.Contains(DASCoreCardtags.Weapon))
-        {
-            return 0;
-        }
         return Amount;
     }
 

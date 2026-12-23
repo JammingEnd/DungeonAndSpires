@@ -12,10 +12,10 @@ public class HasteOrb : SpellOrbModel
 {
     public override Color DarkenedColor { get; }
 
-    public override decimal ModifyEnergyGain(Player player, decimal amount)
+    public override decimal ModifyMaxEnergy(Player player, decimal amount)
     {
-        if (Owner == player)
-        {
+        if (player == Owner)
+        { 
             return amount + 1;
         }
 
@@ -30,13 +30,14 @@ public class HasteOrb : SpellOrbModel
                 _assignedCard);
         }
     }
-
-    public override async Task AfterOrbEvoked(PlayerChoiceContext choiceContext, OrbModel orb, IEnumerable<Creature> targets)
+    public override async Task<IEnumerable<Creature>> Evoke(PlayerChoiceContext choiceContext)
     {
-        if (orb == this)
-        {
-            await PowerCmd.Apply<DexterityPower>(choiceContext, Owner.Creature, -PassiveVal, Owner.Creature,
-                _assignedCard);
-        }
+        var enemies = CombatState.GetOpponentsOf(Owner.Creature)
+            .Where(e => e.IsHittable).ToList();
+        if (enemies.Count == 0) return enemies;
+
+        await PowerCmd.Apply<DexterityPower>(choiceContext, Owner.Creature, -PassiveVal, Owner.Creature, _assignedCard);
+        base.Evoke(choiceContext);
+        return enemies;
     }
 }

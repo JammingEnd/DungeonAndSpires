@@ -1,9 +1,7 @@
 using MegaCrit.Sts2.Core.Combat;
-using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.ValueProps;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.AbilityPotency;
 
@@ -36,10 +34,25 @@ public static class PotencyHook
     }
 
     public static decimal ModifyPotencyGain(ICombatState combatState, Player player, decimal originalAmount,
-        ValueProp props, CardModel? cardSource,
+        CardModel? cardSource,
         out IEnumerable<AbstractModel> modifiers)
     {
-        modifiers = [];
-        return originalAmount;
+        var list = new List<AbstractModel>();
+        decimal amount = originalAmount;
+        foreach (var model in combatState.IterateHookListeners())
+        {
+            if (model is not IModifyPotencyAdditive modifier)
+            {
+                continue;
+            }
+            decimal bonus = modifier.ModifyPotencyAdditive(player, amount, cardSource);
+            amount += bonus;
+            if (bonus != 0m)
+            {
+                list.Add(model);
+            }
+        }
+        modifiers = list;
+        return amount;
     }
 }
