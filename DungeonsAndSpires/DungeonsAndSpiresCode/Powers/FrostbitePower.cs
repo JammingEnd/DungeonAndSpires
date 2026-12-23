@@ -48,11 +48,11 @@ public class FrostbitePower : DungeonsAndSpiresPower
         {
             return;
         }
-        if (cardSource.Keywords.Contains(CoreKeywords.Cold))
+        if (cardSource.Keywords.Contains(CoreKeywords.Cold) || cardSource.Keywords.Contains(CoreKeywords.Prismatic))
         {
             await CreatureCmd.GainBlock(cardSource.Owner.Creature, Amount, ValueProp.Unpowered, null);
         }
-        if (cardSource.Keywords.Contains(CoreKeywords.Fire))
+        if (cardSource.Keywords.Contains(CoreKeywords.Fire)|| cardSource.Keywords.Contains(CoreKeywords.Prismatic))
         {
             if (dealer.IsPlayer)
             {

@@ -15,7 +15,7 @@ internal class FireDamageHistoryPatch
     [HarmonyPostfix]
     private static void Postfix(ICombatState combatState, Creature receiver, Creature? dealer, CardModel? cardSource)
     {
-        if (cardSource == null || !cardSource.Keywords.Contains(CoreKeywords.Fire))
+        if (cardSource == null || !(cardSource.Keywords.Contains(CoreKeywords.Fire) || cardSource.Keywords.Contains(CoreKeywords.Prismatic)))
         {
             return;
         }

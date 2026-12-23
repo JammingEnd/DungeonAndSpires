@@ -19,13 +19,13 @@ public class SpiritOfDeath() : SpellCard(4, 2, CardType.Attack, CardRarity.Uncom
 {
     public override Dictionary<string, (int step, int mult)> PotencyVars => new()
     {
-        { "Damage", (1, 2) },
-        {"Transform", (1,1) }
+        {"Damage", (1, 2) },
     };
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
         new DamageVar(15, ValueProp.Unpowered),
+        new IntVar("orbDamage", 2),
         new IntVar("orbTurns", 3)
     ];
 
@@ -33,9 +33,9 @@ public class SpiritOfDeath() : SpellCard(4, 2, CardType.Attack, CardRarity.Uncom
     {
         await DamageCmd.Attack(DynamicVars["Damage"].GetCalculatedValue()).FromCard(this, cardPlay).Targeting(cardPlay.Target).Execute(choiceContext);
 
-        int orbAmount = DynamicVars["TransformBase"].IntValue;
+        int orbDamage = DynamicVars["orbDamage"].IntValue;
         var orb = (SpiritOfDeathOrb)ModelDb.Orb<SpiritOfDeathOrb>().ToMutable();
-        await orb.SetValue(this,DynamicVars["orbTurns"].IntValue, orbAmount, orbAmount);
+        await orb.SetValue(this,DynamicVars["orbTurns"].IntValue, orbDamage, 1);
         await OrbCmd.Channel(choiceContext, orb, Owner);
     }
 

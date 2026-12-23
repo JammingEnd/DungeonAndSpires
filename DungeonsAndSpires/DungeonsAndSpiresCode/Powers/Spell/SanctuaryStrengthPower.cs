@@ -14,6 +14,6 @@ public class SanctuaryStrengthPower : CustomTemporaryPowerModel
 
     public override PowerModel InternallyAppliedPower => ModelDb.Power<StrengthPower>();
     public override AbstractModel OriginModel => ModelDb.Card<Sanctuary>();
-
+    protected override int LastForXExtraTurns => 1;
     protected override bool InvertInternalPowerAmount => true;
 }

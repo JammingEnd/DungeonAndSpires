@@ -34,5 +34,7 @@
   "DUNGEONSANDSPIRES-ACID.title": "Acid",
   "DUNGEONSANDSPIRES-ACID.description": "Acid damage type.",
   "DUNGEONSANDSPIRES-POISON.title": "Poison",
-  "DUNGEONSANDSPIRES-POISON.description": "Poison damage type. Applies Poison to Equal to Dip Strength if this card has a Dip active"
+  "DUNGEONSANDSPIRES-POISON.description": "Poison damage type. Applies Poison to Equal to Dip Strength if this card has a Dip active",
+  "DUNGEONSANDSPIRES-PRISMATIC.description": "Counts for All damage types of this mod.\n[gold]Lightning, Cold, Fire, Thunder[/gold].",
+  "DUNGEONSANDSPIRES-PRISMATIC.title": "Prismatic"
 }

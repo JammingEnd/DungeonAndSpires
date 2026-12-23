@@ -29,7 +29,7 @@ public class Reverberation : DungeonsAndSpiresPower
             return;
         }
 
-        if (cardSource.Keywords.Contains(CoreKeywords.Thunder))
+        if (cardSource.Keywords.Contains(CoreKeywords.Thunder) || cardSource.Keywords.Contains(CoreKeywords.Prismatic))
         {
             await PowerCmd.ModifyAmount(choiceContext, this, 1, null, cardSource);
         }
@@ -50,7 +50,6 @@ public class Reverberation : DungeonsAndSpiresPower
         if (Amount >= DynamicVars["hits"].IntValue)
         {
             await PowerCmd.Apply<WeakPower>(ctx, Owner, 2, Applier, null);
-            await PlayerCmd.GainEnergy(1, Applier.Player);
             await PowerCmd.ModifyAmount(ctx, this, -Amount, null, null);
 
             var enemies = CombatState.HittableEnemies;

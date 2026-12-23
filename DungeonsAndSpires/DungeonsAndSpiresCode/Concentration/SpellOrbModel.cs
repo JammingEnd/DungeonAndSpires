@@ -86,12 +86,25 @@ public abstract class SpellOrbModel : CustomOrbModel
     {
         get => _duration;
     }
-    public void ModifyDuration(int newDuration) =>  _duration += newDuration;
-    public void SetDuration(int  newDuration) =>  _duration = newDuration;
+    public void ModifyDuration(int newDuration)
+    { 
+        _duration += newDuration;
+        UpdateLabel();
+    }
+    public void SetDuration(int  newDuration)
+    {
+        _duration = newDuration;
+        UpdateLabel();
+    }
 
     private bool _usesPotency;
 
     private MegaLabel? _durationLabel;
+
+    private void UpdateLabel()
+    {
+        _durationLabel.Text = _duration.ToString();
+    }
 
     public async Task SetValue(SpellCard card, int duration, decimal passive, int evoke, bool usesPotency = true)
     {

@@ -20,6 +20,7 @@ public class HeatMetal() : SpellCard(2, 2, CardType.Attack, CardRarity.Uncommon,
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
+        new IntVar("PotencyStep", PotencyVars.Values.First().step),
         ..MakeCalculatedVar("energy", 2, (model, creature) => model.Owner.PlayerCombatState.GetPotency()),
         new DamageVar(5, ValueProp.Unpowered)
     ];

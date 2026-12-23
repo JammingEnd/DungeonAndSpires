@@ -1,5 +1,6 @@
 using DungeonsAndSpires.DungeonsAndSpiresCode.Powers;
 using Godot;
+using MegaCrit.Sts2.Core.CardSelection;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -18,7 +19,7 @@ public class SpiritOfDeathOrb : SpellOrbModel
 
     public override async Task Passive(PlayerChoiceContext choiceContext, Creature? target)
     {
-      
+        await DamageCmd.Attack(PassiveVal).WithHitCount(Owner.PlayerCombatState.ExhaustPile.Cards.Count).TargetingRandomOpponents(CombatState).Execute(choiceContext);
     }
     
     public override async Task<IEnumerable<Creature>> Evoke(PlayerChoiceContext choiceContext)
@@ -27,8 +28,14 @@ public class SpiritOfDeathOrb : SpellOrbModel
             .Where(e => e.IsHittable).ToList();
         if (enemies.Count == 0) return enemies;
 
-        await PowerCmd.Apply<PoisonPower>(choiceContext, enemies, 3, Owner.Creature, _assignedCard);
-        await PowerCmd.Apply<ShockedPower>(choiceContext, enemies, 3, Owner.Creature, _assignedCard);
+        var cards = Owner.PlayerCombatState.DrawPile.Cards;
+        var prefs = new CardSelectorPrefs(CardSelectorPrefs.ExhaustSelectionPrompt, 0, 1);
+        var selected = await CardSelectCmd.FromSimpleGrid(choiceContext, cards, Owner, prefs);
+        var card = selected.FirstOrDefault();
+        if (card != null)
+        {
+            CardCmd.Exhaust(choiceContext, card);
+        }
         
         return enemies;
     }

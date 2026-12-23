@@ -1,14 +1,21 @@
 {
   "DUNGEONSANDSPIRES-WITCH_BOLT_ORB.title": "Witch Bolt (concentration).",
   "DUNGEONSANDSPIRES-WITCH_BOLT_ORB.description": "[gold]Concentration[/gold]: Deal damage on turn end.",
-  "DUNGEONSANDSPIRES-WITCH_BOLT_ORB.smartDescription": "At the end of turn, gain [gold]{Passive}[/gold] Damage.",
+  "DUNGEONSANDSPIRES-WITCH_BOLT_ORB.smartDescription": "[gold]Passive[/gold]: At the end of your turn, deal [color=#42edce]{Passive}[/color] Damage.",
   "DUNGEONSANDSPIRES-SANCTUARY_ORB.title": "Sanctuary (concentration).",
   "DUNGEONSANDSPIRES-SANCTUARY_ORB.description": "[gold]Concentration[/gold]: Gain [gold]Block[/gold] on turn end and first enemy hit loses [gold]Strength[/gold].",
-  "DUNGEONSANDSPIRES-SANCTUARY_ORB.smartDescription": "At the end of your turn, gain 10 [gold]Block[/gold].\nThe first enemy that hits you each turn loses 5 [gold]Strength[/gold].",
+  "DUNGEONSANDSPIRES-SANCTUARY_ORB.smartDescription": "[gold]Passive[/gold]: At the end of your turn, gain 10 [gold]Block[/gold].\nThe first enemy that hits you each turn loses 5 [gold]Strength[/gold].",
   "DUNGEONSANDSPIRES-VITRIOLIC_ORB.title": "Vitriolic Sphere (concentration).",
   "DUNGEONSANDSPIRES-VITRIOLIC_ORB.description": "[gold]Concentration[/gold]: On turn start, [gold]Transform[/gold] [gold]Vulnerable[/gold] into 5x [gold]Marooned[/gold] and equal [gold]Weak[/gold].",
-  "DUNGEONSANDSPIRES-VITRIOLIC_ORB.smartDescription": "On turn start, [gold]Transform[/gold] up to {Passive} [gold]Vulnerable[/gold] into equal [gold]Marooned[/gold] and [gold]Weak[/gold].",
+  "DUNGEONSANDSPIRES-VITRIOLIC_ORB.smartDescription": "[gold]Passive[/gold]: On turn start, [gold]Transform[/gold] up to {Passive} [gold]Vulnerable[/gold] into equal [gold]Marooned[/gold] and [gold]Weak[/gold].",
   "DUNGEONSANDSPIRES-SPIRIT_OF_DEATH_ORB.title": "Spirit Of Death (concentration).",
   "DUNGEONSANDSPIRES-SPIRIT_OF_DEATH_ORB.description": "[gold]Concentration[/gold]: On turn start, [gold]Transform Poison[/gold] and [gold]Shocked[/gold] into [gold]Emaciate[/gold].\n[gold]Evoke[/gold]: Apply [gold]Poison[/gold] and [gold]Shocked[/gold] on All enemies.",
-  "DUNGEONSANDSPIRES-SPIRIT_OF_DEATH_ORB.smartDescription": "On turn start, [gold]Transform[/gold] up to {Passive} [gold]Poison[/gold] and [gold]Shocked[/gold] into equal [gold]Emaciate[/gold].\n[gold]Evoke[/gold]: Apply 3 [gold]Poison[/gold] and [gold]Shocked[/gold] on All enemies."
+  "DUNGEONSANDSPIRES-SPIRIT_OF_DEATH_ORB.smartDescription": "[gold]Passive[/gold]: At the end of your turn, deal [color=#42edce]{Passive}[/color] damage for each card in your [gold]Exhaust Pile[/gold] to a random enemy.\n[gold]Evoke[/gold]: You may [gold]Exhaust[/gold] a card in your [gold]Draw Pile[/gold].",  
+  "DUNGEONSANDSPIRES-ENLARGE_ORB.title": "Enlarge/Reduce (concentration).",
+  "DUNGEONSANDSPIRES-ENLARGE_ORB.description": "[gold]Concentration[/gold]: Gain 2 [gold]Strength[/gold].\n[gold]Evoke[/gold]: Apply [gold]Weak[/gold] to a random enemy.",
+  "DUNGEONSANDSPIRES-ENLARGE_ORB.smartDescription": "[gold]Passive[/gold]: Gain {Passive} [gold]Strength[/gold].\n[gold]Evoke[/gold]: Apply [gold]Weak[/gold] to a random enemy.",  
+  "DUNGEONSANDSPIRES-CHARM_ORB.title": "Charm Monster (concentration).",
+  "DUNGEONSANDSPIRES-CHARM_ORB.description": "[gold]Concentration[/gold]: All enemies lose [color=#42edce]2+ X[/color] [gold]Strength[/gold].",
+  "DUNGEONSANDSPIRES-CHARM_ORB.smartDescription": "[gold]Passive[/gold]: All enemies lose [color=#42edce]{Passive}[/color] [gold]Strength[/gold]."
+  
 }

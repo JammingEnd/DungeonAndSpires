@@ -23,7 +23,7 @@ public class ShapeWaterPower : DungeonsAndSpiresPower
         if(dealer != Owner) return;
         if(!dealer.IsPlayer)  return;
         if(target.GetPowerAmount<FrostbitePower>() <= 0) return;
-        if(!cardSource.Keywords.Contains(CoreKeywords.Fire)) return;
+        if(cardSource != null && !cardSource.Keywords.Contains(CoreKeywords.Fire)) return;
         if(_triggered) return;
         
         await PlayerCmd.GainEnergy(Amount, dealer.Player);

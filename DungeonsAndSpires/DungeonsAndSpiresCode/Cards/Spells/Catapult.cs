@@ -16,7 +16,8 @@ public class Catapult() : SpellCard(1, 1, CardType.Skill, CardRarity.Common, Tar
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
-        new CardsVar(1)
+        new CardsVar(1),
+        new IntVar("Slots", 2)
     ];
 
     protected override bool IsPlayable => Owner.PlayerCombatState.Hand.Cards.Any(c => c.Type == CardType.Status);
@@ -37,5 +38,6 @@ public class Catapult() : SpellCard(1, 1, CardType.Skill, CardRarity.Common, Tar
     protected override void OnUpgrade()
     {
         DynamicVars.Cards.UpgradeValueBy(1);
+        DynamicVars["Slots"].UpgradeValueBy(2);
     }
 }

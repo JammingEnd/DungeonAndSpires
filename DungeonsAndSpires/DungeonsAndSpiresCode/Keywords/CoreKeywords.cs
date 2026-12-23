@@ -62,6 +62,10 @@ public static class CoreKeywords
     public static CardKeyword TwoHanded;
     
     // ======= Damage types
+    [CustomEnum("Prismatic")] 
+    [KeywordProperties(AutoKeywordPosition.After)]
+    public static CardKeyword Prismatic;
+    
     [CustomEnum("Fire")] 
     [KeywordProperties(AutoKeywordPosition.After)]
     public static CardKeyword Fire;

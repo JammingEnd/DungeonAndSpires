@@ -30,4 +30,16 @@ public class EnlargeOrb : SpellOrbModel
                 _assignedCard);
         }
     }
+    public override async Task<IEnumerable<Creature>> Evoke(PlayerChoiceContext choiceContext)
+    {
+        var enemies = CombatState.GetOpponentsOf(Owner.Creature)
+            .Where(e => e.IsHittable).ToList();
+        if (enemies.Count == 0) return enemies;
+
+        var enemy = Owner.RunState.Rng.CombatTargets.NextItem(enemies);
+        
+        await PowerCmd.Apply<WeakPower>(choiceContext, enemy, 1, Owner.Creature, _assignedCard);
+        
+        return enemies;
+    }
 }

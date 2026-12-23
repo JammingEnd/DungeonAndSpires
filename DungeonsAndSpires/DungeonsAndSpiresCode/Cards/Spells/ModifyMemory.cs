@@ -28,7 +28,7 @@ public class ModifyMemory() : SpellCard(5, 2, CardType.Skill, CardRarity.Uncommo
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await PowerCmd.Apply<ModifyMemoryPower>(choiceContext, cardPlay.Target, DynamicVars["Strength"].GetCalculatedValue(), Owner.Creature, this);
+        await PowerCmd.Apply<ModifyMemoryStrengthPower>(choiceContext, cardPlay.Target, DynamicVars["Strength"].GetCalculatedValue(), Owner.Creature, this);
     }
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>

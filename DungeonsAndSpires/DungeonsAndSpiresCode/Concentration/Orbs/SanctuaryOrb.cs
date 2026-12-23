@@ -25,7 +25,7 @@ public class SanctuaryOrb : SpellOrbModel
     public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props,
         Creature? dealer, CardModel? cardSource)
     {
-        if(dealer != Owner.Creature)
+        if(target != Owner.Creature)
             return;
         if(_appliedThisTurn)
             return;
