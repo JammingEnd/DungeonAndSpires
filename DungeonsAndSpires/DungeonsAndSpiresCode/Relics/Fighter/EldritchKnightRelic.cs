@@ -27,11 +27,6 @@ public class EldritchKnightRelic : SubclassRelic, IOnAncientDialogueDone, IOnRes
     public override RelicRarity Rarity => RelicRarity.Event;
     public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<ClearmetalBladeRelic>();
     
-    public override async Task InitialBonus() { }
-    public override async Task Act2Bonus() { }
-    public override async Task Act3Bonus() { }
-    
-    
     [SavedProperty]
     public List<SerializableCard> PickedSpells { get; set; } = new();
 
@@ -39,7 +34,7 @@ public class EldritchKnightRelic : SubclassRelic, IOnAncientDialogueDone, IOnRes
 
     public async Task OnAncientDialogueDone(AncientEventModel ancient)
     {
-        if (CurrentLevel < 1 || _hasSelected)
+        if (_hasSelected)
         {
             return;
         }
@@ -48,7 +43,7 @@ public class EldritchKnightRelic : SubclassRelic, IOnAncientDialogueDone, IOnRes
     }
     public override bool TryModifyRestSiteOptions(Player player, ICollection<RestSiteOption> options)
     {
-        if (player != Owner || CurrentLevel < 1)
+        if (player != Owner)
         {
             return false;
         }
@@ -121,29 +116,6 @@ public class EldritchKnightRelic : SubclassRelic, IOnAncientDialogueDone, IOnRes
         }
         var context = new BlockingPlayerChoiceContext();
         return await CardSelectCmd.FromSimpleGrid(context, options, Owner, prefs);
-    }
-    // drawing a spell grants 5 Vigor.
-    public override async Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
-    {
-        if (CurrentLevel < 2 || card.Owner != Owner || card is not SpellCard)
-        {
-            return;
-        }
-
-        await PowerCmd.Apply<VigorPower>(choiceContext, Owner.Creature, 3, Owner.Creature, null);
-    }
-
-    // after playing a spell, a random enemy gains 1 vulnerable.
-    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-    {
-        if (CurrentLevel < 3 || cardPlay.Card.Owner != Owner || cardPlay.Card is not SpellCard)
-        {
-            return;
-        }
-
-        var enemies = Owner.Creature.CombatState.HittableEnemies;
-        var selectedEnemy = Owner.RunState.Rng.CombatTargets.NextItem(enemies);
-        await PowerCmd.Apply<VulnerablePower>(choiceContext, selectedEnemy, 1, Owner.Creature, null);
     }
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [

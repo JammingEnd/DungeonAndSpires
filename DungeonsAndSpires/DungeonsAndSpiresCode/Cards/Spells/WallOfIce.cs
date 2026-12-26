@@ -6,6 +6,7 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 
@@ -19,7 +20,9 @@ public class WallOfIce() : SpellCard(6, 2, CardType.Power, CardRarity.Rare, Targ
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromPower<FrostbitePower>()
+        HoverTipFactory.FromPower<Reverberation>(),
+        HoverTipFactory.FromPower<FrostbitePower>(),
+        HoverTipFactory.FromPower<StrengthPower>(),
     ];
 
     protected override void OnUpgrade()

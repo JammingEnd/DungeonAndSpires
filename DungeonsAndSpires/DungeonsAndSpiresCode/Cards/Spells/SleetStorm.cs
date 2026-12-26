@@ -10,11 +10,11 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 
-public class SleetStorm() : SpellCard(3, 2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public class SleetStorm() : SpellCard(3, 1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new PowerVar<FrostbitePower>("Frostbite", 1)
+        new PowerVar<FrostbitePower>("Frostbite", 2)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -24,7 +24,7 @@ public class SleetStorm() : SpellCard(3, 2, CardType.Power, CardRarity.Uncommon,
 
     protected override void OnUpgrade()
     {
-        EnergyCost.UpgradeBy(-1);
+        DynamicVars["Frostbite"].UpgradeValueBy(1);
     }
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [

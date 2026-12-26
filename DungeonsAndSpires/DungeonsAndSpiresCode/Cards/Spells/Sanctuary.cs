@@ -29,8 +29,8 @@ public class Sanctuary() : SpellCard(2, 2, CardType.Skill, CardRarity.Uncommon, 
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromKeyword(CoreKeywords.Concentration),
         HoverTipFactory.FromOrb<SanctuaryOrb>(),
+        HoverTipFactory.FromKeyword(CoreKeywords.Concentration),
         HoverTipFactory.FromPower<StrengthPower>()
     ];
 

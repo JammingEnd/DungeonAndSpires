@@ -1,3 +1,4 @@
+using DungeonsAndSpires.DungeonsAndSpiresCode.SpellSlots;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -13,34 +14,27 @@ public class TeleportPower : DungeonsAndSpiresPower
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
-    public override PowerInstanceType InstanceType => PowerInstanceType.Instanced;
-
-    private bool _active;
-
-    public bool IsActive => _active;
-
-    public override decimal ModifyBlockMultiplicative(Creature target, decimal block, ValueProp props, CardModel? cardSource, CardPlay? cardPlay)
+    private CardModel _model;
+    public void SetModel(CardModel model) => _model = model;
+    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (target != Owner || !_active)
+        if(cardPlay.Player != Owner.Player) return;
+        if(cardPlay.Card == _model) return;
+        if (cardPlay.Target != null)
         {
-            return 1m;
+            await PowerCmd.Apply<PlaneshiftPower>(choiceContext, cardPlay.Target, 1, Owner, null);
         }
-        return 2m;
-    }
 
-    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
-    {
-        if (player != Owner.Player)
+        if (cardPlay.Card.Type == CardType.Skill)
         {
-            return;
+            int amount = Owner.Player.MaxEnergy;
+            await PlayerCmd.GainEnergy(amount, Owner.Player);
         }
-        if (_active)
+        if (cardPlay.Card.Type == CardType.Power)
         {
-            await PowerCmd.Remove(this);
+            await SpellslotsCmd.RestoreHighestMissingSlots(choiceContext, Owner.Player, 3);
         }
-        else
-        {
-            _active = true;
-        }
+
+        await PowerCmd.Decrement(this);
     }
 }

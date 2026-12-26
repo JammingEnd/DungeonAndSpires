@@ -25,12 +25,12 @@ public class PsychicLance() : SpellCard(4, 2, CardType.Attack, CardRarity.Uncomm
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        ..MakeCalculatedDamage(5, (model, creature) => CombatManager.Instance.History.Entries.OfType<ReverbTriggeredEntry>().Count(), 5, ValueProp.Unpowered)
+        ..MakeCalculatedVar("Damage", 5, (model, creature) => CombatManager.Instance.History.Entries.OfType<ReverbTriggeredEntry>().Count(), 3)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await DamageCmd.Attack(DynamicVars.Damage.GetCalculatedValue()).FromCard(this, cardPlay).Targeting(cardPlay.Target).Execute(choiceContext);
+        await DamageCmd.Attack(DynamicVars["Damage"].GetCalculatedValue()).FromCard(this, cardPlay).Targeting(cardPlay.Target).Execute(choiceContext);
         await PowerCmd.Apply<PsychicLancePower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
     }
 
@@ -42,6 +42,6 @@ public class PsychicLance() : SpellCard(4, 2, CardType.Attack, CardRarity.Uncomm
     protected override void OnUpgrade()
     {
         DynamicVars["DamageBase"].UpgradeValueBy(2);
-        DynamicVars["DamageExtra"].UpgradeValueBy(2);
+        DynamicVars["DamageExtra"].UpgradeValueBy(1);
     }
 }

@@ -1,6 +1,7 @@
 using BaseLib.Abstracts;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Core;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Character;
+using DungeonsAndSpires.DungeonsAndSpiresCode.Concentration.Orbs;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Extensions;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Keywords;
 using MegaCrit.Sts2.Core.Commands;
@@ -9,6 +10,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
@@ -16,58 +18,36 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 
 public class DelayedFireball() : SpellCard(8, 3, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
-    public override Dictionary<string, (int step, int mult)> PotencyVars => new()
-    {
-        { "Damage", (5, 1) },
-        { "Increase", (5, 1) }
-    };
-
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
     [
-        CardKeyword.Retain
+        CoreKeywords.Fire
     ];
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
         new DamageVar(7, ValueProp.Unpowered),
-        new IntVar("Increase", 7),
-        ..MakeCalculatedVar("CurrentDamage", 0, (card, target) =>
-        {
-            decimal damage = card.DynamicVars["Damage"].GetCalculatedValue();
-            decimal increase = card.DynamicVars["Increase"].GetCalculatedValue();
-            decimal turns = card is DelayedFireball fireball ? fireball._turnsInHand : 0;
-            return damage + increase * turns;
-        }, 1)
+        new IntVar("orbTurns", 3)
+       
     ];
-
-    private int _turnsInHand;
-
-    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
-    {
-        if (player != Owner)
-        {
-            return;
-        }
-        if (PileType.Hand.GetPile(Owner).Cards.Contains(this))
-        {
-            _turnsInHand++;
-        }
-    }
-
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        decimal total = DynamicVars["CurrentDamage"].GetCalculatedValue(cardPlay.Target);
+        decimal total = DynamicVars.Damage.IntValue;
         await DamageCmd.Attack(total).FromCard(this, cardPlay).Targeting(cardPlay.Target).Execute(choiceContext);
+        
+        var orb = (DelayedFireballOrb)ModelDb.Orb<DelayedFireballOrb>().ToMutable();
+        orb.SetValue(this, DynamicVars["orbTurns"].IntValue, DynamicVars.Damage.BaseValue, 0);
+        await OrbCmd.Channel(choiceContext, orb, Owner);
     }
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromKeyword(CoreKeywords.Potent)
+        HoverTipFactory.FromOrb<DelayedFireballOrb>(),
+        HoverTipFactory.FromKeyword(CoreKeywords.Concentration),
+        HoverTipFactory.FromKeyword(CoreKeywords.Potent),
     ];
 
     protected override void OnUpgrade()
     {
-        DynamicVars["DamageBase"].UpgradeValueBy(1m);
-        DynamicVars["IncreaseBase"].UpgradeValueBy(1m);
+        DynamicVars["orbTurns"].UpgradeValueBy(2);
     }
 }

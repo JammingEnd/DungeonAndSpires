@@ -1,7 +1,7 @@
 {
   "DUNGEONSANDSPIRES-POTENT.title": "Potent",
   "DUNGEONSANDSPIRES-POTENT.description": "Every [color=#42edce]Potent[/color] X, some stats increase.\n[color=#42edce]Potent+[/color] means the increase per step is upgraded.",
-  "DUNGEONSANDSPIRES-CONCENTRATION.description": "The described effect is Channeled as a Concentration. The played card is removed until the concentration is Broken/Evoked",
+  "DUNGEONSANDSPIRES-CONCENTRATION.description": "Channel the Orb as Concentration with the given Duration. The played card is removed until the concentration is Broken/Evoked",
   "DUNGEONSANDSPIRES-CONCENTRATION.title": "Concentration",
   "DUNGEONSANDSPIRES-HEIGHTENED1.title": "Heightened 1",
   "DUNGEONSANDSPIRES-HEIGHTENED1.description": "This card gains 1 extra Ability Potency level.",
@@ -19,6 +19,8 @@
   "DUNGEONSANDSPIRES-RITUAL.description": "Ritual spells do not consume a [gold]Spellslot[/gold] when your energy is above 50%.",
   "DUNGEONSANDSPIRES-SCROLLED.title": "Scrolled",
   "DUNGEONSANDSPIRES-SCROLLED.description": "Scrolled spells are free but exhaust on play.",
+  "DUNGEONSANDSPIRES-CANTRIP.title": "Cantrips",
+  "DUNGEONSANDSPIRES-CANTRIP.description": "A level 0 spell.",
   "DUNGEONSANDSPIRES-FINESSE.title": "Finesse",
   "DUNGEONSANDSPIRES-FINESSE.description": "Finesse weapons can use Dexterity to add to their damage, whichever is highest.",
   "DUNGEONSANDSPIRES-TWOHANDED.title": "Two-Handed",

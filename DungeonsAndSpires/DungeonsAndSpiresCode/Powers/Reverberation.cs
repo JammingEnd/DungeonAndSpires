@@ -1,3 +1,4 @@
+using DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 using DungeonsAndSpires.DungeonsAndSpiresCode.CombatHistoryEntries;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Extensions;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Keywords;
@@ -20,6 +21,7 @@ public class Reverberation : DungeonsAndSpiresPower
     public override PowerInstanceType InstanceType => PowerInstanceType.InstancedPerApplier;
 
     private const int _threshold = 4;
+    private bool _wasBladeHit = false;
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(10, ValueProp.Unpowered), new IntVar("hits", 4)];
 
@@ -32,11 +34,20 @@ public class Reverberation : DungeonsAndSpiresPower
             return;
         }
 
+        if (cardSource is BladeOfDisaster)
+        {
+            _wasBladeHit = true;
+        }
+        else
+        {
+            _wasBladeHit = false;
+        }
+
         if (cardSource.Keywords.Contains(CoreKeywords.Thunder) || cardSource.Keywords.Contains(CoreKeywords.Prismatic))
         {
             await PowerCmd.ModifyAmount(choiceContext, this, 1, null, cardSource);
         }
-        Trigger(choiceContext);
+        await Trigger(choiceContext);
     }
 
     public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount,
@@ -45,12 +56,12 @@ public class Reverberation : DungeonsAndSpiresPower
     {
         if(power != this)
             return;
-        Trigger(choiceContext);
+        await Trigger(choiceContext);
     }
 
-    async void Trigger(PlayerChoiceContext ctx)
+    public async Task Trigger(PlayerChoiceContext ctx, bool manual = false)
     {
-        if (Amount >= DynamicVars["hits"].IntValue)
+        if (Amount >= DynamicVars["hits"].IntValue || manual)
         {
             await PowerCmd.Apply<WeakPower>(ctx, Owner, 2, Applier, null);
 
@@ -63,14 +74,18 @@ public class Reverberation : DungeonsAndSpiresPower
 
 
             await ReverberationHook.OnReverberationTrigger(CombatState, ctx, Applier, Owner);
-            
-            await PowerCmd.ModifyAmount(ctx, this, -Amount, null, null);
+            int decrease = _wasBladeHit ? Amount -1 : Amount;
+            await PowerCmd.ModifyAmount(ctx, this, -decrease, null, null);
         }
     }
 }
 
 public static class ReverberationHook
 {
+    /// <param name="combatState"></param>
+    /// <param name="choiceContext"></param>
+    /// <param name="owner">The Applier of the Power, AKA the player</param>
+    /// <param name="target">The Creature the Reverb is triggered on</param>
     public static async Task OnReverberationTrigger(ICombatState combatState, PlayerChoiceContext choiceContext, Creature owner, Creature target)
     {
         foreach (var model in combatState.IterateHookListeners().OfType<IOnReverberationTrigger>())
@@ -86,6 +101,9 @@ public static class ReverberationHook
 
 public interface IOnReverberationTrigger
 {
+    /// <param name="choiceContext"></param>
+    /// <param name="owner">The Applier of the Power, AKA the player</param>
+    /// <param name="target">The Creature the Reverb is triggered on</param>
     public Task OnReverberationTriggered(PlayerChoiceContext choiceContext, Creature owner, Creature target);
 }
 

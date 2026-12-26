@@ -29,8 +29,8 @@ public class Haste() : SpellCard(3, 2, CardType.Skill, CardRarity.Uncommon, Targ
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromKeyword(CoreKeywords.Concentration),
         HoverTipFactory.FromOrb<HasteOrb>(),
+        HoverTipFactory.FromKeyword(CoreKeywords.Concentration),
         HoverTipFactory.FromPower<DexterityPower>(),
     ];
 

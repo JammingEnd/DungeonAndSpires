@@ -42,6 +42,7 @@ public class Fabricate() : SpellCard(4, 3, CardType.Skill, CardRarity.Rare, Targ
                 card.EnergyCost.AddThisCombat(-1);
                 CardCmd.Transform(i, card);
             }
+            index++;
         }
     }
 

@@ -19,10 +19,6 @@ public class TotemWarriorRelic : SubclassRelic
 {
     public override RelicRarity Rarity => RelicRarity.Event;
     public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<FifthColumnRelic>();
-    public override async Task InitialBonus() { }
-    public override async Task Act2Bonus() { }
-    public override async Task Act3Bonus() { }
-    
     private bool _grantedSpirit = false;
     
     public void SetGrantedSpirit(bool grantedSpirit) => _grantedSpirit = grantedSpirit;
@@ -34,7 +30,7 @@ public class TotemWarriorRelic : SubclassRelic
     // act1: whenever you enter rage, gain a random rage spirit (act3 doubles them)
     public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
     {
-        if (CurrentLevel < 1 || power is not BarbarianRagePower || power.Owner != Owner.Creature)
+        if (power is not BarbarianRagePower || power.Owner != Owner.Creature)
         {
             return;
         }
@@ -54,7 +50,7 @@ public class TotemWarriorRelic : SubclassRelic
            spirits.Add(ModelDb.Power<WolfSpirit>());
         }
         var spirit = (SpiritPower)spirits[Owner.RunState.Rng.CombatCardGeneration.NextInt(spirits.Count)].ToMutable();
-        int stacks = CurrentLevel >= 3 ? 2 : 1;
+        int stacks = 2;
         spirit.SetLevel(stacks);
         await PowerCmd.Apply(choiceContext, spirit, Owner.Creature, 1, Owner.Creature, null);
         _grantedSpirit = true;
@@ -63,7 +59,7 @@ public class TotemWarriorRelic : SubclassRelic
     // act2: taking damage outside of combat starts the next 2 combats with 2 extra energy
     public override decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
     {
-        if (CurrentLevel >= 2 && target == Owner.Creature && !CombatManager.Instance.IsInProgress)
+        if (target == Owner.Creature && !CombatManager.Instance.IsInProgress)
         {
             BonusEnergyCombats = 2;
         }

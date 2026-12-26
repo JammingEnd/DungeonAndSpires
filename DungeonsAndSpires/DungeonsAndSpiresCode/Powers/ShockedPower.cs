@@ -1,4 +1,6 @@
+using BaseLib.Hooks;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Tags;
+using Godot;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -16,6 +18,12 @@ public class ShockedPower : DungeonsAndSpiresPower
     public override PowerStackType StackType => PowerStackType.Counter;
     public bool NotRemovedThisTurn { get; set; }
 
+    //TODO: maybe do some calculation for SoundShock on all Players
+    /*public override IEnumerable<HealthBarForecastSegment> GetHealthBarForecastSegments(HealthBarForecastContext context)
+    {
+        return [new HealthBarForecastSegment(Amount, Color.FromHtml("#990606"), HealthBarForecastDirection.FromRight)];
+    }*/
+    
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
         if (target != Owner || cardSource == null)

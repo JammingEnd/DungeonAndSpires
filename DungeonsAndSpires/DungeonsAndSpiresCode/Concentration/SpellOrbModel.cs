@@ -86,9 +86,9 @@ public abstract class SpellOrbModel : CustomOrbModel
     {
         get => _duration;
     }
-    public void ModifyDuration(int newDuration)
+    public void ModifyDuration(int addedDuration)
     { 
-        _duration += newDuration;
+        _duration += addedDuration;
         UpdateLabel();
     }
     public void SetDuration(int  newDuration)

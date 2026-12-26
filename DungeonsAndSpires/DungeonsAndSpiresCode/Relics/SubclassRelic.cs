@@ -12,32 +12,6 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Relics;
 
 public abstract class SubclassRelic : DungeonsAndSpiresRelic
 {
-    public override async Task AfterActEntered()
-    {
-        switch (CurrentLevel)
-        {
-            case 0: await InitialBonus();
-                CurrentLevel++; 
-                break;
-            case 1: await Act2Bonus(); 
-                CurrentLevel++;
-                break;
-            case 2: await Act3Bonus();
-                CurrentLevel++; 
-                break;
-        }
-    }
-    
-    public override Task BeforeCombatStart()
-    {
-        if (CurrentLevel < 1)
-        {
-            CurrentLevel = 1;
-        }
-
-        return Task.CompletedTask;
-    }
-
     //instead of a patch, im just gonna to class-specific combat starts here
     public override async Task BeforeSideTurnStart(PlayerChoiceContext choiceContext, CombatSide side, IReadOnlyList<Creature> participants,
         ICombatState combatState)    {
@@ -63,18 +37,4 @@ public abstract class SubclassRelic : DungeonsAndSpiresRelic
             await PowerCmd.Apply<EmpowerPatronPower>(choiceContext, Owner.Creature, 1, Owner.Creature, null);
         }
     }
-    
-
-    private int _currentLevel = 0;
-
-    [SavedProperty]
-    public int CurrentLevel
-    {
-        get => _currentLevel;
-        set => _currentLevel = value;
-    }
-    
-    public abstract Task InitialBonus();
-    public abstract Task Act2Bonus();
-    public abstract Task Act3Bonus();
 }

@@ -21,68 +21,12 @@ public class BattleMasterRelic : SubclassRelic
 {
     public override RelicRarity Rarity => RelicRarity.Starter;
     public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<MastersManualRelic>();
-
-    //at the start of combat, select a Maneuver.
-    public override async Task InitialBonus() { }
-
-    // at the end of your turn, select a card to retain for a turn.
-    public override async Task Act2Bonus() { }
-
-    //  after playing action Surge, gain a Maneuver.
-    public override async Task Act3Bonus() { }
-
+    
     private CardModel? _retainedByRelic;
 
     public override async Task BeforeCombatStart()
     {
-        if (CurrentLevel >= 1)
-        {
-            await GenerateManeuver(new BlockingPlayerChoiceContext());
-        }
-    }
-
-    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
-    {
-        if (player != Owner)
-        {
-            return;
-        }
-
-        if (_retainedByRelic != null)
-        {
-            _retainedByRelic.RemoveKeyword(CardKeyword.Retain);
-            _retainedByRelic = null;
-        }
-    }
-
-    public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
-    {
-        if (side != CombatSide.Player || CurrentLevel < 2 || _retainedByRelic != null)
-        {
-            return;
-        }
-
-        var prefs = new CardSelectorPrefs(new LocString("relics", "DUNGEONSANDSPIRES-BATTLE_MASTER_RELIC.selectionPrompt"), 0, 1);
-        Func<CardModel, bool> filter = c => !c.Keywords.Contains(CardKeyword.Retain);
-        var selected = await CardSelectCmd.FromHand(choiceContext, Owner, prefs, filter, this);
-        var card = selected.FirstOrDefault();
-        if (card == null)
-        {
-            return;
-        }
-
-        card.AddKeyword(CardKeyword.Retain);
-        _retainedByRelic = card;
-    }
-
-    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-    {
-        if (CurrentLevel < 3 || cardPlay.Card.Owner != Owner || cardPlay.Card is not ActionSurge)
-        {
-            return;
-        }
-
-        await GenerateManeuver(choiceContext, true);
+        await GenerateManeuver(new BlockingPlayerChoiceContext());
     }
 
     private async Task GenerateManeuver(PlayerChoiceContext choiceContext, bool random = false)

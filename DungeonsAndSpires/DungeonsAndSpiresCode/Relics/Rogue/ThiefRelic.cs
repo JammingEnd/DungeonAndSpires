@@ -20,24 +20,17 @@ public class ThiefRelic : SubclassRelic
 {
     public override RelicRarity Rarity => RelicRarity.Event;
     public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<GoldenKeyRelic>();
-    public override async Task InitialBonus() { }
-    public override async Task Act2Bonus() { }
-    public override async Task Act3Bonus() { }
-
     private bool _endedHidden;
-    private bool _eliteBonusPending;
-
     public override Task BeforeCombatStart()
     {
         _endedHidden = false;
-        _eliteBonusPending = CurrentLevel >= 3 && Owner.RunState.CurrentRoom is { RoomType: RoomType.Elite or RoomType.Boss };
         return Task.CompletedTask;
     }
 
     // act1: damage taken outside of combat is halved
     public override decimal ModifyHpLostBeforeOsty(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, DamagePreviewTiming timing)
     {
-        if (CurrentLevel < 1 || target != Owner.Creature || CombatManager.Instance.IsInProgress)
+        if (target != Owner.Creature || CombatManager.Instance.IsInProgress)
         {
             return amount;
         }
@@ -48,7 +41,7 @@ public class ThiefRelic : SubclassRelic
     // act2: end combat while hidden gives more gold
     public override Task AfterCombatVictory(CombatRoom room)
     {
-        _endedHidden = CurrentLevel >= 2 && Owner.Creature.GetPower<RogueHiddenPower>() != null;
+        _endedHidden = Owner.Creature.GetPower<RogueHiddenPower>() != null;
         return Task.CompletedTask;
     }
 
@@ -69,19 +62,6 @@ public class ThiefRelic : SubclassRelic
 
         _endedHidden = false;
         return Task.CompletedTask;
-    }
-
-    // act3: start boss/elite combats with energy and block
-    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
-    {
-        if (player != Owner || !_eliteBonusPending || Owner.PlayerCombatState.TurnNumber != 1)
-        {
-            return;
-        }
-
-        _eliteBonusPending = false;
-        await PlayerCmd.GainEnergy(2, Owner);
-        await CreatureCmd.GainBlock(Owner.Creature, 20, ValueProp.Unpowered, null);
     }
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [

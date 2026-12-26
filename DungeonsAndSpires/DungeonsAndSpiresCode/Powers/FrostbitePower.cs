@@ -55,13 +55,6 @@ public class FrostbitePower : DungeonsAndSpiresPower
         }
         if (cardSource.Keywords.Contains(CoreKeywords.Fire)|| cardSource.Keywords.Contains(CoreKeywords.Prismatic))
         {
-            if (dealer.IsPlayer)
-            {
-                if (dealer.Player.TryGetRelic(out FiendRelic fiendRelic) && fiendRelic.CurrentLevel >= 2)
-                {
-                    return;
-                }
-            }
             await Decrement(choiceContext);
         }
     }

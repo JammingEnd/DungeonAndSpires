@@ -20,11 +20,12 @@ public static class PotencyExtentions
         int current = potency.Current;
 
         // Passive potency modifiers (e.g. Maelstrom: +Amount per Concentration).
+        // ModifyPotencyGain returns the modified total (original + modifiers), so assign, don't add.
         var owner = potency.Owner;
         var combatState = owner?.Creature.CombatState;
         if (owner != null && combatState != null)
         {
-            current += (int)PotencyHook.ModifyPotencyGain(combatState, owner, current, null, out _);
+            current = (int)PotencyHook.ModifyPotencyGain(combatState, owner, current, null, out _);
         }
 
         return current;

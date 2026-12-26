@@ -29,16 +29,8 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Relics.Rogue;
 public class ArcaneTricksterRelic : SubclassRelic, IOnAncientDialogueDone, IOnRestSiteSpellOption
 {
     public override RelicRarity Rarity => RelicRarity.Event;
-
-
     public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<GhostGlovesRelic>();
-
-    public override async Task InitialBonus() { }
-    public override async Task Act2Bonus() { }
-    public override async Task Act3Bonus() { }
-
-    private const int HiddenPotency = 5;
-    private bool _potencyGranted;
+    
     [SavedProperty]
     public List<SerializableCard> PickedSpells { get; set; } = new();
 
@@ -46,7 +38,7 @@ public class ArcaneTricksterRelic : SubclassRelic, IOnAncientDialogueDone, IOnRe
     // act1: choose spells
     public async Task OnAncientDialogueDone(AncientEventModel ancient)
     {
-        if (CurrentLevel < 1 || _hasSelected)
+        if (_hasSelected)
         {
             return;
         }
@@ -55,7 +47,7 @@ public class ArcaneTricksterRelic : SubclassRelic, IOnAncientDialogueDone, IOnRe
     }
     public override bool TryModifyRestSiteOptions(Player player, ICollection<RestSiteOption> options)
     {
-        if (player != Owner || CurrentLevel < 1)
+        if (player != Owner)
         {
             return false;
         }
@@ -67,7 +59,7 @@ public class ArcaneTricksterRelic : SubclassRelic, IOnAncientDialogueDone, IOnRe
     public override Task BeforeCombatStart()
     {
         _hasSelected = false;
-        return base.BeforeCombatStart();
+        return Task.CompletedTask;
     }
     private async Task OptionSelection()
     {
@@ -112,57 +104,6 @@ public class ArcaneTricksterRelic : SubclassRelic, IOnAncientDialogueDone, IOnRe
         var prefs = new CardSelectorPrefs(new LocString("relics", "DUNGEONSANDSPIRES-ARCANE_TRICKSTER_RELIC.selectionPrompt"), 2, 2);
         var context = new BlockingPlayerChoiceContext();
         return await CardSelectCmd.FromSimpleGrid(context, spells, Owner, prefs);
-    }
-
-    // act2: while hidden, gain 5 potency
-    public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount,
-        Creature? applier, CardModel? cardSource)
-    {
-        if (CurrentLevel < 2 || _potencyGranted || amount <= 0 || power is not RogueHiddenPower || power.Owner != Owner.Creature)
-        {
-            return;
-        }
-
-        _potencyGranted = true;
-        await PotencyCmd.Add(choiceContext, Owner, HiddenPotency);
-    }
-
-    public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result,
-        ValueProp props, Creature? dealer, CardModel? cardSource)
-    {
-        if (target == Owner.Creature)
-        {
-            await SyncHiddenPotency(choiceContext);
-        }
-    }
-
-
-    private async Task SyncHiddenPotency(PlayerChoiceContext choiceContext)
-    {
-        if (!_potencyGranted || Owner.Creature.GetPower<RogueHiddenPower>() != null)
-        {
-            return;
-        }
-
-        _potencyGranted = false;
-        await PotencyCmd.Remove(choiceContext, Owner, HiddenPotency);
-    }
-
-    // act3: enemies lose temp strength after playing a spell
-    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-    {
-        await SyncHiddenPotency(choiceContext);
-
-        if (CurrentLevel < 3 || cardPlay.Card.Owner != Owner || cardPlay.Card is not SpellCard)
-        {
-            return;
-        }
-
-        var enemies = Owner.Creature.CombatState?.HittableEnemies.ToList() ?? [];
-        foreach (var enemy in enemies)
-        {
-            await PowerCmd.Apply<StrengthSapPower>(choiceContext, enemy, 3, Owner.Creature, cardPlay.Card);
-        }
     }
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [

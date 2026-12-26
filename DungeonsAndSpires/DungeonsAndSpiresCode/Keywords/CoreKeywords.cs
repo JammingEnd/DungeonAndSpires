@@ -51,6 +51,10 @@ public static class CoreKeywords
     [KeywordProperties(AutoKeywordPosition.Before)]
     public static CardKeyword Scrolled;
     
+    [CustomEnum("Cantrip")] 
+    [KeywordProperties(AutoKeywordPosition.After)]
+    public static CardKeyword Cantrip;
+    
     // Finesse weapons may also use dex to add to its damage, whichever is highest
     [CustomEnum("Finesse")] 
     [KeywordProperties(AutoKeywordPosition.Before)]

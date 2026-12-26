@@ -23,6 +23,15 @@ public class WitchBoltOrb : SpellOrbModel
             await this.Evoke(choiceContext);
             return;
         }
-        await CreatureCmd.Damage(choiceContext, new[] { target }, PassiveVal, ValueProp.Unpowered, Owner.Creature);
+        await CreatureCmd.Damage(choiceContext, new[] { target }, PassiveVal, ValueProp.Unpowered, Owner.Creature,  _assignedCard, null);
+    }
+
+    public override async Task<IEnumerable<Creature>> Evoke(PlayerChoiceContext playerChoiceContext)
+    {
+        var enemies = CombatState.GetOpponentsOf(Owner.Creature)
+            .Where(e => e.IsHittable).ToList();
+        if (enemies.Count == 0) return enemies;
+        base.Evoke(playerChoiceContext);
+        return enemies;
     }
 }

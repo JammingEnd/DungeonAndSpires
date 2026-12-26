@@ -64,16 +64,6 @@ public class WeaponDipsHandler : CustomSingletonModel
             quickSlash.DipUsedThisTurn = true;
             skipDipUse = true;
         }
-        // Giant's Path act3: lightning/thunder dips keep their use when the target is Shocked/has Reverberation.
-        if (!skipDipUse
-            && card.Owner.GetRelic<GiantRelic>() is { CurrentLevel: >= 3 }
-            && CheckState(card.Owner.Creature, card, out var giantDip)
-            && (giantDip.Type == CoreKeywords.Lightning || giantDip.Type == CoreKeywords.Thunder)
-            && cardPlay.Target != null
-            && (cardPlay.Target.GetPowerAmount<ShockedPower>() > 0 || cardPlay.Target.GetPowerAmount<Reverberation>() > 0))
-        {
-            skipDipUse = true;
-        }
         if (!skipDipUse)
         {
             await DipCmd.Use(choiceContext, cardPlay.Card.Owner, cardPlay.Card);

@@ -20,26 +20,22 @@ public class VitriolicSphere() : SpellCard(6, 2, CardType.Skill, CardRarity.Rare
 {
     public override Dictionary<string, (int step, int mult)> PotencyVars => new()
     {
-        { "Damage", (4, 5) },
         { "Vulnerable", (4, 2) },
-        {"Transform", (1,1)}
     };
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new PowerVar<VulnerablePower>("Vulnerable", 3),
+        new IntVar("Vulnerable", 3),
         new IntVar("Damage", 10),
-        new IntVar("Transform", 5),
         new IntVar("orbTurns", 2)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         var enemies = CombatState!.HittableEnemies.ToArray();
-        await DamageCmd.Attack(DynamicVars["Damage"].GetCalculatedValue()).FromCard(this, cardPlay).TargetingAllOpponents(CombatState).Execute(choiceContext);
-        await PowerCmd.Apply<VulnerablePower>(choiceContext, enemies, DynamicVars["Vulnerable"].IntValue, Owner.Creature, this);
+        await PowerCmd.Apply<VulnerablePower>(choiceContext, enemies, DynamicVars["Vulnerable"].GetCalculatedValue(), Owner.Creature, this);
         
-        int orbAmount = DynamicVars["TransformBase"].IntValue;
+        int orbAmount = DynamicVars["Damage"].IntValue;
         var orb = (VitriolicOrb)ModelDb.Orb<VitriolicOrb>().ToMutable();
         await orb.SetValue(this,DynamicVars["orbTurns"].IntValue, orbAmount, orbAmount);
         await OrbCmd.Channel(choiceContext, orb, Owner);
@@ -47,9 +43,9 @@ public class VitriolicSphere() : SpellCard(6, 2, CardType.Skill, CardRarity.Rare
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromKeyword(CoreKeywords.Potent),
-        HoverTipFactory.FromKeyword(CoreKeywords.Concentration),
         HoverTipFactory.FromOrb<VitriolicOrb>(),
+        HoverTipFactory.FromKeyword(CoreKeywords.Concentration),
+        HoverTipFactory.FromKeyword(CoreKeywords.Potent),
         HoverTipFactory.FromPower<VulnerablePower>()
     ];
 
@@ -57,7 +53,5 @@ public class VitriolicSphere() : SpellCard(6, 2, CardType.Skill, CardRarity.Rare
     {
         DynamicVars["VulnerableBase"].UpgradeValueBy(2m);
         DynamicVars["VulnerableExtra"].UpgradeValueBy(1m);
-        DynamicVars["DamageBase"].UpgradeValueBy(4m);
-        DynamicVars["DamageExtra"].UpgradeValueBy(2m);
     }
 }

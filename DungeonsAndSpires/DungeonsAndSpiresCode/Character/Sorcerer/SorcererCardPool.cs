@@ -35,6 +35,6 @@ public class SorcererCardPool : CustomCardPoolModel
 
     protected override CardModel[] GenerateAllCards()
     {
-        return ModelDb.CardPool<DASSpellCardPool>().Add(ModelDb.CardPool<DASSimpleWeaponCardPool>()).ToArray();
+        return ModelDb.CardPool<DASSpellCardPool>().AllCards.ToArray();
     }
 }

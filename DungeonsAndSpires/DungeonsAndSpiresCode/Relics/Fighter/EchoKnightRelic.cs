@@ -19,34 +19,15 @@ public class EchoKnightRelic : SubclassRelic
 {
     public override RelicRarity Rarity => RelicRarity.Event;
     public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<PulsatingHandguardRelic>();
-    public override async Task InitialBonus() { }
-    public override async Task Act2Bonus() { }
-    public override async Task Act3Bonus() { }
 
     private bool _echoNextAttack;
     private bool _copyNextCard;
     
-    public override async Task BeforeCombatStart()
-    {
-        if (CurrentLevel < 2)
-        {
-            return;
-        }
-
-        var drawPile = Owner.PlayerCombatState?.DrawPile.Cards;
-        if (drawPile == null || drawPile.Count == 0)
-        {
-            return;
-        }
-
-        var bottom = drawPile[drawPile.Count - 1];
-        await CardCmd.AutoPlay(new BlockingPlayerChoiceContext(), bottom, null);
-    }
-
+  
     // Act 1: gaining Second Wind replays your next attack.
     public override Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
     {
-        if (CurrentLevel >= 1 && amount > 0m && power is SecondWindPower && power.Owner == Owner.Creature)
+        if (amount > 0m && power is SecondWindPower && power.Owner == Owner.Creature)
         {
             _echoNextAttack = true;
         }
@@ -79,24 +60,6 @@ public class EchoKnightRelic : SubclassRelic
     {
         if (cardPlay.Card.Owner != Owner)
         {
-            return;
-        }
-        
-        if (CurrentLevel >= 3 && cardPlay.Card is ActionSurge)
-        {
-            _copyNextCard = true;
-            return;
-        }
-
-        if (_copyNextCard)
-        {
-            _copyNextCard = false;
-            var combatState = Owner.Creature.CombatState;
-            if (combatState != null)
-            {
-                var copy = combatState.CloneCard(cardPlay.Card);
-                await CardPileCmd.Add(copy, PileType.Draw, CardPilePosition.Top);
-            }
             return;
         }
         

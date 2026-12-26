@@ -21,14 +21,11 @@ public class GiantRelic : SubclassRelic
 {
     public override RelicRarity Rarity => RelicRarity.Event;
     public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<MiniatureMountainRelic>();
-    public override async Task InitialBonus() { }
-    public override async Task Act2Bonus() { }
-    public override async Task Act3Bonus() { }
 
     // act1: at the start of your turn, while raged, a random attack in your hand gains a 1 use 3 strength Lightning/thunder dip.
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        if (player != Owner || CurrentLevel < 1 || Owner.Creature.GetPower<BarbarianRagePower>() == null)
+        if (player != Owner || Owner.Creature.GetPower<BarbarianRagePower>() == null)
         {
             return;
         }
@@ -49,7 +46,7 @@ public class GiantRelic : SubclassRelic
     public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power,
         decimal amount, Creature? applier, CardModel? cardSource)
     {
-        if (CurrentLevel < 2 || amount <= 0 || power is not (Reverberation or ShockedPower))
+        if (amount <= 0 || power is not (Reverberation or ShockedPower))
         {
             return;
         }

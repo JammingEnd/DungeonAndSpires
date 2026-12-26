@@ -22,12 +22,12 @@ public class ScorchingRay() : SpellCard(2, 2, CardType.Attack, CardRarity.Uncomm
 
     public override Dictionary<string, (int step, int mult)> PotencyVars => new()
     {
-        { "Hits", (3, 1) }
+        { "Hits", (4, 1) }
     };
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new IntVar("Hits", 4),
+        new IntVar("Hits", 3),
         new DamageVar(4, ValueProp.Unpowered)
     ];
 

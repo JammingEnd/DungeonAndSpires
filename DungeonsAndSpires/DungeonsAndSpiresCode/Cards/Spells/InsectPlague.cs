@@ -2,6 +2,7 @@ using DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Core;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Character;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Extensions;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Keywords;
+using DungeonsAndSpires.DungeonsAndSpiresCode.Powers;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -12,7 +13,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 
 
-public class InsectPlague() : SpellCard(5, 1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
+public class InsectPlague() : SpellCard(5, 1, CardType.Skill, CardRarity.Rare, TargetType.AnyEnemy)
 {
     public override Dictionary<string, (int step, int mult)> PotencyVars => new()
     {
@@ -39,6 +40,7 @@ public class InsectPlague() : SpellCard(5, 1, CardType.Skill, CardRarity.Uncommo
 
         decimal poison = DynamicVars["Poison"].GetCalculatedValue() * powerCount;
         await PowerCmd.Apply<PoisonPower>(choiceContext, cardPlay.Target, poison, Owner.Creature, this);
+        await PowerCmd.Apply<InsectPlaguePower>(choiceContext, Owner.Creature, 1, Owner.Creature, this);
     }
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
