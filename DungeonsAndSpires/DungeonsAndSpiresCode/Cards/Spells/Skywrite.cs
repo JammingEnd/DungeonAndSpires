@@ -15,11 +15,14 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 public class Skywrite() : SpellCard(2, 2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Ethereal, CoreKeywords.Lightning];
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("orbTurns", 2), new DamageVar(10, ValueProp.Unpowered)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new IntVar("orbTurns", 2), new DamageVar(10, ValueProp.Move)];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CommonActions.CardAttack(this, cardPlay.Target).Execute(choiceContext);
+        
+        // index = 2 -> playcount = 3
+        if(cardPlay.PlayCount - 1 != cardPlay.PlayIndex) return;
         
         var orb = (SkywriteOrb)ModelDb.Orb<SkywriteOrb>().ToMutable();
         orb.SetValue(this, DynamicVars["orbTurns"].IntValue, 0, 0, false);

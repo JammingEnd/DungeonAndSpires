@@ -21,6 +21,7 @@ public class SpiritOfDeathOrb : SpellOrbModel
     public override async Task Passive(PlayerChoiceContext choiceContext, Creature? target)
     {
         var enemy = Owner.RunState.Rng.CombatTargets.NextItem(CombatState.HittableEnemies);
+        if(enemy == null || enemy.IsDead) return;
         await CreatureCmd.Damage(choiceContext, enemy, Owner.PlayerCombatState.ExhaustPile.Cards.Count,
             ValueProp.Unpowered, Owner.Creature, _assignedCard, null);
     }

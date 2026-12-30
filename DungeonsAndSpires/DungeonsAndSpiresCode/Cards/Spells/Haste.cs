@@ -22,6 +22,9 @@ public class Haste() : SpellCard(3, 2, CardType.Skill, CardRarity.Uncommon, Targ
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        // index = 2 -> playcount = 3
+        if(cardPlay.PlayCount - 1 != cardPlay.PlayIndex) return;
+        
         var orb = (HasteOrb)ModelDb.Orb<HasteOrb>().ToMutable();
         await orb.SetValue(this, DynamicVars["orbTurns"].IntValue, DynamicVars["Dexterity"].IntValue, 0, false);
         await OrbCmd.Channel(choiceContext, orb, Owner);

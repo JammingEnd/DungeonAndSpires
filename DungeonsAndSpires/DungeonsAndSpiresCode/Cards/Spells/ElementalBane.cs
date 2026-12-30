@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.Localization.DynamicVars;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 
-public class ElementalBane() : SpellCard(4, 1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public class ElementalBane() : SpellCard(4, 1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(3)];
 
@@ -25,6 +25,6 @@ public class ElementalBane() : SpellCard(4, 1, CardType.Skill, CardRarity.Uncomm
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Cards.UpgradeValueBy(1);
+        DynamicVars.Cards.UpgradeValueBy(2);
     }
 }

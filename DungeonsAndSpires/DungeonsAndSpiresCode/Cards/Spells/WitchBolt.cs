@@ -26,12 +26,12 @@ public class WitchBolt() : SpellCard(1, 1, CardType.Attack, CardRarity.Common, T
 
     public override Dictionary<string, (int step, int mult)> PotencyVars => new()
     {
-        { "Damage", (3, 4) },
+        { "Damage", (3, 2) },
     };
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(9, ValueProp.Unpowered),
+        new DamageVar(9, ValueProp.Move),
         new IntVar("orbTurns", 2)
     ];
 
@@ -40,6 +40,9 @@ public class WitchBolt() : SpellCard(1, 1, CardType.Attack, CardRarity.Common, T
         decimal damage = DynamicVars["Damage"].GetCalculatedValue();
         await DamageCmd.Attack(damage).FromCard(this, cardPlay).Targeting(cardPlay.Target).Execute(choiceContext);
 
+        // index = 2 -> playcount = 3
+        if(cardPlay.PlayCount - 1 != cardPlay.PlayIndex) return;
+        
         var orb = (WitchBoltOrb)ModelDb.Orb<WitchBoltOrb>().ToMutable();
         orb.SetValue(this, DynamicVars["orbTurns"].IntValue, DynamicVars["DamageBase"].IntValue, 0);
         orb.SetTarget(cardPlay.Target);

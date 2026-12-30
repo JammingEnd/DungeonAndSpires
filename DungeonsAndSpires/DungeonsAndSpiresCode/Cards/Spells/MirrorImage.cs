@@ -22,7 +22,7 @@ public class MirrorImage() : SpellCard(2, 2, CardType.Skill, CardRarity.Common, 
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new BlockVar(8, ValueProp.Unpowered),
+        new BlockVar(8, ValueProp.Move),
         new CardsVar(2)
     ];
 

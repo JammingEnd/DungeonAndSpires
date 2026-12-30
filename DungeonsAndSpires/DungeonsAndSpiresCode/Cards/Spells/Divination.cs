@@ -51,6 +51,6 @@ public class Divination() : SpellCard(4, 2, CardType.Skill, CardRarity.Uncommon,
 
     protected override void OnUpgrade()
     {
-        DynamicVars["AbilityPotency"].UpgradeValueBy(2m);
+        DynamicVars["AbilityPotency"].UpgradeValueBy(1m);
     }
 }

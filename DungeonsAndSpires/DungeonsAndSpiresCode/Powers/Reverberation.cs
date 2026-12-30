@@ -65,12 +65,11 @@ public class Reverberation : DungeonsAndSpiresPower
         {
             await PowerCmd.Apply<WeakPower>(ctx, Owner, 2, Applier, null);
 
-            var enemies = CombatState.HittableEnemies;
-            if(enemies.Count > 0) await CreatureCmd.Damage(ctx, enemies, DynamicVars.Damage.IntValue, ValueProp.Unpowered, null);
+            await CreatureCmd.Damage(ctx, Owner, DynamicVars.Damage.IntValue, ValueProp.Unpowered, null);
             
-            CombatManager.Instance.History.Record(Owner.CombatState,
-                new ReverbTriggeredEntry(Owner, Owner.CombatState.RoundNumber, Owner.CombatState.CurrentSide,
-                    CombatManager.Instance.History, Owner.CombatState.Players));
+            CombatManager.Instance.History.Record(Applier.CombatState,
+                new ReverbTriggeredEntry(Applier, Applier.CombatState.RoundNumber, Applier.CombatState.CurrentSide,
+                    CombatManager.Instance.History, Applier.CombatState.Players));
 
 
             await ReverberationHook.OnReverberationTrigger(CombatState, ctx, Applier, Owner);

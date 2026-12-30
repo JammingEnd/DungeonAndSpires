@@ -25,7 +25,7 @@ public class LightningStrike() : SpellCard(0, 0, CardType.Attack, CardRarity.Tok
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(10, ValueProp.Unpowered),
+        new DamageVar(10, ValueProp.Move),
         new PowerVar<ShockedPower>("Shocked", 2)
     ];
 

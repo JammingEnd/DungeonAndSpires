@@ -20,9 +20,9 @@ public class WitchBoltOrb : SpellOrbModel
     {
         if (target == null || target.IsDead)
         {
-            await this.Evoke(choiceContext);
-            return;
+            target = Owner.RunState.Rng.CombatTargets.NextItem(CombatState.HittableEnemies);
         }
+        
         await CreatureCmd.Damage(choiceContext, new[] { target }, PassiveVal, ValueProp.Unpowered, Owner.Creature,  _assignedCard, null);
     }
 

@@ -28,7 +28,7 @@ public class ScorchingRay() : SpellCard(2, 2, CardType.Attack, CardRarity.Uncomm
     protected override IEnumerable<DynamicVar> CardVars =>
     [
         new IntVar("Hits", 3),
-        new DamageVar(4, ValueProp.Unpowered)
+        new DamageVar(4, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

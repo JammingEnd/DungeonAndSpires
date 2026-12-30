@@ -25,7 +25,7 @@ public class RayOfFrost() : SpellCard(0, 1, CardType.Attack, CardRarity.Common, 
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(6, ValueProp.Unpowered),
+        new DamageVar(6, ValueProp.Move),
         new PowerVar<FrostbitePower>("FrostbitePower", 2)
     ];
 

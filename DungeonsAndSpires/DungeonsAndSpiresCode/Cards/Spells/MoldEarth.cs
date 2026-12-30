@@ -27,7 +27,7 @@ public class MoldEarth() : SpellCard(1, 1, CardType.Skill, CardRarity.Common, Ta
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new BlockVar(5, ValueProp.Unpowered),
+        new BlockVar(5, ValueProp.Move),
         new IntVar("Weak", 2)
     ];
 

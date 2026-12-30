@@ -1,7 +1,7 @@
 {
   "DUNGEONSANDSPIRES-POTENT.title": "Potent",
   "DUNGEONSANDSPIRES-POTENT.description": "Every [color=#42edce]Potent[/color] X, some stats increase.\n[color=#42edce]Potent+[/color] means the increase per step is upgraded.",
-  "DUNGEONSANDSPIRES-CONCENTRATION.description": "Channel the Orb as Concentration with the given Duration. The played card is removed until the concentration is Broken/Evoked",
+  "DUNGEONSANDSPIRES-CONCENTRATION.description": "Channel the Orb as Concentration with the given Duration. The played card is removed until the [gold]Concentration[/gold] is [gold]Broken[/gold].\n[gold]Replay[/gold] does NOT generate more [gold]Concentrations[/gold].",
   "DUNGEONSANDSPIRES-CONCENTRATION.title": "Concentration",
   "DUNGEONSANDSPIRES-HEIGHTENED1.title": "Heightened 1",
   "DUNGEONSANDSPIRES-HEIGHTENED1.description": "This card gains 1 extra Ability Potency level.",
@@ -14,7 +14,7 @@
   "DUNGEONSANDSPIRES-HEIGHTENED5.title": "Heightened 5",
   "DUNGEONSANDSPIRES-HEIGHTENED5.description": "This card gains 5 extra Ability Potency levels.",
   "DUNGEONSANDSPIRES-QUICKENED.title": "Quickened",
-  "DUNGEONSANDSPIRES-QUICKENED.description": "Quickened cards also deal their effects to a random enemy (or ally when self).",
+  "DUNGEONSANDSPIRES-QUICKENED.description": "Quickened cards gain +1 on their hit count, If not, it gains replay 1.",
   "DUNGEONSANDSPIRES-RITUAL.title": "Ritual",
   "DUNGEONSANDSPIRES-RITUAL.description": "Ritual spells do not consume a [gold]Spellslot[/gold] when your energy is above 50%.",
   "DUNGEONSANDSPIRES-SCROLLED.title": "Scrolled",

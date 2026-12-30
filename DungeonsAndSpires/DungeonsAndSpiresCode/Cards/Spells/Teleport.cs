@@ -20,7 +20,7 @@ public class Teleport() : SpellCard(7, 3, CardType.Skill, CardRarity.Rare, Targe
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new BlockVar(20, ValueProp.Unpowered)
+        new BlockVar(20, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

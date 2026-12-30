@@ -20,7 +20,7 @@ public class RealityBreak() : SpellCard(8, 0, CardType.Attack, CardRarity.Rare, 
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(3, ValueProp.Unpowered)
+        new DamageVar(3, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

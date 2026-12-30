@@ -15,6 +15,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes.Cards;
 using MegaCrit.Sts2.addons.mega_text;
+using MegaCrit.Sts2.Core.Combat;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Concentration;
 
@@ -144,7 +145,7 @@ public abstract class SpellOrbModel : CustomOrbModel
         HoverTipFactory.FromCard(_assignedCard)
     ];
 
-    public override async Task AfterPlayerTurnStartEarly(PlayerChoiceContext choiceContext, Player player)
+    public override async Task AfterPlayerTurnStartLate(PlayerChoiceContext choiceContext, Player player)
     {
         if (Owner == player)
         {

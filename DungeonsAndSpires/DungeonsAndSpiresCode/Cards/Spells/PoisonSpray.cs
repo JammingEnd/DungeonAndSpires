@@ -27,7 +27,7 @@ public class PoisonSpray() : SpellCard(0, 1, CardType.Attack, CardRarity.Common,
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(3, ValueProp.Unpowered),
+        new DamageVar(3, ValueProp.Move),
         new IntVar("Poison", 2)
     ];
 

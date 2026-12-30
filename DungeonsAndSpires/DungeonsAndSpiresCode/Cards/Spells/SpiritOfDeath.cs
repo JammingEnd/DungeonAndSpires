@@ -24,7 +24,7 @@ public class SpiritOfDeath() : SpellCard(4, 2, CardType.Attack, CardRarity.Uncom
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(15, ValueProp.Unpowered),
+        new DamageVar(15, ValueProp.Move),
         new IntVar("orbDamage", 2),
         new IntVar("orbTurns", 3)
     ];
@@ -33,6 +33,9 @@ public class SpiritOfDeath() : SpellCard(4, 2, CardType.Attack, CardRarity.Uncom
     {
         await DamageCmd.Attack(DynamicVars["Damage"].GetCalculatedValue()).FromCard(this, cardPlay).Targeting(cardPlay.Target).Execute(choiceContext);
 
+        // index = 2 -> playcount = 3
+        if(cardPlay.PlayCount - 1 != cardPlay.PlayIndex) return; 
+        
         int orbDamage = DynamicVars["orbDamage"].IntValue;
         var orb = (SpiritOfDeathOrb)ModelDb.Orb<SpiritOfDeathOrb>().ToMutable();
         await orb.SetValue(this,DynamicVars["orbTurns"].IntValue, orbDamage, 1);
@@ -41,9 +44,9 @@ public class SpiritOfDeath() : SpellCard(4, 2, CardType.Attack, CardRarity.Uncom
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromKeyword(CoreKeywords.Potent),
-        HoverTipFactory.FromKeyword(CoreKeywords.Concentration),
         HoverTipFactory.FromOrb<SanctuaryOrb>(),
+        HoverTipFactory.FromKeyword(CoreKeywords.Concentration),
+        HoverTipFactory.FromKeyword(CoreKeywords.Potent),
     ];
 
     protected override void OnUpgrade()

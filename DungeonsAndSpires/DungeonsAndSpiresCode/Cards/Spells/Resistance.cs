@@ -23,7 +23,7 @@ public class Resistance() : SpellCard(0, 1, CardType.Skill, CardRarity.Common, T
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new BlockVar(7, ValueProp.Unpowered)
+        new BlockVar(7, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

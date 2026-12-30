@@ -18,7 +18,7 @@ public class Firebolt() : SpellCard(0, 1, CardType.Attack, CardRarity.Basic, Tar
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(8, ValueProp.Unpowered)
+        new DamageVar(8, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

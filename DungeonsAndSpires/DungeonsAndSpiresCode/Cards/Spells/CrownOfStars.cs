@@ -9,7 +9,7 @@ using MegaCrit.Sts2.Core.HoverTips;
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 
 
-public class CrownOfStars() : SpellCard(7, 4, CardType.Power, CardRarity.Rare, TargetType.Self)
+public class CrownOfStars() : SpellCard(7, 2, CardType.Power, CardRarity.Uncommon, TargetType.Self)
 {
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

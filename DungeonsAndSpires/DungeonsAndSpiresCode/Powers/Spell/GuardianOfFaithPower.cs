@@ -23,7 +23,7 @@ public class GuardianOfFaithPower : DungeonsAndSpiresPower
         ResourceInfo resources,
         CardLocation location)
     {
-        if (card.Owner.Creature != Owner || !IsCantripOrNonSpell(card) || card.IsDupe || DynamicVars.Cards.IntValue >= Amount)
+        if (card.Owner.Creature != Owner || !IsCantripOrNonSpell(card) || card.IsDupe || DynamicVars.Cards.IntValue >= Amount || card.Keywords.Contains(CardKeyword.Exhaust))
             return location;
         location.pileType = PileType.Draw;
         location.position = CardPilePosition.Top;

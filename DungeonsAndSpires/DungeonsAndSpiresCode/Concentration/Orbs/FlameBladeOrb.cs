@@ -40,7 +40,7 @@ public class FlameBladeOrb : SpellOrbModel
         foreach (var enemy in enemies)
         {
             var frostbite = enemy.GetPower<FrostbitePower>();
-            if (frostbite.Amount > 0)
+            if (frostbite != null && frostbite.Amount > 0)
             {
                 await PowerCmd.Decrement(frostbite);
                 await PowerCmd.Apply<Reverberation>(choiceContext, enemy, 1, Owner.Creature, null);

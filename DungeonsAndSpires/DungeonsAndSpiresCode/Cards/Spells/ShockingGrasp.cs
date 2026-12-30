@@ -24,7 +24,7 @@ public class ShockingGrasp() : SpellCard(0, 0, CardType.Attack, CardRarity.Commo
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(5, ValueProp.Unpowered),
+        new DamageVar(5, ValueProp.Move),
         new PowerVar<ShockedPower>("Shocked", 2)
     ];
 
@@ -36,8 +36,8 @@ public class ShockingGrasp() : SpellCard(0, 0, CardType.Attack, CardRarity.Commo
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(2m);
-        DynamicVars["Shocked"].UpgradeValueBy(2m);
+        DynamicVars.Damage.UpgradeValueBy(1m);
+        DynamicVars["Shocked"].UpgradeValueBy(1m);
     }
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [

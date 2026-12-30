@@ -9,7 +9,7 @@
   "DUNGEONSANDSPIRES-VITRIOLIC_ORB.description": "[gold]Concentration[/gold]: On turn end, Trigger all [gold]Reverb[/gold].\n[gold]Break[/gold]: All enemies lose HP.",
   "DUNGEONSANDSPIRES-VITRIOLIC_ORB.smartDescription": "[gold]Passive[/gold]: On turn end, Trigger all [gold]Reverb[/gold].\n[gold]Break[/gold]: All enemies lose {Evoke} HP.",
   "DUNGEONSANDSPIRES-SPIRIT_OF_DEATH_ORB.title": "Spirit Of Death (concentration).",
-  "DUNGEONSANDSPIRES-SPIRIT_OF_DEATH_ORB.description": "[gold]Concentration[/gold]: On turn end, deal damage based on cards in your exhaust pile.\n[gold]Break[/gold]: You may exhaust a card from your [gold]Draw Pile[/gold].",
+  "DUNGEONSANDSPIRES-SPIRIT_OF_DEATH_ORB.description": "[gold]Concentration[/gold]: At the end of your turn, deal [color=#42edce]damage[/color] for each card in your [gold]Exhaust Pile[/gold] to a random enemy.\n[gold]Break[/gold]: You may [gold]Exhaust[/gold] a card in your [gold]Draw Pile[/gold].",
   "DUNGEONSANDSPIRES-SPIRIT_OF_DEATH_ORB.smartDescription": "[gold]Passive[/gold]: At the end of your turn, deal [color=#42edce]{Passive}[/color] damage for each card in your [gold]Exhaust Pile[/gold] to a random enemy.\n[gold]Break[/gold]: You may [gold]Exhaust[/gold] a card in your [gold]Draw Pile[/gold].",  
   "DUNGEONSANDSPIRES-ENLARGE_ORB.title": "Enlarge/Reduce (concentration).",
   "DUNGEONSANDSPIRES-ENLARGE_ORB.description": "[gold]Concentration[/gold]: Gain 2 [gold]Strength[/gold].\n[gold]Break[/gold]: Apply [gold]Weak[/gold] to a random enemy.",
