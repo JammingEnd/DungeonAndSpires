@@ -28,7 +28,7 @@ public class Fireball() : SpellCard(3, 2, CardType.Attack, CardRarity.Uncommon, 
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(15, ValueProp.Unpowered)
+        new DamageVar(15, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

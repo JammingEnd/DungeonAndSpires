@@ -122,37 +122,6 @@ public abstract class SpellCard(int Level, int cost, CardType type, CardRarity r
         if (cardPlay.Card == this && Keywords.Contains(CoreKeywords.Quickened))
         {
             this.RemoveKeyword(CoreKeywords.Quickened);
-
-            if (cardPlay.Card.TargetType == TargetType.Self)
-            {
-                var otherPlayers = CombatState.Players.Where(p => p != Owner).ToArray();
-                if (otherPlayers.Length > 0)
-                {
-                    var ally = otherPlayers[Owner.RunState.Rng.CombatTargets.NextInt(otherPlayers.Length)];
-                    await CardCmd.AutoPlay(choiceContext, this, ally.Creature, skipXCapture: true);
-                }
-            }
-            else
-            {
-                var hittable = CombatState.HittableEnemies.ToList();
-                if (hittable.Count == 0)
-                {
-                    return;
-                }
-
-                // quickened targets different enemy when more are present on the map
-                var candidates = hittable.Count > 1 ? hittable.Where(e => e != cardPlay.Target).ToArray() : hittable.ToArray();
-                if (candidates.Length == 0)
-                {
-                    candidates = hittable.ToArray();
-                }
-
-                var enemy = Owner.RunState.Rng.CombatTargets.NextItem(candidates);
-                if (enemy != null)
-                {
-                    await CardCmd.AutoPlay(choiceContext, this, enemy, AutoPlayType.Default, true);
-                }
-            }
         } 
         
         if (cardPlay.Card == this && Keywords.Contains(CoreKeywords.Scrolled))

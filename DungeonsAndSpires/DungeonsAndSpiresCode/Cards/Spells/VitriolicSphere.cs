@@ -35,6 +35,9 @@ public class VitriolicSphere() : SpellCard(6, 2, CardType.Skill, CardRarity.Rare
         var enemies = CombatState!.HittableEnemies.ToArray();
         await PowerCmd.Apply<VulnerablePower>(choiceContext, enemies, DynamicVars["Vulnerable"].GetCalculatedValue(), Owner.Creature, this);
         
+        // index = 2 -> playcount = 3
+        if(cardPlay.PlayCount - 1 != cardPlay.PlayIndex) return;
+        
         int orbAmount = DynamicVars["Damage"].IntValue;
         var orb = (VitriolicOrb)ModelDb.Orb<VitriolicOrb>().ToMutable();
         await orb.SetValue(this,DynamicVars["orbTurns"].IntValue, orbAmount, orbAmount);

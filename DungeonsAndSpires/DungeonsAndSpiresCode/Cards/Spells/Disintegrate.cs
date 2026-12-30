@@ -25,7 +25,7 @@ public class Disintegrate() : SpellCard(6, 3, CardType.Attack, CardRarity.Rare, 
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(23, ValueProp.Unpowered),
+        new DamageVar(23, ValueProp.Move),
         new CardsVar("Exhaust", 3)
     ];
 

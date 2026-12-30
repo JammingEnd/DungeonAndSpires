@@ -31,7 +31,7 @@ public class WallOfForcePower : DungeonsAndSpiresPower
     public override async Task BeforeDamageReceived(PlayerChoiceContext choiceContext, Creature target, decimal amount, ValueProp props,
         Creature? dealer, CardModel? cardSource)
     {
-        if(target != Owner) return;
+        if(target != Owner || dealer != null) return;
         if(_triggered) return;
         await CreatureCmd.Damage(choiceContext, dealer, Owner.Block, ValueProp.Unpowered, null);
         _triggered = true;

@@ -23,7 +23,7 @@ public class Implode() : SpellCard(6, 1, CardType.Attack, CardRarity.Rare, Targe
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(7, ValueProp.Unpowered),
+        new DamageVar(7, ValueProp.Move),
         new IntVar("FrostbiteBonus", 4)
     ];
 

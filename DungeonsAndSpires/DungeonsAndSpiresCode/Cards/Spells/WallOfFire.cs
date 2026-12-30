@@ -19,7 +19,7 @@ public class WallOfFire() : SpellCard(4, 2, CardType.Power, CardRarity.Uncommon,
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(10, ValueProp.Unpowered)
+        new DamageVar(10, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

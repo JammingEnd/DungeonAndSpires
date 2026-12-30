@@ -23,13 +23,13 @@ public class MindSliver() : SpellCard(1, 1, CardType.Attack, CardRarity.Common, 
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(2, ValueProp.Unpowered),
+        new DamageVar(2, ValueProp.Move),
         new HitCountVar(3)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        await DamageCmd.Attack(DynamicVars["Damage"].GetCalculatedValue()).WithValueProp(ValueProp.Unpowered).WithHitCount(DynamicVars.HitCount.IntValue).FromCard(this, cardPlay)
+        await DamageCmd.Attack(DynamicVars["Damage"].GetCalculatedValue()).WithValueProp(ValueProp.Move).WithHitCount(DynamicVars.HitCount.IntValue).FromCard(this, cardPlay)
             .TargetingRandomOpponents(CombatState).Execute(choiceContext);
         await OrbCmd.EvokeLast(choiceContext, Owner);
     }

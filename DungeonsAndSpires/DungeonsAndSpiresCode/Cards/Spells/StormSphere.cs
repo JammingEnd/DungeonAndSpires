@@ -17,15 +17,15 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 
 
-public class StormSphere() : SpellCard(4, 3, CardType.Attack, CardRarity.Uncommon, TargetType.Self)
+public class StormSphere() : SpellCard(4, 3, CardType.Attack, CardRarity.Rare, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust, CoreKeywords.Lightning];
 
     public override Dictionary<string, (int step, int mult)> PotencyVars => new()
     {
-        { "Damage", (5, 10) }
+        { "Damage", (1, 1) }
     };
-    protected override IEnumerable<DynamicVar> CardVars => [new DamageVar(20, ValueProp.Unpowered)];
+    protected override IEnumerable<DynamicVar> CardVars => [new DamageVar(10, ValueProp.Move)];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

@@ -29,9 +29,14 @@ public class SkywriteOrb : SpellOrbModel
         var enemies = CombatState.GetOpponentsOf(Owner.Creature).Where(e => e.IsHittable).ToList();
         if (enemies.Count == 0) return enemies;
 
-        var card = Owner.RunState.Rng.CombatCardSelection.NextItem(CardPile.Get(PileType.Draw, Owner).Cards.Where(c => !c.Keywords.Contains(CardKeyword.Ethereal)));
-        card.AddKeyword(CardKeyword.Ethereal);
-        CardCmd.Preview(card);
+        var cards = Owner.PlayerCombatState.DrawPile.Cards.Where(c => !c.Keywords.Contains(CardKeyword.Ethereal));
+        if (cards.Any())
+        {
+            var card = Owner.RunState.Rng.CombatCardSelection.NextItem(cards);
+            card.AddKeyword(CardKeyword.Ethereal);
+            CardCmd.Preview(card);
+        }
+        
         base.Evoke(playerChoiceContext);
         return enemies;
     }

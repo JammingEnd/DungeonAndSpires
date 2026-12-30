@@ -12,7 +12,7 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 public class GreenFlameBlade() : SpellCard(0, 2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Fire];
-    protected override IEnumerable<DynamicVar> CardVars => [new DamageVar(10, ValueProp.Unpowered)];
+    protected override IEnumerable<DynamicVar> CardVars => [new DamageVar(10, ValueProp.Move)];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {

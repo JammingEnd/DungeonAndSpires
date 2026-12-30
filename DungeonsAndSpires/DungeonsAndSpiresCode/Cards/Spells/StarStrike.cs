@@ -25,7 +25,7 @@ public class StarStrike() : SpellCard(0, 0, CardType.Attack, CardRarity.Rare, Ta
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(7, ValueProp.Unpowered),
+        new DamageVar(7, ValueProp.Move),
         new PowerVar<FrostbitePower>("Frostbite", 1)
     ];
 

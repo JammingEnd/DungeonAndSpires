@@ -19,7 +19,7 @@ public class Enlarge() : SpellCard(2, 2, CardType.Skill, CardRarity.Uncommon, Ta
     protected override IEnumerable<DynamicVar> CardVars =>
     [
         new PowerVar<StrengthPower>("Strength", 2),
-        new BlockVar(11, ValueProp.Unpowered),
+        new BlockVar(11, ValueProp.Move),
         new IntVar("orbTurns", 2)
         
     ];
@@ -27,6 +27,9 @@ public class Enlarge() : SpellCard(2, 2, CardType.Skill, CardRarity.Uncommon, Ta
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block.IntValue, ValueProp.Unpowered, cardPlay);
+        
+        // index = 2 -> playcount = 3
+        if(cardPlay.PlayCount - 1 != cardPlay.PlayIndex) return;
         
         var orb = (EnlargeOrb)ModelDb.Orb<EnlargeOrb>().ToMutable();
         await orb.SetValue(this,DynamicVars["orbTurns"].IntValue, DynamicVars["Strength"].IntValue, 1, false);

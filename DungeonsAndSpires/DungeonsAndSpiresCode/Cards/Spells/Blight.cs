@@ -20,7 +20,7 @@ public class Blight() : SpellCard(4, 1, CardType.Attack, CardRarity.Uncommon, Ta
     protected override IEnumerable<DynamicVar> CardVars =>
     [
         new IntVar("PotencyStep", 1),
-        ..MakeCalculatedDamage(10, static (model, creature) => Math.Floor((decimal)(model.Owner.PlayerCombatState?.GetPotency() ?? 0) / 1m), 1, ValueProp.Unpowered)
+        ..MakeCalculatedDamage(10, static (model, creature) => Math.Floor((decimal)(model.Owner.PlayerCombatState?.GetPotency() ?? 0) / 1m), 1, ValueProp.Move)
     ];
 
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)

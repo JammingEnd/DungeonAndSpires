@@ -30,7 +30,7 @@ public class IceStorm() : SpellCard(3, 2, CardType.Attack, CardRarity.Uncommon, 
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(8, ValueProp.Unpowered),
+        new DamageVar(8, ValueProp.Move),
         new PowerVar<FrostbitePower>("Frostbite", 2)
     ];
 

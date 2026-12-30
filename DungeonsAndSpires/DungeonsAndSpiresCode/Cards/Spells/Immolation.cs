@@ -27,6 +27,9 @@ public class Immolation() : SpellCard(5, 2, CardType.Skill, CardRarity.Rare, Tar
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        // index = 2 -> playcount = 3
+        if(cardPlay.PlayCount - 1 != cardPlay.PlayIndex) return;
+        
         var orb = (ImmolationOrb)ModelDb.Orb<ImmolationOrb>().ToMutable();
         orb.SetValue(this, DynamicVars["orbTurns"].IntValue, 0, 0, false);
         await OrbCmd.Channel(choiceContext, orb, Owner);

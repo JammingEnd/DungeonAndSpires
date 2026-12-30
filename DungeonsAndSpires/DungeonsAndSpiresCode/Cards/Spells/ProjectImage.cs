@@ -25,6 +25,9 @@ public class ProjectImage() : SpellCard(7, 3, CardType.Skill, CardRarity.Rare, T
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        // index = 2 -> playcount = 3
+        if(cardPlay.PlayCount - 1 != cardPlay.PlayIndex) return;
+        
         int cardsNum = DynamicVars.Cards.IntValue;
         var prefs = new CardSelectorPrefs(CardSelectorPrefs.EnchantSelectionPrompt, cardsNum, cardsNum);
         var context = new BlockingPlayerChoiceContext();

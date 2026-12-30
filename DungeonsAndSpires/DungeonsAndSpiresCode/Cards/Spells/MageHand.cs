@@ -34,7 +34,6 @@ public class MageHand() : SpellCard(0, 1, CardType.Skill, CardRarity.Common, Tar
     protected override void OnUpgrade()
     {
         DynamicVars.Cards.UpgradeValueBy(1);
-        DynamicVars["AbilityPotency"].UpgradeValueBy(1m);
     }
     
 }

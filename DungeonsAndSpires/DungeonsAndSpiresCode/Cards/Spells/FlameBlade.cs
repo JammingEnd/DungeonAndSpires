@@ -23,7 +23,7 @@ public class FlameBlade() : SpellCard(2, 2, CardType.Attack, CardRarity.Uncommon
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(5, ValueProp.Unpowered),
+        new DamageVar(5, ValueProp.Move),
         new HitCountVar(1),
         new IntVar("orbTurns", 2)
     ];

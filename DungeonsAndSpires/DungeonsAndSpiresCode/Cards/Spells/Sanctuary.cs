@@ -22,6 +22,9 @@ public class Sanctuary() : SpellCard(2, 2, CardType.Skill, CardRarity.Uncommon, 
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        // index = 2 -> playcount = 3
+        if(cardPlay.PlayCount - 1 != cardPlay.PlayIndex) return;
+        
         var orb = (SanctuaryOrb)ModelDb.Orb<SanctuaryOrb>().ToMutable();
         await orb.SetValue(this,DynamicVars["orbTurns"].IntValue, DynamicVars.Block.IntValue, 0);
         await OrbCmd.Channel(choiceContext, orb, Owner);

@@ -8,7 +8,7 @@ using MegaCrit.Sts2.Core.Models.Powers;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 
-public class LesserRestoration() : SpellCard(2, 3, CardType.Power, CardRarity.Uncommon, TargetType.Self)
+public class LesserRestoration() : SpellCard(2, 3, CardType.Power, CardRarity.Rare, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Ethereal];
 

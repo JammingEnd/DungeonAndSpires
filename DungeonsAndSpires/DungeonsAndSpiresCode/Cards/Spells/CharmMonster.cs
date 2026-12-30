@@ -15,7 +15,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 
 
-public class CharmMonster() : SpellCard(1, 2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+public class CharmMonster() : SpellCard(1, 2, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
     
@@ -29,6 +29,9 @@ public class CharmMonster() : SpellCard(1, 2, CardType.Skill, CardRarity.Uncommo
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
+        
+        // index = 2 -> playcount = 3
+        if(cardPlay.PlayCount - 1 != cardPlay.PlayIndex) return;
         
         var orb = (CharmOrb)ModelDb.Orb<CharmOrb>().ToMutable();
         await orb.SetValue(this, DynamicVars["orbTurns"].IntValue, DynamicVars["Strength"].IntValue, 0);

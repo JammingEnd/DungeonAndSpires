@@ -27,7 +27,7 @@ public class ChaosUltra() : SpellCard(2, 2, CardType.Attack, CardRarity.Ancient,
     ];
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(11, ValueProp.Unpowered),
+        new DamageVar(11, ValueProp.Move),
         new PowerVar<PoisonPower>("PoisonPower", 2),
         new PowerVar<VulnerablePower>("VulnerablePower", 1),
         new PowerVar<FrostbitePower>("FrostbitePower", 1),

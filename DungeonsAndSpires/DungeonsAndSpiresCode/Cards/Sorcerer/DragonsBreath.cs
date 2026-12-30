@@ -30,7 +30,7 @@ public class DragonsBreath() : SpellCard(2, 2, CardType.Attack, CardRarity.Basic
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(7, ValueProp.Unpowered),
+        new DamageVar(7, ValueProp.Move),
         new PowerVar<PoisonPower>("PoisonPower", 2),
         new PowerVar<VulnerablePower>("VulnerablePower", 1),
         new PowerVar<FrostbitePower>("FrostbitePower", 1),

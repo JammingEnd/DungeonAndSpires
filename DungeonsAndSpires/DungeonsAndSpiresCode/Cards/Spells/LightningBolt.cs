@@ -15,7 +15,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 
 
-public class LightningBolt() : SpellCard(3, 1, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
+public class LightningBolt() : SpellCard(3, 2, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
     [
@@ -30,7 +30,7 @@ public class LightningBolt() : SpellCard(3, 1, CardType.Attack, CardRarity.Uncom
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(5, ValueProp.Unpowered),
+        new DamageVar(5, ValueProp.Move),
         new PowerVar<ShockedPower>("Shocked", 3)
     ];
 

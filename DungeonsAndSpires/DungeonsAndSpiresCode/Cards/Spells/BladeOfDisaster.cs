@@ -24,7 +24,7 @@ public class BladeOfDisaster() : SpellCard(8, 2, CardType.Attack, CardRarity.Rar
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(7, ValueProp.Unpowered),
+        new DamageVar(7, ValueProp.Move),
         new IntVar("Hits", 2)
     ];
 

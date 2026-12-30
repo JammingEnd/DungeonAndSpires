@@ -24,14 +24,15 @@ public class ThunderWave() : SpellCard(1, 1, CardType.Attack, CardRarity.Common,
 
     public override Dictionary<string, (int step, int mult)> PotencyVars => new()
     {
-        { "Damage", (4, 4) },
+        { "Damage", (4, 3) },
         { "Frail", (4, 1) }
     };
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(7, ValueProp.Unpowered),
-        new PowerVar<FrailPower>("Frail", 1)
+        new DamageVar(7, ValueProp.Move),
+        new PowerVar<FrailPower>("Frail", 1),
+        new PowerVar<Reverberation>("Reverb", 1),
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
@@ -39,7 +40,7 @@ public class ThunderWave() : SpellCard(1, 1, CardType.Attack, CardRarity.Common,
         var enemies = CombatState!.HittableEnemies.ToArray();
         await DamageCmd.Attack(DynamicVars["Damage"].GetCalculatedValue()).FromCard(this, cardPlay).TargetingAllOpponents(CombatState).Execute(choiceContext);
         await PowerCmd.Apply<FrailPower>(choiceContext, enemies, DynamicVars["Frail"].GetCalculatedValue(), Owner.Creature, this);
-        await PowerCmd.Apply<Reverberation>(choiceContext, enemies, 1, Owner.Creature, this);
+        await PowerCmd.Apply<Reverberation>(choiceContext, enemies, DynamicVars["Reverb"].IntValue, Owner.Creature, this);
     }
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
@@ -53,5 +54,6 @@ public class ThunderWave() : SpellCard(1, 1, CardType.Attack, CardRarity.Common,
     protected override void OnUpgrade()
     {
         DynamicVars["DamageBase"].UpgradeValueBy(3m);
+        DynamicVars["Reverb"].UpgradeValueBy(1m);
     }
 }

@@ -17,14 +17,14 @@ namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 public class HeatMetal() : SpellCard(2, 2, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CoreKeywords.Fire];
-    public override Dictionary<string, (int step, int mult)> PotencyVars => new() { { "energy", (1, 1) } };
+    public override Dictionary<string, (int step, int mult)> PotencyVars => new() { { "energy", (3, 1) } };
         
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
     [
         new IntVar("PotencyStep", PotencyVars.Values.First().step),
         ..MakeCalculatedVar("energy", 2, (model, creature) => model.Owner.PlayerCombatState.GetPotency()),
-        new DamageVar(5, ValueProp.Unpowered)
+        new DamageVar(5, ValueProp.Move)
     ];
 
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)

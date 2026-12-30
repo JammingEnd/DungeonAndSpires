@@ -23,7 +23,7 @@ public class Banishment() : SpellCard(4, 2, CardType.Attack, CardRarity.Uncommon
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(12, ValueProp.Unpowered),
+        new DamageVar(12, ValueProp.Move),
         new PowerVar<PlaneshiftPower>("Planeshift", 1)
     ];
 

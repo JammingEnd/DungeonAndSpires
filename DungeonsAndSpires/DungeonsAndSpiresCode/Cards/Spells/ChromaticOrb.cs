@@ -30,7 +30,7 @@ public class ChromaticOrb() : SpellCard(1, 1, CardType.Attack, CardRarity.Common
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(5, ValueProp.Unpowered),
+        new DamageVar(5, ValueProp.Move),
         new PowerVar<PoisonPower>("PoisonPower", 2),
         new PowerVar<VulnerablePower>("VulnerablePower", 1),
         new PowerVar<FrostbitePower>("FrostbitePower", 1),

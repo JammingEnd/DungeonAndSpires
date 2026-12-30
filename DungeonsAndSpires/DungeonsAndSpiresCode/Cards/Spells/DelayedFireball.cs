@@ -16,7 +16,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Cards.Spells;
 
 
-public class DelayedFireball() : SpellCard(8, 3, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+public class DelayedFireball() : SpellCard(8, 3, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords =>
     [
@@ -25,7 +25,7 @@ public class DelayedFireball() : SpellCard(8, 3, CardType.Attack, CardRarity.Rar
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(7, ValueProp.Unpowered),
+        new DamageVar(7, ValueProp.Move),
         new IntVar("orbTurns", 3)
        
     ];
@@ -33,6 +33,9 @@ public class DelayedFireball() : SpellCard(8, 3, CardType.Attack, CardRarity.Rar
     {
         decimal total = DynamicVars.Damage.IntValue;
         await DamageCmd.Attack(total).FromCard(this, cardPlay).Targeting(cardPlay.Target).Execute(choiceContext);
+        
+        // index = 2 -> playcount = 3
+        if(cardPlay.PlayCount - 1 != cardPlay.PlayIndex) return;
         
         var orb = (DelayedFireballOrb)ModelDb.Orb<DelayedFireballOrb>().ToMutable();
         orb.SetValue(this, DynamicVars["orbTurns"].IntValue, DynamicVars.Damage.BaseValue, 0);

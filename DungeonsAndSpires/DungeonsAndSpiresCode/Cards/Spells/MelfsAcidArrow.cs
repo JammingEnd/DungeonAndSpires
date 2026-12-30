@@ -24,7 +24,7 @@ public class MelfsAcidArrow() : SpellCard(2, 1, CardType.Attack, CardRarity.Comm
 
     protected override IEnumerable<DynamicVar> CardVars =>
     [
-        new DamageVar(3, ValueProp.Unpowered),
+        new DamageVar(3, ValueProp.Move),
         ..MakeCalculatedVar("Hits", 0, (model, creature) => model.Owner.GetTotalSpellOrbs())
     ];
 
@@ -44,6 +44,6 @@ public class MelfsAcidArrow() : SpellCard(2, 1, CardType.Attack, CardRarity.Comm
 
     protected override void OnUpgrade()
     {
-        DynamicVars["DamageBase"].UpgradeValueBy(1m);
+        DynamicVars["DamageBase"].UpgradeValueBy(2m);
     }
 }
