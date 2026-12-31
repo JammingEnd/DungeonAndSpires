@@ -72,7 +72,7 @@ public class Reverberation : DungeonsAndSpiresPower
                     CombatManager.Instance.History, Applier.CombatState.Players));
 
 
-            await ReverberationHook.OnReverberationTrigger(CombatState, ctx, Applier, Owner);
+            await ReverberationHook.OnReverberationTrigger(Applier.CombatState, ctx, Applier, Owner);
             int decrease = _wasBladeHit ? Amount -1 : Amount;
             await PowerCmd.ModifyAmount(ctx, this, -decrease, null, null);
         }

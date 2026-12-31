@@ -1,7 +1,7 @@
 {
   "DUNGEONSANDSPIRES-POTENT.title": "Potent",
   "DUNGEONSANDSPIRES-POTENT.description": "Every [color=#42edce]Potent[/color] X, some stats increase.\n[color=#42edce]Potent+[/color] means the increase per step is upgraded.",
-  "DUNGEONSANDSPIRES-CONCENTRATION.description": "Channel the Orb as Concentration with the given Duration. The played card is removed until the [gold]Concentration[/gold] is [gold]Broken[/gold].\n[gold]Replay[/gold] does NOT generate more [gold]Concentrations[/gold].",
+  "DUNGEONSANDSPIRES-CONCENTRATION.description": "Channel the Orb as [gold]Concentration[/gold] (Passive) with the given Duration. The played card is removed until the [gold]Concentration[/gold] is [gold]Broken[/gold] (Evoked).\n[gold]Replay[/gold] does NOT generate more [gold]Concentrations[/gold].",
   "DUNGEONSANDSPIRES-CONCENTRATION.title": "Concentration",
   "DUNGEONSANDSPIRES-HEIGHTENED1.title": "Heightened 1",
   "DUNGEONSANDSPIRES-HEIGHTENED1.description": "This card gains 1 extra Ability Potency level.",

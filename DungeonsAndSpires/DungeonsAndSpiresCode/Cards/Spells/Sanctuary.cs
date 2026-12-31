@@ -26,7 +26,7 @@ public class Sanctuary() : SpellCard(2, 2, CardType.Skill, CardRarity.Uncommon, 
         if(cardPlay.PlayCount - 1 != cardPlay.PlayIndex) return;
         
         var orb = (SanctuaryOrb)ModelDb.Orb<SanctuaryOrb>().ToMutable();
-        await orb.SetValue(this,DynamicVars["orbTurns"].IntValue, DynamicVars.Block.IntValue, 0);
+        await orb.SetValue(this,DynamicVars["orbTurns"].IntValue, DynamicVars.Block.IntValue, 0, false);
         await OrbCmd.Channel(choiceContext, orb, Owner);
     }
 

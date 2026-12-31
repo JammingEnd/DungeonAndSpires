@@ -121,6 +121,10 @@ public abstract class SpellCard(int Level, int cost, CardType type, CardRarity r
         // Quickened cards also deal their effects to a random enemy (or ally).
         if (cardPlay.Card == this && Keywords.Contains(CoreKeywords.Quickened))
         {
+            if (DynamicVars.ContainsKey("HitsBase"))
+            {
+                DynamicVars["HitsBase"].BaseValue--;
+            }
             this.RemoveKeyword(CoreKeywords.Quickened);
         } 
         
@@ -164,6 +168,8 @@ public abstract class SpellCard(int Level, int cost, CardType type, CardRarity r
 
     private async Task HandleStandardSpellCast(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
+        if(cardPlay.PlayIndex != 0) return;
+        
         int metamagic = cardPlay.Player.PlayerCombatState.GetMetamagic();
         if (Owner.PlayerCombatState?.HasAvailableSlotForLevel(Level) == true)
         {

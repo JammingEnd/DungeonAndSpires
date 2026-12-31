@@ -20,6 +20,12 @@ public partial class DASSpellslotUI : Control
 
     private Player? _player;
     private readonly Dictionary<int, Label> _labels = new();
+    private int? _hoveredLevel;
+
+    /// <summary>Fired when a spell card is hovered (its level) or unhovered (null) in combat.</summary>
+    public static event Action<int?>? SpellCardHovered;
+
+    public static void SetHoveredSpellLevel(int? level) => SpellCardHovered?.Invoke(level);
 
     public void Initialize(Player player)
     {
@@ -46,6 +52,8 @@ public partial class DASSpellslotUI : Control
         this.MouseEntered += () =>
             NHoverTipSet.CreateAndShow(this, hoverTip)?.SetGlobalPosition(this.GlobalPosition + new Vector2(50f, -50f));
         this.MouseExited += () => NHoverTipSet.Remove(this);
+
+        SpellCardHovered += OnSpellCardHovered;
     }
 
     private void InitializeStandard(SpellslotsState state)
@@ -91,7 +99,8 @@ public partial class DASSpellslotUI : Control
         }
 
         string roman = level >= 1 && level <= RomanNumerals.Length ? RomanNumerals[level - 1] : level.ToString();
-        label.Text = $"{roman} [{slot.GetCurrent()}]";
+        string marker = _hoveredLevel == level ? "<<< " : "";
+        label.Text = $"{roman} [{slot.GetCurrent()}] {marker}";
         label.Modulate = slot.GetCurrent() <= 0 ? EmptyColor : NormalColor;
     }
 
@@ -104,6 +113,7 @@ public partial class DASSpellslotUI : Control
 
         int level = player.Creature.GetPower<EmpowerPatronPower>()?.Amount ?? 1;
         string roman = level >= 1 && level <= RomanNumerals.Length ? RomanNumerals[level - 1] : level.ToString();
+        string marker = _hoveredLevel != null ? "<<< " : "";
         label.Text = $"{roman} [{slot.GetCurrent()}]";
         label.Modulate = slot.GetCurrent() <= 0 ? EmptyColor : NormalColor;
     }
@@ -160,5 +170,39 @@ public partial class DASSpellslotUI : Control
         }
 
         UpdateWarlockLabel(_player, state.Spellslots[1]);
+    }
+
+    private void OnSpellCardHovered(int? level)
+    {
+        if (!GodotObject.IsInstanceValid(this))
+        {
+            SpellCardHovered -= OnSpellCardHovered;
+            return;
+        }
+
+        _hoveredLevel = level;
+
+        if (_player == null)
+        {
+            return;
+        }
+
+        var state = _player.PlayerCombatState?.GetSpellslotsState();
+        if (state == null)
+        {
+            return;
+        }
+
+        foreach (var (lvl, slot) in state.Spellslots)
+        {
+            if (_player.Character.CardPool is WarlockCardPool)
+            {
+                UpdateWarlockLabel(_player, slot);
+            }
+            else
+            {
+                UpdateLabel(lvl, slot);
+            }
+        }
     }
 }

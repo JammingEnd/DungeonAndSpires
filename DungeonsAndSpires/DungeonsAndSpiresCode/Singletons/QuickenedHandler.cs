@@ -1,8 +1,10 @@
 using BaseLib.Abstracts;
+using DungeonsAndSpires.DungeonsAndSpiresCode.Character;
 using DungeonsAndSpires.DungeonsAndSpiresCode.Keywords;
 using MegaCrit.Sts2.Core.Commands.Builders;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Relics;
 
@@ -14,7 +16,7 @@ public class QuickenedHandler() : CustomSingletonModel(HookType.Combat)
     {
         if (card.Keywords.Contains(CoreKeywords.Quickened))
         {
-            if (!card.DynamicVars.ContainsKey("HitCount"))
+            if (!card.DynamicVars.ContainsKey("HitCount") && !card.DynamicVars.ContainsKey("Hits"))
             {
                 return playCount + 1;
             }
@@ -24,6 +26,20 @@ public class QuickenedHandler() : CustomSingletonModel(HookType.Combat)
 
     public override int ModifyAttackHitCount(AttackCommand attack, int hitCount)
     {
-        return hitCount <= 1 || !(attack.ModelSource is CardModel modelSource) || modelSource.Type != CardType.Attack || !modelSource.Keywords.Contains(CoreKeywords.Quickened) ? hitCount : hitCount + 1;
+        //TODO: plays 5 times.fix later
+        return (hitCount <= 1) || !(attack.ModelSource is CardModel modelSource) || modelSource.Type != CardType.Attack || !modelSource.Keywords.Contains(CoreKeywords.Quickened) ? hitCount : hitCount + 1;
+    }
+
+    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    {
+        if (cardPlay.Card is QuickendSpell)
+        {
+            var hand = cardPlay.Player.PlayerCombatState.Hand.Cards;
+            var card = hand.FirstOrDefault(c => c.DynamicVars.ContainsKey("HitsBase"));
+            if (card != null)
+            {
+                card.DynamicVars["HitsBase"].BaseValue++;
+            }
+        }
     }
 }
