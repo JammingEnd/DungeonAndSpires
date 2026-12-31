@@ -38,7 +38,7 @@ public class SpiritOfDeathOrb : SpellOrbModel
         var card = selected.FirstOrDefault();
         if (card != null)
         {
-            CardCmd.Exhaust(choiceContext, card);
+           await CardCmd.Exhaust(choiceContext, card);
         }
         base.Evoke(choiceContext);
         return enemies;

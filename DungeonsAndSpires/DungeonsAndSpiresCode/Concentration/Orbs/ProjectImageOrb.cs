@@ -54,7 +54,7 @@ public class ProjectImageOrb : SpellOrbModel
         PlayEvokeSfx(); // call before dealing damage so sound plays with the hit
         foreach (var card in _selectedCards)
         {
-            CardCmd.Exhaust(playerChoiceContext, card);
+           await CardCmd.Exhaust(playerChoiceContext, card);
         }
         base.Evoke(playerChoiceContext);
         return enemies;

@@ -1,7 +1,7 @@
 {
   "DUNGEONSANDSPIRES-WITCH_BOLT_ORB.title": "Witch Bolt (concentration).",
-  "DUNGEONSANDSPIRES-WITCH_BOLT_ORB.description": "[gold]Concentration[/gold]: Deal damage on turn end.",
-  "DUNGEONSANDSPIRES-WITCH_BOLT_ORB.smartDescription": "[gold]Passive[/gold]: At the end of your turn, deal [color=#42edce]{Passive}[/color] Damage.",
+  "DUNGEONSANDSPIRES-WITCH_BOLT_ORB.description": "[gold]Concentration[/gold]: Apply [color=#42edce]Shocked[/color] to a random enemy.\n[gold]Break[/gold]: Deal damage.",
+  "DUNGEONSANDSPIRES-WITCH_BOLT_ORB.smartDescription": "[gold]Passive[/gold]: On turn start, Apply [color=#42edce]{Passive}[/color] [gold]Shocked[/gold] to a random enemy.\n[gold]Break[/gold] deal [color=#42edce]{Evoke}[/color] damage to a random enemy.",
   "DUNGEONSANDSPIRES-SANCTUARY_ORB.title": "Sanctuary (concentration).",
   "DUNGEONSANDSPIRES-SANCTUARY_ORB.description": "[gold]Concentration[/gold]: Gain [gold]Block[/gold] on turn end and first enemy hit loses [gold]Strength[/gold].",
   "DUNGEONSANDSPIRES-SANCTUARY_ORB.smartDescription": "[gold]Passive[/gold]: At the end of your turn, gain 10 [gold]Block[/gold].\nThe first enemy that hits you each turn loses 5 [gold]Strength[/gold].",

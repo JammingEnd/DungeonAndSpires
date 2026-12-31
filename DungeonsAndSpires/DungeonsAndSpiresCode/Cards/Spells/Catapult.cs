@@ -29,7 +29,7 @@ public class Catapult() : SpellCard(1, 1, CardType.Skill, CardRarity.Common, Tar
         var selected = await CardSelectCmd.FromHand(choiceContext, Owner, prefs, filter, this);
         foreach (var card in selected)
         {
-            CardCmd.Exhaust(choiceContext, card);
+            await CardCmd.Exhaust(choiceContext, card);
         }
 
         await SpellslotsCmd.RestoreLowestMissingSlots(choiceContext, Owner, DynamicVars.Cards.IntValue);

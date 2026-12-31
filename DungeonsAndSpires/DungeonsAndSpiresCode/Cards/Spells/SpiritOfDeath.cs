@@ -44,7 +44,7 @@ public class SpiritOfDeath() : SpellCard(4, 2, CardType.Attack, CardRarity.Uncom
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromOrb<SanctuaryOrb>(),
+        HoverTipFactory.FromOrb<SpiritOfDeathOrb>(),
         HoverTipFactory.FromKeyword(CoreKeywords.Concentration),
         HoverTipFactory.FromKeyword(CoreKeywords.Potent),
     ];

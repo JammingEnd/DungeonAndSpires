@@ -44,16 +44,16 @@ public class WitchBolt() : SpellCard(1, 1, CardType.Attack, CardRarity.Common, T
         if(cardPlay.PlayCount - 1 != cardPlay.PlayIndex) return;
         
         var orb = (WitchBoltOrb)ModelDb.Orb<WitchBoltOrb>().ToMutable();
-        orb.SetValue(this, DynamicVars["orbTurns"].IntValue, DynamicVars["DamageBase"].IntValue, 0);
-        orb.SetTarget(cardPlay.Target);
+        orb.SetValue(this, DynamicVars["orbTurns"].IntValue, 2, DynamicVars["DamageBase"].IntValue);
         await OrbCmd.Channel(choiceContext, orb, Owner);
     }
 
     protected override IEnumerable<IHoverTip> ExtraHoverTips =>
     [
-        HoverTipFactory.FromKeyword(CoreKeywords.Potent),
-        HoverTipFactory.FromKeyword(CoreKeywords.Concentration),
         HoverTipFactory.FromOrb<WitchBoltOrb>(),
+        HoverTipFactory.FromKeyword(CoreKeywords.Concentration),
+        HoverTipFactory.FromKeyword(CoreKeywords.Potent),
+        HoverTipFactory.FromPower<ShockedPower>(),
     ];
 
     protected override void OnUpgrade()

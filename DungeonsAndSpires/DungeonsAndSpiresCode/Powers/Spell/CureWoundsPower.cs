@@ -1,5 +1,6 @@
 using DungeonsAndSpires.DungeonsAndSpiresCode.Concentration;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 
@@ -9,9 +10,7 @@ public class CureWoundsPower : DungeonsAndSpiresPower, IOnConcentrationBroken
 {
     public async Task OnConcentrationBroken(PlayerChoiceContext ctx, SpellOrbModel model)
     {
-        model.SetDuration(2);
-        await OrbCmd.Channel(ctx, model, model.Owner);
-        await PowerCmd.Decrement(this);
+        await CardPileCmd.Add(model.AssignedCard, PileType.Draw, CardPilePosition.Top);
     }
 
     public override PowerType Type => PowerType.Buff;

@@ -36,14 +36,14 @@ public class DraconicBloodlineRelic : SubclassRelic
         
         if (cardPlay.Card.HasElementKeyword())
         {
-            CreatureCmd.GainBlock(Owner.Creature, 6m, ValueProp.Unpowered, null);
+            await CreatureCmd.GainBlock(Owner.Creature, 6m, ValueProp.Unpowered, null);
             _blockedThisTurn  = true;
         }
     }
 
-    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        if (side == CombatSide.Player)
+        if (player == Owner)
             _blockedThisTurn = false;
     }
 }

@@ -3,6 +3,7 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models.Cards;
 
 namespace DungeonsAndSpires.DungeonsAndSpiresCode.Powers;
 
@@ -14,7 +15,7 @@ public class PsychicLancePower : DungeonsAndSpiresPower, IOnReverberationTrigger
     {
         if (owner == Owner)
         {
-            PlayerCmd.GainEnergy(Amount, Owner.Player);
+           await PlayerCmd.GainEnergy(Amount, Owner.Player);
         }
     }
 
